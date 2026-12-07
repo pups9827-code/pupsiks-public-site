@@ -10,9 +10,9 @@
   <meta name="description" content="pupsiks — личная коллекция презентаций и документация Python.">
   <title>pupsiks</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=collection1">
+  <link rel="stylesheet" href="styles.css?v=inline-collection1">
   <link rel="stylesheet" href="intro.css?v=panel-title5">
-  <script src="script.js?v=collection1" defer></script>
+  <script src="script.js?v=inline-collection1" defer></script>
   <script src="backdrop.js?v=3" defer></script>
   <link rel="stylesheet" href="sql/practice.css?v=4">
   <script src="sql/catalog.js?v=2" defer></script>
@@ -50,12 +50,17 @@
       <article class="panel" data-panel="presentations">
         <div class="panel-art collection-cover" aria-hidden="true"></div>
         <button class="panel-trigger" type="button" aria-expanded="false" aria-controls="presentations-content">
-          <span class="panel-title">Презентации</span>
+          <span class="panel-title panel-title-collection">Личная коллекция</span>
         </button>
-        <div class="panel-content" id="presentations-content" inert>
-          <h2>Личная коллекция</h2>
-          <p class="panel-description">Доступ по паролю</p>
-          <button class="collection-link" type="button">Открыть коллекцию</button>
+        <div class="panel-content collection-panel-content" id="presentations-content" inert>
+          <div class="short-line" aria-hidden="true"></div>
+          <h2>Истории.<br>Идеи.<br>Презентации.</h2>
+          <p class="panel-description">qt_meter — Журнал погоды</p>
+          <form class="collection-form panel-collection-form" action="https://pupsiks.pro/presentation/login" method="post">
+            <label for="collection-password">Пароль</label>
+            <input type="password" id="collection-password" name="password" autocomplete="current-password" maxlength="256" required>
+            <button class="collection-link" type="submit">Открыть</button>
+          </form>
         </div>
       </article>
 
@@ -215,20 +220,5 @@
     </div>
   </section>
   </main>
-
-  <dialog class="collection" aria-labelledby="collection-title">
-    <div class="collection-header">
-      <span class="collection-brand">pupsiks</span>
-      <button class="close-collection" type="button" aria-label="Закрыть коллекцию"><span aria-hidden="true">×</span></button>
-    </div>
-    <div class="collection-body">
-      <h2 id="collection-title">Личная коллекция</h2>
-      <form class="collection-form" action="https://pupsiks.pro/presentation/login" method="post">
-        <label for="collection-password">Пароль</label>
-        <input type="password" id="collection-password" name="password" autocomplete="current-password" maxlength="256" required autofocus>
-        <button class="collection-link" type="submit">Открыть</button>
-      </form>
-    </div>
-  </dialog>
 </body>
 </html>

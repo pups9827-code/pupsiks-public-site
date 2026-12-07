@@ -8,9 +8,7 @@ const panels = Array.from(panelsContainer.querySelectorAll('.panel'), element =>
 }));
 const hoverDevice = window.matchMedia('(any-hover: hover)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const collection = document.querySelector('.collection');
-const openCollection = document.querySelector('[data-panel=presentations] .collection-link');
-const collectionPassword = document.querySelector('#collection-password');
+const collectionForm = document.querySelector('.panel-collection-form');
 
 const terminalFeed = document.querySelector('.terminal-feed');
 const terminalLog = [
@@ -84,6 +82,7 @@ panels.forEach((panel, index) => {
   const { element, trigger } = panel;
 
   element.addEventListener('pointerenter', (event) => {
+    if (collectionForm.contains(document.activeElement)) return;
     if (event.pointerType !== 'touch' && hoverDevice.matches) selectPanel(panel);
   });
 
@@ -112,7 +111,7 @@ panels.forEach((panel, index) => {
 // Leave the spines in place while the preview dissolves to black.
 panelsContainer.addEventListener('pointerleave', (event) => {
   if (event.pointerType === 'touch') return;
-  if (panelsContainer.querySelector(':focus-visible') || collection.open) return;
+  if (panelsContainer.querySelector(':focus-visible') || collectionForm.contains(document.activeElement)) return;
   showPreview(null);
 });
 
@@ -123,19 +122,9 @@ panelsContainer.addEventListener('focusout', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !collection.open) selectPanel(null);
-});
-
-openCollection.addEventListener('click', () => {
-  collection.showModal();
-  document.body.classList.add('collection-open');
-});
-document.querySelector('.close-collection').addEventListener('click', () => collection.close());
-collection.addEventListener('close', () => {
-  collectionPassword.value = '';
-  document.body.classList.remove('collection-open');
-  selectPanel(panels[0]);
-  openCollection.focus({ preventScroll: true });
+  if (event.key !== 'Escape') return;
+  if (collectionForm.contains(document.activeElement)) activePanel?.trigger.focus({ preventScroll: true });
+  selectPanel(null);
 });
 
 const guideLink = document.querySelector('.python-content .collection-link');
