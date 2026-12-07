@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.bak
+*.old
+*.orig
+*.swp
+*~
+_site/
+.jekyll-cache/
+
+.dev.vars
+.dev.vars.*
+.wrangler/

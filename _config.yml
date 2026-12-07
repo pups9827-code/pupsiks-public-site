@@ -1,0 +1,13 @@
+# GitHub Pages builds this repository from the root of main.
+include:
+  - .well-known
+
+exclude:
+  - collection-worker
+  - presentation
+  - SECURITY_SETUP.md
+  - "**/*.bak"
+  - "**/*.old"
+  - "**/*.orig"
+  - "**/*.swp"
+  - "**/*~"
