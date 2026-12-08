@@ -29,7 +29,7 @@ if (examples.length) {
   });
 }
 
-const links = [...document.querySelectorAll('.contents a[href^="#"], .chapters a[href^="#"]')];
+const links = [...document.querySelectorAll('.chapters a[href^="#"]')];
 const linksBySection = new Map();
 for (const link of links) {
   const id = link.hash.slice(1);
@@ -85,9 +85,9 @@ if (revealBlocks.length) {
   let observer;
 
   // One class hides all pending blocks. Only intersecting blocks need DOM updates.
-  if (canObserve) page.classList.add('lesson-reveal');
 
   function preparePage() {
+    if (page.classList.contains('lesson-reveal')) return;
     observer?.disconnect();
     page.classList.add('lesson-preparing');
     for (const block of visibleBlocks) block.classList.remove('revealing');
@@ -95,7 +95,7 @@ if (revealBlocks.length) {
   }
 
   function showPage(event) {
-    if (event.persisted) preparePage();
+    if (event.persisted) return;
     // Commit the paused appearance before restarting, including after a cached Back.
     void page.offsetWidth;
     page.classList.remove('lesson-preparing');
@@ -114,13 +114,12 @@ if (revealBlocks.length) {
       }
       let step = 0;
       for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) {
+        if (isIntersecting && !visibleBlocks.has(target)) {
           target.style.setProperty('--reveal-delay', `calc(${lead} + ${delays[step]})`);
           step = Math.min(step + 1, delays.length - 1);
           visibleBlocks.add(target);
           target.classList.add('revealing');
-        } else if (visibleBlocks.delete(target)) {
-          target.classList.remove('revealing');
+          observer.unobserve(target);
         }
       }
     });
@@ -128,7 +127,7 @@ if (revealBlocks.length) {
   }
 
   preparePage();
-  window.addEventListener('pagehide', preparePage);
+  if (canObserve) page.classList.add('lesson-reveal');
   window.addEventListener('pageshow', showPage);
 }
 
@@ -141,13 +140,13 @@ document.addEventListener('click', event => {
 
   const destination = new URL(link.href);
   if (destination.origin !== location.origin || destination.protocol !== location.protocol ||
-      destination.pathname === location.pathname) return;
+      (destination.pathname === location.pathname && destination.search === location.search)) return;
 
   event.preventDefault();
   if (exitAnimation) return;
   exitAnimation = document.body.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: 420,
-    easing: 'ease',
+    duration: 500,
+    easing: 'ease-in-out',
     fill: 'forwards',
   });
   exitAnimation.onfinish = () => location.assign(destination.href);

@@ -7,37 +7,39 @@
   <script src="../metrika.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <title>Основы Python — pupsiks</title>
+  <title>Документация — pupsiks</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../intro.css">
-  <link rel="stylesheet" href="docs.css?v=reveal2">
-  <script src="docs.js?v=reveal2" defer></script>
+  <link rel="stylesheet" href="docs.css?v=unified4">
+  <script src="docs.js?v=unified4" defer></script>
 </head>
 <body>
   <header class="masthead">
-    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
-    <span class="label">Справочник Python</span>
-    <a class="home-link" href="../index.html">На главную</a>
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <span class="label">Документация</span>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
   </header>
 
   <div class="docs">
     <aside class="sidebar">
-      <nav aria-label="Разделы справочника" class="chapters">
+      <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="algorithms.html">Линейные алгоритмы и циклы</a></li>
-          <li><a href="collections.html">Коллекции</a></li>
-          <li><a href="files.html">Файлы и библиотеки</a></li>
-          <li><a href="functions.html">Функции</a></li>
-          <li><a href="oop.html">ООП</a></li>
+          <li><a href="#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="#collections">Коллекции</a></li>
+          <li><a href="#files">Файлы и библиотеки</a></li>
+          <li><a href="#functions">Функции</a></li>
+          <li><a href="#oop">ООП</a></li>
+          <li><a href="#pyqt6">PyQt6</a></li>
+          <li><a href="#git">Git</a></li>
         </ol>
       </nav>
     </aside>
 
     <main>
       <header class="overview" id="overview">
-        <h1>Основы Python</h1>
-        <p>Справочник с примерами кода. От первых вычислений и циклов до работы с файлами, функциями и классами.</p>
+        <h1>Документация</h1>
+        <p>Основы Python, разработка приложений на PyQt6, SQLite и контроль версий в Git.</p>
       </header>
 
       <section class="chapter" aria-labelledby="algorithms">
@@ -45,12 +47,12 @@
         <p>Начни с настройки среды и первой программы. Затем разберись с числами, условиями и двумя видами циклов.</p>
         <nav class="lesson-directory" aria-label="Линейные алгоритмы и циклы">
           <ol class="lesson-list">
-          <li><a href="lessons/environment.html"><strong>Знакомство со средой</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/builtins.html"><strong>Простые встроенные функции, math</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/conditions.html"><strong>Условный оператор</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/while-loop.html"><strong>Цикл while</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/for-loop.html"><strong>Цикл for</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/nested-loops.html"><strong>Прерывание циклов. Вложенные циклы</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/environment.html?v=docs4"><strong>Знакомство со средой</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/builtins.html?v=docs4"><strong>Простые встроенные функции, math</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/conditions.html?v=docs4"><strong>Условный оператор</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/while-loop.html?v=docs4"><strong>Цикл while</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/for-loop.html?v=docs4"><strong>Цикл for</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/nested-loops.html?v=docs4"><strong>Прерывание циклов. Вложенные циклы</strong><span>Читать урок</span></a></li>
         </ol>
         </nav>
       </section>
@@ -60,13 +62,13 @@
         <p>Научись выбирать структуру данных, преобразовывать значения и обходить большие наборы по одному элементу.</p>
         <nav class="lesson-directory" aria-label="Коллекции">
           <ol class="lesson-list">
-          <li><a href="lessons/strings-tuples.html"><strong>Строки и кортежи</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/lists.html"><strong>Списки</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/sets.html"><strong>Множества</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/conversions.html"><strong>Преобразования коллекций</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/comprehensions.html"><strong>Списочные выражения</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/dictionaries.html"><strong>Словари</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/generators.html"><strong>Сложные коллекции и генераторы</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/strings-tuples.html?v=docs4"><strong>Строки и кортежи</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/lists.html?v=docs4"><strong>Списки</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/sets.html?v=docs4"><strong>Множества</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/conversions.html?v=docs4"><strong>Преобразования коллекций</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/comprehensions.html?v=docs4"><strong>Списочные выражения</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/dictionaries.html?v=docs4"><strong>Словари</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/generators.html?v=docs4"><strong>Сложные коллекции и генераторы</strong><span>Читать урок</span></a></li>
         </ol>
         </nav>
       </section>
@@ -76,13 +78,13 @@
         <p>Текстовые файлы, CSV и JSON, работа с датами, файловой системой, изображениями и документами.</p>
         <nav class="lesson-directory" aria-label="Файлы и библиотеки">
         <ol class="lesson-list">
-          <li><a href="lessons/text-files.html"><strong>Текстовые файлы</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/csv-json.html"><strong>Файлы csv и json</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/random-datetime.html"><strong>Библиотеки random, datetime</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/filesystem.html"><strong>Обход файловой системы</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/pillow-drawing.html"><strong>Библиотека PIL. Рисование</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/pillow-transforms.html"><strong>Библиотека PIL. Трансформация</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/office-documents.html"><strong>Библиотеки для работы с документами</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/text-files.html?v=docs4"><strong>Текстовые файлы</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/csv-json.html?v=docs4"><strong>Файлы csv и json</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/random-datetime.html?v=docs4"><strong>Библиотеки random, datetime</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/filesystem.html?v=docs4"><strong>Обход файловой системы</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/pillow-drawing.html?v=docs4"><strong>Библиотека PIL. Рисование</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/pillow-transforms.html?v=docs4"><strong>Библиотека PIL. Трансформация</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/office-documents.html?v=docs4"><strong>Библиотеки для работы с документами</strong><span>Читать урок</span></a></li>
         </ol>
         </nav>
       </section>
@@ -92,15 +94,15 @@
         <p>Аргументы и возвращаемые значения, области видимости, обработка коллекций, декораторы и рекурсия.</p>
         <nav class="lesson-directory" aria-label="Функции">
         <ol class="lesson-list">
-          <li><a href="lessons/return-values.html"><strong>Функции. Возвращение значений</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/scope.html"><strong>Функции. Области видимости</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/parameters.html"><strong>Функции. Передача параметров</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/variable-arguments.html"><strong>Функции. Переменное число аргументов</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/higher-order-functions.html"><strong>Функции высшего порядка</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/streams.html"><strong>Обработка коллекций. Потоковый ввод</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/typing-and-docstrings.html"><strong>Практика по функциям. Аннотация типов. Документирование</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/decorators.html"><strong>Переопределение функций, декораторы</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/recursion.html"><strong>Рекурсивные функции</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/return-values.html?v=docs4"><strong>Функции. Возвращение значений</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/scope.html?v=docs4"><strong>Функции. Области видимости</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/parameters.html?v=docs4"><strong>Функции. Передача параметров</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/variable-arguments.html?v=docs4"><strong>Функции. Переменное число аргументов</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/higher-order-functions.html?v=docs4"><strong>Функции высшего порядка</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/streams.html?v=docs4"><strong>Обработка коллекций. Потоковый ввод</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/typing-and-docstrings.html?v=docs4"><strong>Практика по функциям. Аннотация типов. Документирование</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/decorators.html?v=docs4"><strong>Переопределение функций, декораторы</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/recursion.html?v=docs4"><strong>Рекурсивные функции</strong><span>Читать урок</span></a></li>
         </ol>
         </nav>
       </section>
@@ -110,28 +112,45 @@
         <p>Классы и объекты, полиморфизм, специальные методы, наследование и проектирование.</p>
         <nav class="lesson-directory" aria-label="ООП">
         <ol class="lesson-list">
-          <li><a href="lessons/oop-intro.html"><strong>ООП 1. Введение</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/polymorphism.html"><strong>ООП 2. Полиморфизм</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/special-methods.html"><strong>ООП 3. Переопределение операторов</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/inheritance.html"><strong>ООП 4. Наследование</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/dataclasses.html"><strong>ООП 5. Dataclasses</strong><span>Читать урок</span></a></li>
-          <li><a href="lessons/class-design.html"><strong>ООП 6. Проектирование классов (ПВЗ)</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/oop-intro.html?v=docs4"><strong>ООП 1. Введение</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/polymorphism.html?v=docs4"><strong>ООП 2. Полиморфизм</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/special-methods.html?v=docs4"><strong>ООП 3. Переопределение операторов</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/inheritance.html?v=docs4"><strong>ООП 4. Наследование</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/dataclasses.html?v=docs4"><strong>ООП 5. Dataclasses</strong><span>Читать урок</span></a></li>
+          <li><a href="lessons/class-design.html?v=docs4"><strong>ООП 6. Проектирование классов (ПВЗ)</strong><span>Читать урок</span></a></li>
         </ol>
+        </nav>
+      </section>
+
+      <section class="chapter" aria-labelledby="pyqt6">
+        <h2 id="pyqt6">PyQt6</h2>
+        <p>Окна, виджеты, сигналы, Qt Designer, работа с SQLite и сборка приложений.</p>
+        <nav class="lesson-directory" aria-label="PyQt6">
+          <ol class="lesson-list">
+            <li><a href="../pyqt-git/index.html?chapter=pyqt6-intro"><strong>Введение в PyQt6: окна, виджеты, сигналы и слоты</strong><span>Читать урок</span></a></li>
+            <li><a href="../pyqt-git/index.html?chapter=pyqt6-designer-layouts"><strong>QtDesigner, pyuic6, компоновка Layout и группы виджетов</strong><span>Читать урок</span></a></li>
+            <li><a href="../pyqt-git/index.html?chapter=pyqt6-dialogs-images-painter"><strong>Диалоги, работа с изображениями, QPainter и L-системы</strong><span>Читать урок</span></a></li>
+            <li><a href="../pyqt-git/index.html?chapter=pyqt6-textbrowser-menu-qss"><strong>QTextBrowser, главное меню и стилизация QSS</strong><span>Читать урок</span></a></li>
+            <li><a href="../pyqt-git/index.html?chapter=pyqt6-tables-tabs-stack"><strong>Таблицы (QTableWidget и QTableView), вкладки и стеки</strong><span>Читать урок</span></a></li>
+            <li><a href="../pyqt-git/index.html?chapter=pyqt6-sql-select-join"><strong>Базы данных, SQL и SQLite в PyQt6 (Часть 1: SELECT и JOIN)</strong><span>Читать урок</span></a></li>
+            <li><a href="../pyqt-git/index.html?chapter=pyqt6-sql-crud"><strong>SQL и PyQt6 (Часть 2: Агрегаты, GROUP BY, INSERT, UPDATE, DELETE)</strong><span>Читать урок</span></a></li>
+            <li><a href="../pyqt-git/index.html?chapter=pyqt6-events-pyinstaller"><strong>Клавиатура, мышь, таймеры и сборка приложения (PyInstaller)</strong><span>Читать урок</span></a></li>
+          </ol>
+        </nav>
+      </section>
+
+      <section class="chapter" aria-labelledby="git">
+        <h2 id="git">Git</h2>
+        <p>Репозитории, коммиты, ветки, слияние и разрешение конфликтов.</p>
+        <nav class="lesson-directory" aria-label="Git">
+          <ol class="lesson-list">
+            <li><a href="../pyqt-git/index.html?chapter=git-intro-pycharm-remotes"><strong>Введение в Git: локальный репозиторий, PyCharm и SourceCraft</strong><span>Читать урок</span></a></li>
+            <li><a href="../pyqt-git/index.html?chapter=git-branches-conflicts-flow"><strong>Ветки, разрешение конфликтов, Merge vs Rebase и командные Flow</strong><span>Читать урок</span></a></li>
+          </ol>
         </nav>
       </section>
     </main>
 
-    <aside class="contents">
-      <nav aria-label="На этой странице">
-        <p class="label">На этой странице</p>
-        <a href="#overview" aria-current="location">Обзор</a>
-        <a href="#algorithms">Алгоритмы и циклы</a>
-        <a href="#collections">Коллекции</a>
-        <a href="#files">Файлы и библиотеки</a>
-        <a href="#functions">Функции</a>
-        <a href="#oop">ООП</a>
-      </nav>
-    </aside>
   </div>
 </body>
 </html>

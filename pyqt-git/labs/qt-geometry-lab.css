@@ -1,0 +1,40 @@
+.canvas-wrap {
+    background: #0c0c0f;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    position: relative;
+  }
+  svg#geo-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    background: #09090b;
+    cursor: crosshair;
+  }
+  .controls-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .text-input-mini {
+    width: 100%;
+    background: var(--bg-code);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    outline: none;
+  }
+  .text-input-mini:focus {
+    border-color: var(--accent-emerald);
+  }
+
+[data-lab-layout="layout-1"] { display:none; }
+[data-lab-layout="layout-2"] { margin-top:8px;display:flex;gap:8px;align-items:center; }
+[data-lab-layout="layout-3"] { font-size:12.5px;color:var(--text-secondary);display:flex;gap:6px;align-items:center;cursor:pointer; }
+[data-lab-layout="layout-4"] { color:var(--accent-emerald); }
+[data-lab-layout="layout-5"] { font-size:12.5px;color:var(--text-secondary); }

@@ -1,0 +1,390 @@
+{
+  "course": "Промышленное программирование на Python",
+  "styleReference": "pupsiks.pro",
+  "modules": [
+    {
+      "id": "pyqt6",
+      "title": "PyQt6 и SQLite",
+      "status": "complete",
+      "chapters": [
+        {
+          "file": "chapters/qt-01-intro-signals-windows.md",
+          "anchors": [
+            {
+              "id": "sec-gui-vs-cli",
+              "label": "GUI vs консоль и модель событий"
+            },
+            {
+              "id": "sec-history-setup",
+              "label": "Что такое Qt и подготовка среды"
+            },
+            {
+              "id": "sec-first-window",
+              "label": "Анатомия первого окна PyQt6"
+            },
+            {
+              "id": "sec-coords-widgets",
+              "label": "Координаты, QPushButton и sizeHint"
+            },
+            {
+              "id": "sec-signals-slots",
+              "label": "Сигналы и слоты"
+            },
+            {
+              "id": "sec-display-input",
+              "label": "QLabel, QLCDNumber и QLineEdit"
+            },
+            {
+              "id": "sec-sender",
+              "label": "Кто отправил сигнал: sender()"
+            },
+            {
+              "id": "sec-multiwin",
+              "label": "Многооконные приложения"
+            },
+            {
+              "id": "sec-cheatsheet",
+              "label": "Итоговая шпаргалка"
+            }
+          ],
+          "widgets": [
+            "qt-first-app-builder",
+            "qt-geometry-lab",
+            "qt-signals-lab"
+          ],
+          "id": "qt-01",
+          "module": "PyQt6",
+          "order": 1,
+          "title": "Введение в PyQt6: окна, виджеты, сигналы и слоты",
+          "subtitle": "От чёрной консоли к интерактивным многооконным GUI-приложениям",
+          "slug": "pyqt6-intro"
+        },
+        {
+          "file": "chapters/qt-02-designer-layouts-groups.md",
+          "anchors": [
+            {
+              "id": "sec-designer-install",
+              "label": "QtDesigner: установка и интерфейс"
+            },
+            {
+              "id": "sec-ui-xml",
+              "label": "Как устроен .ui файл и имена виджетов"
+            },
+            {
+              "id": "sec-connect-ui",
+              "label": "Два способа подключения: uic.loadUi vs pyuic6"
+            },
+            {
+              "id": "sec-layouts",
+              "label": "Менеджеры компоновки (Layouts)"
+            },
+            {
+              "id": "sec-groups",
+              "label": "Группировка RadioButton и QButtonGroup"
+            },
+            {
+              "id": "sec-ide",
+              "label": "Быстрый запуск из PyCharm и VS Code"
+            },
+            {
+              "id": "sec-singlefile",
+              "label": "Как сдавать задачи в одном .py файле"
+            }
+          ],
+          "widgets": [
+            "qt-layouts-lab"
+          ],
+          "id": "qt-02",
+          "module": "PyQt6",
+          "order": 2,
+          "title": "QtDesigner, pyuic6, компоновка Layout и группы виджетов",
+          "subtitle": "Визуальное проектирование интерфейса, два способа подключения .ui и адаптивные сетки",
+          "slug": "pyqt6-designer-layouts"
+        },
+        {
+          "file": "chapters/qt-03-dialogs-images-painter.md",
+          "anchors": [
+            {
+              "id": "sec-pixmap",
+              "label": "Изображения: QPixmap + QLabel"
+            },
+            {
+              "id": "sec-filedialog",
+              "label": "Выбор файлов и папок: QFileDialog"
+            },
+            {
+              "id": "sec-input-dialogs",
+              "label": "QInputDialog, QColorDialog, QFontDialog и QMessageBox"
+            },
+            {
+              "id": "sec-painter",
+              "label": "Рисование на виджетах: QPainter и paintEvent"
+            },
+            {
+              "id": "sec-lsystem",
+              "label": "L-системы и фракталы"
+            }
+          ],
+          "widgets": [
+            "qt-painter-lsystem-lab"
+          ],
+          "id": "qt-03",
+          "module": "PyQt6",
+          "order": 3,
+          "title": "Диалоги, работа с изображениями, QPainter и L-системы",
+          "subtitle": "Показ картинок, системные диалоги, рисование на форме и фрактальная графика",
+          "slug": "pyqt6-dialogs-images-painter"
+        },
+        {
+          "file": "chapters/qt-04-textbrowser-menu-qss.md",
+          "anchors": [
+            {
+              "id": "sec-textbrowser",
+              "label": "QTextBrowser: HTML и работа с файлами"
+            },
+            {
+              "id": "sec-menu",
+              "label": "Главное меню: QMenuBar, QMenu, QAction"
+            },
+            {
+              "id": "sec-qss",
+              "label": "Стилизация интерфейса (QSS / setStyleSheet)"
+            }
+          ],
+          "widgets": [
+            "qt-qss-lab"
+          ],
+          "id": "qt-04",
+          "module": "PyQt6",
+          "order": 4,
+          "title": "QTextBrowser, главное меню и стилизация QSS",
+          "subtitle": "Форматированный HTML-текст, иерархия QMenuBar → QMenu → QAction и CSS-стили в PyQt6",
+          "slug": "pyqt6-textbrowser-menu-qss"
+        },
+        {
+          "file": "chapters/qt-05-tables-tabs-stack.md",
+          "anchors": [
+            {
+              "id": "sec-table-choice",
+              "label": "QTableWidget vs QTableView"
+            },
+            {
+              "id": "sec-tablewidget",
+              "label": "Быстрый путь: QTableWidget и CSV"
+            },
+            {
+              "id": "sec-model-view",
+              "label": "Продвинутый путь: QAbstractTableModel + Proxy"
+            },
+            {
+              "id": "sec-tabs-stack",
+              "label": "Организация UI: QTabWidget и QStackedWidget"
+            }
+          ],
+          "widgets": [
+            "qt-tabs-stack-lab"
+          ],
+          "id": "qt-05",
+          "module": "PyQt6",
+          "order": 5,
+          "title": "Таблицы (QTableWidget и QTableView), вкладки и стеки",
+          "subtitle": "Работа с CSV-данными, архитектура Model/View + Proxy и организация многостраничного UI",
+          "slug": "pyqt6-tables-tabs-stack"
+        },
+        {
+          "file": "chapters/qt-06-sql-basics-select.md",
+          "anchors": [
+            {
+              "id": "sec-db-intro",
+              "label": "Зачем БД вместо CSV и что такое SQLite"
+            },
+            {
+              "id": "sec-er-model",
+              "label": "Реляционная модель и ER-диаграммы"
+            },
+            {
+              "id": "sec-select-where",
+              "label": "SELECT, WHERE, BETWEEN, IN, LIKE"
+            },
+            {
+              "id": "sec-sort-limit",
+              "label": "ORDER BY, DISTINCT, LIMIT и OFFSET"
+            },
+            {
+              "id": "sec-subquery-join",
+              "label": "Подзапросы и JOIN (INNER, LEFT, self-join)"
+            },
+            {
+              "id": "sec-sqlite3-python",
+              "label": "SQLite из Python (PEP 249, ?, SQL-инъекции)"
+            },
+            {
+              "id": "sec-pyqt-explorer",
+              "label": "SQL-обозреватель в PyQt6 (cursor.description)"
+            }
+          ],
+          "widgets": [
+            "qt-sql-playground"
+          ],
+          "id": "qt-06",
+          "module": "PyQt6",
+          "order": 6,
+          "title": "Базы данных, SQL и SQLite в PyQt6 (Часть 1: SELECT и JOIN)",
+          "subtitle": "Реляционная модель, ER-диаграммы, фильтрация SELECT/WHERE/LIKE/JOIN и вывод в QTableWidget",
+          "slug": "pyqt6-sql-select-join"
+        },
+        {
+          "file": "chapters/qt-07-sql-crud-pyqt.md",
+          "anchors": [
+            {
+              "id": "sec-aggregates",
+              "label": "Агрегатные функции: COUNT, SUM, AVG, MIN, MAX"
+            },
+            {
+              "id": "sec-groupby-having",
+              "label": "GROUP BY, HAVING и порядок выполнения SQL"
+            },
+            {
+              "id": "sec-crud-sql",
+              "label": "INSERT, UPDATE, DELETE и CREATE TABLE"
+            },
+            {
+              "id": "sec-transactions",
+              "label": "Транзакции: зачем нужен commit() и rollback()"
+            },
+            {
+              "id": "sec-pyqt-edit-delete",
+              "label": "Редактирование и удаление записей из PyQt6"
+            }
+          ],
+          "widgets": [
+            "qt-sql-playground"
+          ],
+          "id": "qt-07",
+          "module": "PyQt6",
+          "order": 7,
+          "title": "SQL и PyQt6 (Часть 2: Агрегаты, GROUP BY, INSERT, UPDATE, DELETE)",
+          "subtitle": "Агрегирование, HAVING, изменение данных, транзакции commit/rollback и CRUD-интерфейсы в PyQt6",
+          "slug": "pyqt6-sql-crud"
+        },
+        {
+          "file": "chapters/qt-08-events-pyinstaller-deps.md",
+          "anchors": [
+            {
+              "id": "sec-keyboard",
+              "label": "Клавиатура: keyPressEvent, модификаторы и QShortcut"
+            },
+            {
+              "id": "sec-mouse",
+              "label": "Мышь: события курсора и setMouseTracking"
+            },
+            {
+              "id": "sec-gameloop",
+              "label": "Плавное движение на QTimer + isAutoRepeat"
+            },
+            {
+              "id": "sec-pyinstaller",
+              "label": "Сборка независимого файла через PyInstaller"
+            },
+            {
+              "id": "sec-db-design",
+              "label": "Создание своей БД и зависимости requirements.txt"
+            }
+          ],
+          "widgets": [
+            "qt-events-input-lab"
+          ],
+          "id": "qt-08",
+          "module": "PyQt6",
+          "order": 8,
+          "title": "Клавиатура, мышь, таймеры и сборка приложения (PyInstaller)",
+          "subtitle": "Перехват событий QKeyEvent и QMouseEvent, горячие клавиши QShortcut, QTimer, SQLite-проектирование, PyInstaller и requirements.txt",
+          "slug": "pyqt6-events-pyinstaller"
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "title": "Git и контроль версий",
+      "status": "complete",
+      "chapters": [
+        {
+          "file": "chapters/git-01-repos-remotes-pycharm.md",
+          "anchors": [
+            {
+              "id": "sec-vcs-history",
+              "label": "Зачем нужен Git и краткая история"
+            },
+            {
+              "id": "sec-install-pycharm",
+              "label": "Установка Git и настройка PyCharm"
+            },
+            {
+              "id": "sec-local-repo",
+              "label": "Создание репозитория и .gitignore"
+            },
+            {
+              "id": "sec-add-commit-head",
+              "label": "Цвета файлов, Add, Commit и указатель HEAD"
+            },
+            {
+              "id": "sec-history-diff",
+              "label": "Откат (Rollback), Checkout Revision и Diff"
+            },
+            {
+              "id": "sec-remote-sourcecraft",
+              "label": "Удалённый репозиторий (SourceCraft + PAT)"
+            },
+            {
+              "id": "sec-push-fetch-pull",
+              "label": "Push, Fetch, Pull и Clone"
+            }
+          ],
+          "widgets": [
+            "git-lifecycle-lab"
+          ],
+          "id": "git-01",
+          "module": "Git",
+          "order": 1,
+          "title": "Введение в Git: локальный репозиторий, PyCharm и SourceCraft",
+          "subtitle": "Системы контроля версий, .gitignore, жизненный цикл файлов, HEAD и синхронизация с удалённым сервером",
+          "slug": "git-intro-pycharm-remotes"
+        },
+        {
+          "file": "chapters/git-02-branches-conflicts-flow.md",
+          "anchors": [
+            {
+              "id": "sec-branches",
+              "label": "Ветки (Branches): создание, переключение, сравнение"
+            },
+            {
+              "id": "sec-merge-conflicts",
+              "label": "Слияние веток и разрешение конфликтов"
+            },
+            {
+              "id": "sec-team-flow",
+              "label": "Командная работа: GitFlow vs GitHubFlow"
+            },
+            {
+              "id": "sec-merge-vs-rebase",
+              "label": "Merge vs Rebase: две стратегии объединения"
+            },
+            {
+              "id": "sec-commit-hygiene",
+              "label": "Как писать хорошие коммиты и что читать дальше"
+            }
+          ],
+          "widgets": [
+            "git-branches-merge-lab"
+          ],
+          "id": "git-02",
+          "module": "Git",
+          "order": 2,
+          "title": "Ветки, разрешение конфликтов, Merge vs Rebase и командные Flow",
+          "subtitle": "Создание веток, слияние, 3-панельный разбор конфликтов, GitFlow, GitHubFlow и культура коммитов",
+          "slug": "git-branches-conflicts-flow"
+        }
+      ]
+    }
+  ]
+}
