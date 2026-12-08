@@ -10,6 +10,56 @@ const hoverDevice = window.matchMedia('(any-hover: hover)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const collectionForm = document.querySelector('.panel-collection-form');
 
+const collectionPassword = collectionForm.elements.password;
+const collectionSubmit = collectionForm.querySelector('button[type="submit"]');
+const collectionFeedback = document.querySelector('#collection-feedback');
+
+collectionPassword.addEventListener('input', () => {
+  collectionPassword.removeAttribute('aria-invalid');
+  collectionFeedback.textContent = '';
+});
+
+collectionForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (collectionSubmit.disabled) return;
+
+  collectionFeedback.textContent = '';
+  collectionPassword.removeAttribute('aria-invalid');
+  collectionSubmit.disabled = true;
+  try {
+    const response = await fetch(collectionForm.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new URLSearchParams(new FormData(collectionForm)),
+    });
+
+    const destination = new URL(response.url, location.href);
+    if (response.status === 204 || (response.redirected && response.ok && destination.origin === location.origin && destination.pathname === '/presentation/')) {
+      collectionForm.reset();
+      location.assign('/presentation/');
+      return;
+    }
+
+    const failure = response.headers.get('content-type')?.includes('application/json')
+      ? await response.json()
+      : { message: response.status === 429
+        ? 'Слишком много попыток. Попробуй через минуту.'
+        : response.status === 403 ? 'Неверный пароль.' : 'Не удалось проверить пароль. Попробуй ещё раз.' };
+    collectionFeedback.textContent = failure.message;
+    if (failure.code === 'invalid_password') {
+      collectionPassword.setAttribute('aria-invalid', 'true');
+      if (collectionForm.contains(document.activeElement)) {
+        collectionPassword.focus();
+        collectionPassword.select();
+      }
+    }
+  } catch {
+    collectionFeedback.textContent = 'Не удалось проверить пароль. Попробуй ещё раз.';
+  } finally {
+    collectionSubmit.disabled = false;
+  }
+});
+
 const terminalFeed = document.querySelector('.terminal-feed');
 const terminalLog = [
   'SIM_CORE :: INITIALIZE VIRTUAL CONSOLE',

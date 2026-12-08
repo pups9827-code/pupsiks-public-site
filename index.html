@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'wasm-unsafe-eval' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'wasm-unsafe-eval' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://pupsiks.pro/presentation/ https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script src="metrika.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,9 +10,9 @@
   <meta name="description" content="pupsiks — личная коллекция презентаций и документация Python.">
   <title>pupsiks</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=inline-collection1">
+  <link rel="stylesheet" href="styles.css?v=inline-collection3">
   <link rel="stylesheet" href="intro.css?v=panel-title5">
-  <script src="script.js?v=inline-collection1" defer></script>
+  <script src="script.js?v=inline-collection3" defer></script>
   <script src="backdrop.js?v=3" defer></script>
   <link rel="stylesheet" href="sql/practice.css?v=4">
   <script src="sql/catalog.js?v=2" defer></script>
@@ -50,15 +50,13 @@
       <article class="panel" data-panel="presentations">
         <div class="panel-art collection-cover" aria-hidden="true"></div>
         <button class="panel-trigger" type="button" aria-expanded="false" aria-controls="presentations-content">
-          <span class="panel-title panel-title-collection">Личная коллекция</span>
+          <span class="panel-title">Презентации</span>
         </button>
         <div class="panel-content collection-panel-content" id="presentations-content" inert>
-          <div class="short-line" aria-hidden="true"></div>
-          <h2>Истории.<br>Идеи.<br>Презентации.</h2>
-          <p class="panel-description">qt_meter — Журнал погоды</p>
-          <form class="collection-form panel-collection-form" action="https://pupsiks.pro/presentation/login" method="post">
+          <form class="collection-form panel-collection-form" action="/presentation/login" method="post">
             <label for="collection-password">Пароль</label>
-            <input type="password" id="collection-password" name="password" autocomplete="current-password" maxlength="256" required>
+            <input type="password" id="collection-password" name="password" autocomplete="current-password" maxlength="256" aria-describedby="collection-feedback" required>
+            <p class="collection-feedback" id="collection-feedback" role="status"></p>
             <button class="collection-link" type="submit">Открыть</button>
           </form>
         </div>

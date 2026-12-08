@@ -202,7 +202,7 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
 }
 .panel-title { position: absolute; top: 18px; left: calc(100% - 22px); transform: rotate(90deg); transform-origin: 0 0; white-space: nowrap; font-size: clamp(36px, 4.4vw, 76px); line-height: 1; font-weight: 400; letter-spacing: -.04em; }
 .panel-title { text-shadow: 0 2px 14px #000b; }
-.panel-title-collection { font-size: clamp(29px, 3.8vw, 68px); }
+
 .panel-title-python { font-size: clamp(31px, 3.7vw, 64px); letter-spacing: -.045em; }
 .panel-content {
   position: relative;
@@ -247,6 +247,8 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
 .collection-form input:focus-visible { outline: 1px solid var(--paper); outline-offset: 2px; }
 .collection-form .collection-link { justify-self: start; }
 .panel.is-active .panel-collection-form { pointer-events: auto; }
+.collection-feedback { margin: 0; color: #ffabab; }
+.collection-feedback:empty { margin-top: -14px; }
 @media (min-width: 1800px) { .site-header { height: 156px; } .layout { min-height: calc(100svh - 180px); } }
 @media (max-width: 1050px) {
   :root { --rail: 68px; }
@@ -279,7 +281,7 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
   .panel-content h2 { font-size: clamp(23px, 5.9vw, 36px); }
   .collection-panel-content { padding-top: 125px; }
   .collection-panel-content h2 { font-size: clamp(17px, 5.2vw, 36px); }
-  .panel-title-collection { font-size: clamp(24px, 7vw, 33px); }
+
   .eyebrow { font-size: 10px; letter-spacing: .13em; }
   .short-line { margin: 22px 0; }
   .panel-description { font-size: 15px; margin: 22px 0 28px; }
