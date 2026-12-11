@@ -1,6 +1,5 @@
-const DATA = window.__PUPSIKS_DOCS__;
-const allChapters = DATA.manifest.modules.flatMap(module => module.chapters);
-const widgetIds = new Set(allChapters.flatMap(chapter => chapter.widgets));
+const { modules, chapters: allChapters, chapter } = window.__PUPSIKS_LESSON__;
+const widgetIds = new Set(chapter.widgets);
 const root = document.getElementById('articleRoot');
 function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -189,24 +188,12 @@ function chapterLink(chapter, text, className = '') {
   return link;
 }
 
-const [legacySlug, legacyAnchor] = location.hash.slice(1).split('/');
-const legacyChapter = allChapters.find(chapter => chapter.slug === legacySlug);
-const requestedChapter = new URLSearchParams(location.search).get('chapter');
-const chapter = allChapters.find(item => item.slug === requestedChapter) || legacyChapter || allChapters[0];
-
-if (!requestedChapter && legacyChapter) {
-  const url = new URL(location.href);
-  url.searchParams.set('chapter', chapter.slug);
-  url.hash = legacyAnchor || '';
-  history.replaceState(null, '', url);
-}
-
 document.title = `${chapter.title} — pupsiks`;
 document.getElementById('chapterTitle').textContent = chapter.title;
 document.getElementById('chapterSummary').textContent = chapter.subtitle;
-root.innerHTML = renderMarkdown(DATA.chapters[chapter.id]);
+root.innerHTML = renderMarkdown(window.__PUPSIKS_CHAPTER__);
 
-const module = DATA.manifest.modules.find(item => item.chapters.includes(chapter));
+const module = modules.find(item => item.chapters.includes(chapter));
 const topic = document.querySelector(`#navList [data-topic="${module.id}"]`);
 topic.setAttribute('aria-current', 'true');
 const back = document.getElementById('courseBack');

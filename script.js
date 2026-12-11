@@ -9,7 +9,6 @@ const panels = Array.from(panelsContainer.querySelectorAll('.panel'), element =>
 const hoverDevice = window.matchMedia('(any-hover: hover)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const collectionForm = document.querySelector('.panel-collection-form');
-
 const collectionPassword = collectionForm.elements.password;
 const collectionSubmit = collectionForm.querySelector('button[type="submit"]');
 const collectionFeedback = document.querySelector('#collection-feedback');
@@ -36,15 +35,13 @@ collectionForm.addEventListener('submit', async (event) => {
     const destination = new URL(response.url, location.href);
     if (response.status === 204 || (response.redirected && response.ok && destination.origin === location.origin && destination.pathname === '/presentation/')) {
       collectionForm.reset();
-      location.assign('/presentation/');
+      location.assign('/presentation/collection.html');
       return;
     }
 
     const failure = response.headers.get('content-type')?.includes('application/json')
       ? await response.json()
-      : { message: response.status === 429
-        ? 'Слишком много попыток. Попробуй через минуту.'
-        : response.status === 403 ? 'Неверный пароль.' : 'Не удалось проверить пароль. Попробуй ещё раз.' };
+      : { message: response.status === 403 ? 'Неверный пароль.' : 'Не удалось проверить пароль. Попробуй ещё раз.' };
     collectionFeedback.textContent = failure.message;
     if (failure.code === 'invalid_password') {
       collectionPassword.setAttribute('aria-invalid', 'true');
@@ -108,7 +105,7 @@ let widePanel = null;
 function setPreview(panel, active) {
   panel.element.classList.toggle('is-active', active);
   panel.trigger.setAttribute('aria-expanded', String(active));
-  if (panel.content) panel.content.inert = !active;
+  panel.content.inert = !active;
 }
 
 function showPreview(panel) {
@@ -158,6 +155,8 @@ panels.forEach((panel, index) => {
   });
 });
 
+if (location.hash === '#sql-practice') location.replace('./sql/');
+
 // Leave the spines in place while the preview dissolves to black.
 panelsContainer.addEventListener('pointerleave', (event) => {
   if (event.pointerType === 'touch') return;
@@ -177,10 +176,10 @@ document.addEventListener('keydown', (event) => {
   selectPanel(null);
 });
 
-const guideLink = document.querySelector('.python-content .collection-link');
+const guideLinks = document.querySelectorAll('.python-content .collection-link');
 let guideExit;
 
-guideLink.addEventListener('click', (event) => {
+function openGuide(event) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
       event.altKey || event.shiftKey || reduceMotion.matches) return;
 
@@ -192,8 +191,11 @@ guideLink.addEventListener('click', (event) => {
     easing: 'ease',
     fill: 'forwards',
   });
-  guideExit.onfinish = () => location.assign(guideLink.href);
-});
+  const destination = event.currentTarget.href;
+  guideExit.onfinish = () => location.assign(destination);
+}
+
+for (const link of guideLinks) link.addEventListener('click', openGuide);
 
 // A page restored with Back keeps its animations, including their final frame.
 window.addEventListener('pageshow', () => {

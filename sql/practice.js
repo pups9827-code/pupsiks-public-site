@@ -1,7 +1,7 @@
 'use strict';
 
 (() => {
-  const { datasets, tasks, checkRows } = sqlCatalog;
+  const { datasets, tasks } = sqlCatalog;
   let activeDataset;
 
   const assetDirectory = new URL('.', document.currentScript.src);
@@ -11,11 +11,13 @@
   const highlight = $('sql-highlight');
   const run = $('sql-run');
   const tabs = Array.from(document.querySelectorAll('.sql-tabs [role="tab"]'));
+  const renderedDataTabs = new Set();
   const taskStates = tasks.map(task => ({ draft: task.initial, output: null, solved: false }));
   let current = 0;
   let levelTasks = [];
   const lastTaskByLevel = new Map();
-  let engine;
+  let queryRunner;
+  let mainThreadScript;
   let running = false;
 
   const tokens = /(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:''|[^'])*(?:'|$)|"(?:""|[^"])*(?:"|$))|\b(SELECT|FROM|AS|WHERE|AND|OR|NOT|IN|LIKE|IS|NULL|BETWEEN|ORDER|BY|ASC|DESC|GROUP|HAVING|JOIN|INNER|LEFT|OUTER|CROSS|ON|USING|LIMIT|OFFSET|DISTINCT|COUNT|SUM|AVG|MIN|MAX|CASE|WHEN|THEN|ELSE|END|WITH|RECURSIVE|UNION|ALL|EXISTS)\b|\b(\d+(?:\.\d+)?)\b/gi;
@@ -432,8 +434,14 @@
   }
 
   function showTab(view) {
-    for (const tab of tabs) {
+    for (const [position, tab] of tabs.entries()) {
       const selected = tab.dataset.view === view;
+      if (selected && position > 0 && !renderedDataTabs.has(tab)) {
+        const [name, { fields, rows }] = Object.entries(datasets[activeDataset])[position - 1];
+        const target = $(`sql-${view}-data`);
+        renderTable(target, fields.map(field => field.name), rows, `${name} · Строк: ${rows.length}`);
+        renderedDataTabs.add(tab);
+      }
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
       $(tab.getAttribute('aria-controls')).hidden = !selected;
@@ -464,7 +472,8 @@
     for (const option of picker.options) {
       const index = Number(option.value);
       const label = `${option.index + 1}. ${tasks[index].title}`;
-      option.textContent = taskStates[index].solved ? `✓ ${label}` : label;
+      const currentLabel = taskStates[index].solved ? `✓ ${label}` : label;
+      if (option.textContent !== currentLabel) option.textContent = currentLabel;
     }
     picker.value = current;
   }
@@ -474,12 +483,12 @@
     const task = tasks[index];
     if (activeDataset !== task.dataset) {
       const tables = datasets[task.dataset];
-      Object.entries(tables).forEach(([name, { fields, rows }], position) => {
+      Object.keys(tables).forEach((name, position) => {
         const tab = tabs[position + 1];
         tab.textContent = name;
-        renderTable($(`sql-${tab.dataset.view}-data`), fields.map(field => field.name), rows,
-          `${name} · Строк: ${rows.length}`);
+        $(`sql-${tab.dataset.view}-data`).replaceChildren();
       });
+      renderedDataTabs.clear();
       refreshSchema(tables);
       activeDataset = task.dataset;
     }
@@ -508,73 +517,51 @@
     renderOutput(state.output);
   }
 
-  function loadScript(name) {
-    return new Promise((resolve, reject) => {
+  const engineURL = new URL('query-engine.js?v=1', assetDirectory);
+
+  async function runOnMainThread(index, source) {
+    mainThreadScript ||= new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL(name, assetDirectory).href;
+      script.src = engineURL.href;
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = () => reject(new Error('Не удалось загрузить SQLite. Обнови страницу и попробуй снова.'));
       document.head.append(script);
     });
+    await mainThreadScript;
+    return runSqlPracticeQuery(index, source);
   }
 
-  async function loadEngine() {
+  function createQueryRunner() {
+    if (location.protocol === 'file:' || !window.Worker) return runOnMainThread;
+
+    let worker;
     try {
-      await Promise.all([loadScript('sql-wasm.js'), loadScript('sqlite-bytes.js')]);
-      const wasmBinary = window.pupsiksSqliteBytes();
-      delete window.pupsiksSqliteBytes;
-      return await window.initSqlJs({ wasmBinary });
+      worker = new Worker(engineURL);
     } catch {
-      throw new Error('Не удалось загрузить SQLite. Обнови страницу и попробуй снова.');
+      return runOnMainThread;
     }
-  }
-
-  function createDatabase(SQL, tables, additionalRows = {}) {
-    const db = new SQL.Database();
-    for (const [name, { fields, rows }] of Object.entries(tables)) {
-      const definition = fields.map(field => {
-        const constraints = { PK: ' PRIMARY KEY', FK: ` REFERENCES ${field.references}` };
-        return `${field.name} ${field.type}${constraints[field.key] || ''}`;
-      });
-      db.run(`CREATE TABLE ${name} (${definition.join(', ')});`);
-      const placeholders = fields.map(() => '?').join(', ');
-      for (const row of [...rows, ...(additionalRows[name] || [])]) db.run(`INSERT INTO ${name} VALUES (${placeholders});`, row);
-    }
-    db.run('PRAGMA query_only = ON;');
-    return db;
-  }
-
-  function select(db, source) {
-    const stripTrivia = text => text.replace(/^(?:[;\s]|--[^\n]*(?:\n|$)|\/\*[\s\S]*?(?:\*\/|$))+/, '');
-    if (!/^(select|with)\b/i.test(stripTrivia(source))) {
-      throw new Error('Начни запрос с SELECT или WITH.');
-    }
-    const statements = db.iterateStatements(source);
-    const statement = statements.next().value;
-    try {
-      if (stripTrivia(statements.getRemainingSQL())) throw new Error('Выполни один запрос за раз.');
-      const columns = statement.getColumnNames();
-      if (!columns.length) throw new Error('Запрос должен возвращать таблицу.');
-      const rows = [];
-      while (rows.length < 101 && statement.step()) rows.push(statement.get());
-      return { columns, rows: rows.slice(0, 100), limited: rows.length > 100 };
-    } finally {
-      statement.free();
-    }
-  }
-
-  function matchesAnswer(result, expected, ordered) {
-    if (result.limited || expected.limited || result.columns.length !== expected.columns.length) return false;
-    const names = result.columns.map(column => column.toLowerCase());
-    const columnOrder = expected.columns.map(column => names.indexOf(column.toLowerCase()));
-    if (columnOrder.includes(-1) || new Set(columnOrder).size !== names.length) return false;
-
-    function pack(rows, projection) {
-      const values = rows.map(row => JSON.stringify(projection(row), (_, value) =>
-        typeof value === 'number' && !Number.isFinite(value) ? { number: String(value) } : value));
-      return JSON.stringify(ordered ? values : values.sort());
-    }
-    return pack(result.rows, row => columnOrder.map(index => row[index])) === pack(expected.rows, row => row);
+    let pending;
+    worker.onmessage = ({ data }) => {
+      if (!pending) return;
+      const { resolve, reject } = pending;
+      pending = null;
+      if ('error' in data) reject(new Error(data.error));
+      else resolve(data.output);
+    };
+    worker.onerror = event => {
+      event.preventDefault();
+      worker.terminate();
+      queryRunner = runOnMainThread;
+      if (pending) {
+        const { index, source, resolve, reject } = pending;
+        pending = null;
+        runOnMainThread(index, source).then(resolve, reject);
+      }
+    };
+    return (index, source) => new Promise((resolve, reject) => {
+      pending = { index, source, resolve, reject };
+      worker.postMessage({ index, source });
+    });
   }
 
   async function runQuery() {
@@ -588,38 +575,9 @@
     showTab('result');
     renderOutput(state.output);
     try {
-      engine ||= loadEngine();
-      const SQL = await engine;
-      const db = createDatabase(SQL, datasets[tasks[index].dataset]);
-      try {
-        const result = select(db, source);
-        const task = tasks[index];
-        const expected = select(db, task.answer);
-        const sampleMatches = matchesAnswer(result, expected, task.ordered);
-        let correct = sampleMatches;
-        if (sampleMatches) {
-          const check = createDatabase(SQL, datasets[task.dataset], checkRows[task.dataset]);
-          try {
-            correct = matchesAnswer(select(check, source), select(check, task.answer), task.ordered);
-          } catch {
-            correct = false;
-          } finally {
-            check.close();
-          }
-        }
-        state.solved ||= correct;
-        state.output = {
-          state: correct ? 'correct' : 'review',
-          message: correct ? 'Задание решено' : 'Запрос выполнен',
-          detail: result.limited
-            ? 'Показаны первые 100 строк. Уточни запрос по условию задания.'
-            : sampleMatches && !correct ? 'На примере ответ верный. На дополнительных данных результат отличается. Проверь граничные случаи.'
-            : `Строк: ${result.rows.length}${correct ? '' : ' · Сверь результат с условием.'}`,
-          result,
-        };
-      } finally {
-        db.close();
-      }
+      queryRunner ||= createQueryRunner();
+      state.output = await queryRunner(index, source);
+      state.solved ||= state.output.state === 'correct';
     } catch (error) {
       state.output = { state: 'error', message: 'Не удалось выполнить запрос', detail: error.message };
     } finally {
@@ -660,6 +618,9 @@
     query.setSelectionRange(query.value.length, query.value.length);
     paintEditor();
   });
+  query.addEventListener('focus', () => {
+    queryRunner ||= createQueryRunner();
+  }, { once: true });
   query.addEventListener('input', () => {
     taskStates[current].draft = query.value;
     paintEditor();

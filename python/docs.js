@@ -1,15 +1,14 @@
 'use strict';
 
-const examples = document.querySelectorAll('.example');
-for (const example of examples) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'copy-code';
-  button.textContent = 'Копировать';
-  example.querySelector('figcaption').append(button);
-}
+const captions = document.querySelectorAll('.example > figcaption');
 
-if (examples.length) {
+if (captions.length) {
+  const template = document.createElement('button');
+  template.type = 'button';
+  template.className = 'copy-code';
+  template.textContent = 'Копировать';
+  for (const caption of captions) caption.append(template.cloneNode(true));
+
   document.addEventListener('click', async (event) => {
     const button = event.target.closest('button.copy-code');
     if (!button) return;
@@ -36,7 +35,9 @@ for (const link of links) {
   if (!linksBySection.has(id)) linksBySection.set(id, []);
   linksBySection.get(id).push(link);
 }
-const sections = [...document.querySelectorAll('main [id]')].filter((section) => linksBySection.has(section.id));
+const sections = linksBySection.size
+  ? [...document.querySelectorAll('main [id]')].filter((section) => linksBySection.has(section.id))
+  : [];
 const noActiveLinks = [];
 let activeLinks = links.filter((link) => link.hasAttribute('aria-current'));
 let activeSectionIndex;
@@ -71,8 +72,10 @@ function updateNavigation() {
   activeLinks = nextLinks;
 }
 
-if (sections.length) window.addEventListener('scroll', updateNavigation, { passive: true });
-updateNavigation();
+if (sections.length) {
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  updateNavigation();
+}
 
 const revealBlocks = document.querySelectorAll('.lesson-body > *, .lesson-list > li');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -81,29 +84,21 @@ if (revealBlocks.length) {
   const page = document.documentElement;
   const overview = document.querySelector('.overview');
   const canObserve = 'IntersectionObserver' in window;
-  const visibleBlocks = new Set();
-  let observer;
 
   // One class hides all pending blocks. Only intersecting blocks need DOM updates.
-
-  function preparePage() {
-    if (page.classList.contains('lesson-reveal')) return;
-    observer?.disconnect();
-    page.classList.add('lesson-preparing');
-    for (const block of visibleBlocks) block.classList.remove('revealing');
-    visibleBlocks.clear();
-  }
+  page.classList.add('lesson-preparing');
+  if (canObserve) page.classList.add('lesson-reveal');
 
   function showPage(event) {
     if (event.persisted) return;
     // Commit the paused appearance before restarting, including after a cached Back.
-    void page.offsetWidth;
+    if (!reduceMotion.matches) void page.offsetWidth;
     page.classList.remove('lesson-preparing');
     if (!canObserve) return;
 
     const delays = ['0ms', 'var(--intro-lead-delay)', 'var(--intro-description-delay)', 'var(--intro-footer-delay)'];
     let firstBatch = true;
-    observer = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver(entries => {
       let lead = '0ms';
       if (firstBatch) {
         const overviewBounds = overview.getBoundingClientRect();
@@ -114,10 +109,9 @@ if (revealBlocks.length) {
       }
       let step = 0;
       for (const { target, isIntersecting } of entries) {
-        if (isIntersecting && !visibleBlocks.has(target)) {
+        if (isIntersecting && !target.classList.contains('revealing')) {
           target.style.setProperty('--reveal-delay', `calc(${lead} + ${delays[step]})`);
           step = Math.min(step + 1, delays.length - 1);
-          visibleBlocks.add(target);
           target.classList.add('revealing');
           observer.unobserve(target);
         }
@@ -126,8 +120,6 @@ if (revealBlocks.length) {
     for (const block of revealBlocks) observer.observe(block);
   }
 
-  preparePage();
-  if (canObserve) page.classList.add('lesson-reveal');
   window.addEventListener('pageshow', showPage);
 }
 

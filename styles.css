@@ -128,27 +128,10 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
 @keyframes panel-art-scroll {
   to { transform: translateY(-50%); }
 }
-.portrait {
-  container-type: inline-size;
-  overflow: hidden;
-  --art-side-mask: linear-gradient(90deg, transparent, #000 9% 55%, transparent);
-}
 .project-preview {
   background:
     radial-gradient(ellipse at 36% 38%, rgba(128, 138, 161, .20), transparent 58%),
     linear-gradient(135deg, rgba(17, 20, 28, .80), rgba(4, 5, 9, .92) 68%, transparent);
-}
-.portrait::before {
-  content: '';
-  position: absolute;
-  /* The 360 × 450 collage repeats after travelling 1.25 panel widths. */
-  inset: 0 0 -125cqw;
-  background: url("images/charles-olivera.jpg") top center / 100% auto repeat-y;
-  animation: portrait-scroll 32s linear infinite paused;
-}
-.panel.is-active .portrait::before { animation-play-state: running; }
-@keyframes portrait-scroll {
-  to { transform: translateY(-125cqw); }
 }
 .collection-cover {
   background:
@@ -199,10 +182,12 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
   background: none;
   cursor: pointer;
   text-align: left;
+  color: inherit;
+  text-decoration: none;
 }
+[data-panel="sql"] .panel-trigger:is(:hover, :focus-visible) { color: #d7cdff; }
 .panel-title { position: absolute; top: 18px; left: calc(100% - 22px); transform: rotate(90deg); transform-origin: 0 0; white-space: nowrap; font-size: clamp(36px, 4.4vw, 76px); line-height: 1; font-weight: 400; letter-spacing: -.04em; }
 .panel-title { text-shadow: 0 2px 14px #000b; }
-
 .panel-title-python { font-size: clamp(31px, 3.7vw, 64px); letter-spacing: -.045em; }
 .panel-content {
   position: relative;
@@ -280,8 +265,6 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
   .panel-content { min-width: 0; padding: 180px 10px 30px 16px; }
   .panel-content h2 { font-size: clamp(23px, 5.9vw, 36px); }
   .collection-panel-content { padding-top: 125px; }
-  .collection-panel-content h2 { font-size: clamp(17px, 5.2vw, 36px); }
-
   .eyebrow { font-size: 10px; letter-spacing: .13em; }
   .short-line { margin: 22px 0; }
   .panel-description { font-size: 15px; margin: 22px 0 28px; }
@@ -295,8 +278,8 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
 
 .project-downloads { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; }
 .project-downloads .checksum-link { font-size: 11px; }
-.python-content h2, .project-content h2 { text-shadow: 0 1px 12px #000, 0 1px 4px #000; }
-.python-content .collection-link {
+:is(.python-content, .project-content, .sql-content) h2 { text-shadow: 0 1px 12px #000, 0 1px 4px #000; }
+:is(.python-content, .sql-content) .collection-link {
   margin-top: 20px;
   text-shadow: 0 1px 3px #000, 0 0 6px #000;
 }
@@ -318,25 +301,23 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
   .intro-contact { margin-top: 22px; }
 }
 
-.sql-anchor { color: #bfc2c8; text-decoration: none; transition: color 180ms; }
-.sql-anchor:hover, .sql-anchor:focus-visible { color: var(--paper); }
-@media (max-width: 700px) { .header-note.sql-anchor { display: inline; font-size: 10px; letter-spacing: .05em; } }
-
 .site-atmosphere {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  opacity: var(--atmosphere-opacity, 1);
 }
 
 .site-atmosphere-frame {
+  --atmosphere-drift: 0;
+  --atmosphere-position: right 35%;
   position: absolute;
-  inset: -96px 0;
-  transform: translateY(var(--atmosphere-offset, 0px));
-  background: url("images/black-hole-poster.jpg") 57% center / cover no-repeat;
-  opacity: .43;
+  inset: 0;
+  transform: translateY(calc(-5% * var(--atmosphere-drift))) scale(calc(1 + .14 * var(--atmosphere-drift)));
+  transform-origin: right center;
+  background: url("images/accretion-disk-poster.jpg") var(--atmosphere-position) / cover no-repeat;
+  opacity: .65;
 }
 
 .site-atmosphere-frame img {
@@ -344,37 +325,35 @@ h1 { font-size: 26px; letter-spacing: .13em; margin: 0; font-weight: 600; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 57% center;
+  object-position: var(--atmosphere-position);
   visibility: hidden;
 }
 
-.site-atmosphere-frame img.has-animation { visibility: visible; }
+.site-atmosphere.has-animation .site-atmosphere-frame { background-image: none; }
+.site-atmosphere.has-animation img { visibility: visible; }
 
 .site-atmosphere::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #000c, #0005 31%, transparent 60%, #0004),
-    linear-gradient(180deg, #0009, transparent 30%, #0002 70%, #000c);
+    linear-gradient(90deg, #0008, #0005 30%, transparent 63%),
+    linear-gradient(180deg, #0005, transparent 24%, #0002 64%, #000d);
 }
 
 @media (max-width: 700px) {
-  .site-atmosphere-frame { inset: -65px -32%; opacity: .36; }
+  .site-atmosphere-frame { opacity: .5; }
   .site-atmosphere::after {
-    background: linear-gradient(180deg, #000b, transparent 32%, #0002 68%, #000c);
+    background:
+      linear-gradient(90deg, #0005, transparent 60%),
+      linear-gradient(180deg, #0009, transparent 28%, #0008 58%, #000c);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-atmosphere-frame { transform: none; }
-  .site-atmosphere-frame img.has-animation { visibility: hidden; }
 }
 
-.sql-heading p {
-  color: #c5c6cf;
-  text-shadow: 0 1px 5px #000;
-}
 .project-content { padding-top: clamp(35px, 5vh, 65px); padding-right: 15px; }
 .project-entry { padding: 18px 0; border-bottom: 1px solid #ffffff38; }
 .project-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 15px; }
