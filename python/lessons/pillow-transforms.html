@@ -10,8 +10,9 @@
   <title>Библиотека PIL. Трансформация — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files" aria-current="page">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files" aria-current="page">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../files.html?v=docs4#pillow-transforms">Файлы и библиотеки</a>
+        <a class="lesson-back label" href="../files.html#pillow-transforms">Файлы и библиотеки</a>
         <h1>Библиотека PIL. Трансформация</h1>
         <p>Отфильтрованная красота</p>
       </header>
@@ -181,7 +182,7 @@ im2.save(&#x27;rotated.png&#x27;)</code></pre>
       </figure>
       <p>Другие афинные преобразования с помощью метода .transform() можете посмотреть самостоятельно.</p>
       <p>C помощью модуля ImageOps можно также выполнить преобразования изображения, например:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>ImageOps.invert(im) — негатив.
 ImageOps.grayscale(im) — ч/б.
 ImageOps.equalize(im) — выравнивание гистограммы.
@@ -199,8 +200,10 @@ im2 = im.filter(ImageFilter.GaussianBlur(radius=5))
 im2.save(&#x27;blurred.png&#x27;)</code></pre>
       </figure>
       <p>Можете посмотреть, что ещё есть в этом модуле в документации. Но вот вам парочка примеров:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Детализация
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>from PIL import ImageFilter
+
+# Детализация
 detailed = im.filter(ImageFilter.DETAIL)
 detailed.save(&quot;detailed.png&quot;)
 
@@ -216,10 +219,12 @@ edges.save(&quot;edges.png&quot;)</code></pre>
       <h2 id="topic-4">🪄 IF EXIF и ещё пара трюков</h2>
       <p>Изображения содержат не только пиксели, но и метаданные (EXIF), которые могут быть полезны.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Где-то раньше открыли картинку
+        <pre tabindex="0"><code>from PIL import Image, ExifTags
+
+image = Image.open(&quot;test_subjects.png&quot;)
 
 # Получаем метаданные изображения
-exif_data = image._getexif()
+exif_data = image.getexif()
 
 if exif_data:
     for tag_id, value in exif_data.items():
@@ -247,8 +252,10 @@ diff.save(&quot;diff.png&quot;)</code></pre>
       </figure>
       <p>Откроем секрет, мы этим модулем частенько пользуемся при проверке задач, где необходимо сравнивать картинку-результат работы программы с эталонным. Если картинки полностью идентичны, дифф будет полностью чёрной.</p>
       <p>С помощью модуля ImageStat можно получить некоторую статистическую информацию об изображении. Например, вот так можно получить средний цвет всех пикселей:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from PIL import ImageStat
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>from PIL import Image
+
+from PIL import ImageStat
 stat = ImageStat.Stat(im)
 avg = tuple(int(v) for v in stat.mean)  # Среднее по каналам
 Image.new(&quot;RGB&quot;, (200, 200), avg).save(&quot;avg_color.png&quot;)</code></pre>
@@ -262,8 +269,8 @@ Image.new(&quot;RGB&quot;, (200, 200), avg).save(&quot;avg_color.png&quot;)</cod
       <p>P. S. Лайфхак: тёмные круги от недосыпа под глазами в негативе будут светлыми.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="pillow-drawing.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="office-documents.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="pillow-drawing.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="office-documents.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

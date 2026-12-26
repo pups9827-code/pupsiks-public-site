@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таблицы (QTableWidget и QTableView), вкладки и стеки — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6" aria-current="true">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#pyqt6">Документация / PyQt6</a>
+        <h1 id="chapterTitle">Таблицы (QTableWidget и QTableView), вкладки и стеки</h1>
+        <p id="chapterSummary">Работа с CSV-данными, архитектура Model/View + Proxy и организация многостраничного UI</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><hr><h2 id="sec-table-choice"><code>QTableWidget</code> vs <code>QTableView</code></h2><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Подход</th><th>Как устроен</th><th>Плюсы</th><th>Когда выбирать</th></tr></thead><tbody><tr><td><strong><code>QTableWidget</code></strong></td><td>«Таблица с батарейкой»: хранит ячейки <code>QTableWidgetItem</code> прямо внутри себя</td><td>Быстрый старт, просто добавлять и красить ячейки</td><td>Небольшие таблицы и учебные проекты</td></tr><tr><td><strong><code>QTableView</code> + <code>QAbstractTableModel</code></strong></td><td>Разделяет данные (<strong>Model</strong>) и экран (<strong>View</strong>); фильтрация через <code>QSortFilterProxyModel</code></td><td>Не дублирует данные, мгновенно фильтрует и сортирует тысячи строк</td><td>Промышленные приложения, БД, большие CSV</td></tr></tbody></table></div><hr><h2 id="sec-tablewidget">Быстрый путь: <code>QTableWidget</code> и CSV</h2><p>В <code>QTableWidget</code> ячейки хранят не сырые строки и числа, а объекты <strong><code>QTableWidgetItem</code></strong>. Перед заполнением нужно задать количество строк и столбцов:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import csv
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QColor
+from PyQt6.QtWidgets import (
+    QApplication, QMainWindow, QWidget, QVBoxLayout,
+    QTableWidget, QTableWidgetItem, QPushButton, QFileDialog, QHeaderView
+)
+
+
+class QuickCSV(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle(&quot;CSV → QTableWidget&quot;)
+        self.table = QTableWidget()
+        self.table.setSortingEnabled(True)  # сортировка по клику на заголовок
+
+        open_btn = QPushButton(&quot;Открыть CSV...&quot;)
+        save_btn = QPushButton(&quot;Сохранить как CSV...&quot;)
+        open_btn.clicked.connect(self.open_csv)
+        save_btn.clicked.connect(self.save_csv)
+
+        central = QWidget()
+        lay = QVBoxLayout(central)
+        lay.addWidget(self.table)
+        lay.addWidget(open_btn)
+        lay.addWidget(save_btn)
+        self.setCentralWidget(central)
+
+    def open_csv(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, &quot;Открыть CSV&quot;, &quot;&quot;, &quot;CSV files (*.csv);;All files (*)&quot;
+        )
+        if not path:
+            return
+        with open(path, newline=&#39;&#39;, encoding=&quot;utf-8&quot;) as f:
+            rows = list(csv.reader(f))
+        if not rows:
+            return
+
+        self.table.clear()
+        self.table.setRowCount(len(rows) - 1)
+        self.table.setColumnCount(len(rows[0]))
+        self.table.setHorizontalHeaderLabels(rows[0])
+
+        for r, row in enumerate(rows[1:]):
+            for c, val in enumerate(row):
+                item = QTableWidgetItem(val)
+                if val.isdigit():
+                    item.setTextAlignment(
+                        Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+                    )
+                if val == &#39;true&#39;:
+                    item.setBackground(QColor(&quot;#14532d&quot;))
+                elif val == &#39;false&#39;:
+                    item.setBackground(QColor(&quot;#7f1d1d&quot;))
+                self.table.setItem(r, c, item)
+
+        header = self.table.horizontalHeader()
+        header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        header.setStretchLastSection(True)
+
+    def save_csv(self):
+        path, _ = QFileDialog.getSaveFileName(
+            self, &quot;Сохранить как&quot;, &quot;&quot;, &quot;CSV files (*.csv);;All files (*)&quot;
+        )
+        if not path:
+            return
+        with open(path, &quot;w&quot;, newline=&#39;&#39;, encoding=&quot;utf-8&quot;) as f:
+            writer = csv.writer(f)
+            headers = [
+                self.table.horizontalHeaderItem(i).text()
+                for i in range(self.table.columnCount())
+            ]
+            writer.writerow(headers)
+            for r in range(self.table.rowCount()):
+                row = [
+                    &quot;&quot; if (it := self.table.item(r, c)) is None else it.text()
+                    for c in range(self.table.columnCount())
+                ]
+                writer.writerow(row)</code></pre>
+        </figure><div class="callout warning">
+          <div class="callout-title">Почему у QTableWidgetItem не работает setStyleSheet?</div>
+          <div><p><code>QTableWidgetItem</code> — это <strong>не виджет</strong> (он не наследуется от <code>QWidget</code>). Чтобы покрасить отдельную ячейку, используйте <code>.setBackground(QColor(...))</code> и <code>.setForeground(QColor(...))</code> (передача голого <code>int</code> в PyQt6 вызовет <code>TypeError</code>).</p></div>
+        </div><hr><h2 id="sec-model-view">Продвинутый путь: <code>QAbstractTableModel</code> + <code>QSortFilterProxyModel</code></h2><p>В промышленных проектах данные отделяют от интерфейса:</p><div class="diagram-box">
+    <div class="diagram-head">Схема / Диаграмма (flowchart LR)</div>
+    <div class="flow-pills"><div class="flow-step">MCsvTableModel (источник правды: _headers, _rows)  →  (&quot;setSourceModel()&quot;)  PQSortFilterProxyModel (сортировка и фильтр без копирования)</div><div class="flow-step">P  →  (&quot;setModel()&quot;)  VQTableView (только отображает и редактирует)</div></div>
+  </div><h3>Ключевые методы своей модели (<code>QAbstractTableModel</code>)</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Метод модели</th><th>За что отвечает</th></tr></thead><tbody><tr><td><strong><code>rowCount</code> / <code>columnCount</code></strong></td><td>Сообщают <code>QTableView</code> размер таблицы</td></tr><tr><td><strong><code>data(index, role)</code></strong></td><td>Возвращает значение ячейки для конкретной роли (<code>DisplayRole</code> — показать, <code>EditRole</code> — редактировать)</td></tr><tr><td><strong><code>headerData(section, orientation, role)</code></strong></td><td>Подписи горизонтальных и вертикальных заголовков</td></tr><tr><td><strong><code>flags(index)</code></strong></td><td>Разрешения для ячейки (`ItemIsSelectable \</td><td>ItemIsEnabled \</td><td>ItemIsEditable`)</td></tr><tr><td><strong><code>setData(index, value, role)</code></strong></td><td>Сохраняет отредактированное значение и отправляет сигнал <code>dataChanged.emit(...)</code></td></tr><tr><td><strong><code>beginResetModel()</code> / <code>endResetModel()</code></strong></td><td>Сигналят таблице, что массив данных полностью перезагружен</td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>from PyQt6.QtCore import Qt, QAbstractTableModel, QVariant, QSortFilterProxyModel, QModelIndex
+
+
+class CsvTableModel(QAbstractTableModel):
+    def __init__(self, headers=None, rows=None, parent=None):
+        super().__init__(parent)
+        self._headers = headers or []
+        self._rows = rows or []
+
+    def rowCount(self, parent=None):
+        return len(self._rows)
+
+    def columnCount(self, parent=None):
+        return len(self._headers)
+
+    def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+        if not index.isValid():
+            return QVariant()
+        if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.EditRole):
+            return self._rows[index.row()][index.column()]
+        return QVariant()
+
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
+        if role != Qt.ItemDataRole.DisplayRole:
+            return QVariant()
+        if orientation == Qt.Orientation.Horizontal and 0 &lt;= section &lt; len(self._headers):
+            return self._headers[section]
+        return section + 1
+
+    def flags(self, index):
+        if not index.isValid():
+            return Qt.ItemFlag.ItemIsEnabled
+        return (
+            Qt.ItemFlag.ItemIsSelectable
+            | Qt.ItemFlag.ItemIsEnabled
+            | Qt.ItemFlag.ItemIsEditable
+        )
+
+    def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
+        if role == Qt.ItemDataRole.EditRole and index.isValid():
+            self._rows[index.row()][index.column()] = str(value)
+            self.dataChanged.emit(index, index, [role])
+            return True
+        return False</code></pre>
+        </figure><p>Чтобы подключить живой поиск по всем столбцам через <code>QLineEdit</code> и прокси-модель:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>self.model = CsvTableModel()
+self.proxy = QSortFilterProxyModel(self)
+self.proxy.setSourceModel(self.model)
+self.proxy.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+self.proxy.setFilterKeyColumn(-1)  # искать сразу во всех столбцах
+
+self.table.setModel(self.proxy)
+self.table.setSortingEnabled(True)
+self.search.textChanged.connect(self.proxy.setFilterFixedString)</code></pre>
+        </figure><div class="callout tip">
+          <div class="callout-title">Сохранение при активном фильтре (mapToSource)</div>
+          <div><p>Когда таблица отфильтрована или отсортирована через <code>QSortFilterProxyModel</code>, индекс строки <code>r</code> в <code>proxy</code> не совпадает с индексом строки в <code>model</code>. Чтобы взять исходную строку с учётом фильтра, используйте <code>src_row = self.proxy.mapToSource(self.proxy.index(r, 0)).row()</code>.</p></div>
+        </div><hr><h2 id="sec-tabs-stack">Организация UI: <code>QTabWidget</code> и <code>QStackedWidget</code></h2><p>Когда в одном окне нужно разместить разные экраны (таблица, графики, настройки или шаги мастера установки), используют два контейнера:</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Виджет</th><th>Аналогия</th><th>Кто переключает страницы</th><th>Когда применять</th></tr></thead><tbody><tr><td><strong><code>QTabWidget</code></strong></td><td>Папки с ярлыками (вкладки браузера)</td><td><strong>Пользователь</strong> кликает по вкладкам сверху (<code>addTab</code>)</td><td>Независимые разделы одного приложения</td></tr><tr><td><strong><code>QStackedWidget</code></strong></td><td>Стопка листов бумаги (виден только верхний)</td><td><strong>Программа</strong> вызывает <code>setCurrentIndex(i)</code></td><td>Пошаговые мастера (wizard), смена экранов меню/игры</td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code># Пример QTabWidget
+self.tabs = QTabWidget()
+self.tabs.addTab(self.tab_table, &quot;📊 Данные&quot;)
+self.tabs.addTab(self.tab_chart, &quot;📈 Графики&quot;)
+self.setCentralWidget(self.tabs)
+
+# Пример QStackedWidget
+self.stack = QStackedWidget()
+self.stack.addWidget(self.page1)  # индекс 0
+self.stack.addWidget(self.page2)  # индекс 1
+self.btn_next.clicked.connect(lambda: self.stack.setCurrentIndex(1))</code></pre>
+        </figure><details class="chapter-lab" data-lab="qt-tabs-stack-lab">
+          <summary>Интерактивная лаборатория: QTabWidget, QStackedWidget и фильтр QTableView</summary>
+          <p>Попереключайте вкладки, пошагайте по страницам QStackedWidget и проверьте живую фильтрацию таблицы через QSortFilterProxyModel.</p>
+          <div class="lab-mount" role="status"></div>
+        </details></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="pyqt6-textbrowser-menu-qss.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="pyqt6-sql-select-join.html">К следующему уроку →</a></nav>
+    </main>
+  </div>
+</body>
+</html>

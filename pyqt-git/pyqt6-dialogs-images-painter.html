@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Диалоги, работа с изображениями, QPainter и L-системы — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6" aria-current="true">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#pyqt6">Документация / PyQt6</a>
+        <h1 id="chapterTitle">Диалоги, работа с изображениями, QPainter и L-системы</h1>
+        <p id="chapterSummary">Показ картинок, системные диалоги, рисование на форме и фрактальная графика</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><hr><h2 id="sec-pixmap">Изображения: <code>QPixmap</code> + <code>QLabel</code></h2><p>В PyQt6 показ картинки разделён на два объекта:</p><ul><li><strong><code>QPixmap</code></strong> — хранит изображение в памяти (как «холст» или «холодильник»). Сам по себе ничего на экране не рисует.</li><li><strong><code>QLabel</code></strong> — виджет-«витрина», на который мы кладём <code>QPixmap</code> через <code>.setPixmap()</code>.</li></ul><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
+from PyQt6.QtWidgets import QApplication, QLabel, QMainWindow
+
+SCREEN_SIZE = [400, 400]
+
+
+class ScaledImageExample(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        # Распаковка списка в аргументы — удобно, если размер используется в нескольких местах
+        self.setGeometry(400, 400, *SCREEN_SIZE)
+        self.setWindowTitle(&#39;Масштабирование картинки&#39;)
+
+        # Если файл не найден, QPixmap просто окажется пустым (без исключения!)
+        self.pixmap = QPixmap(&#39;orig.jpg&#39;)
+
+        self.image = QLabel(self)
+        self.image.move(25, 25)
+        self.image.resize(350, 350)
+
+        # KeepAspectRatio сохраняет пропорции, SmoothTransformation сглаживает края
+        scaled = self.pixmap.scaled(
+            350,
+            350,
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        self.image.setPixmap(scaled)
+
+
+if __name__ == &#39;__main__&#39;:
+    app = QApplication(sys.argv)
+    ex = ScaledImageExample()
+    ex.show()
+    sys.exit(app.exec())</code></pre>
+        </figure><div class="callout tip">
+          <div class="callout-title">Масштабирование по одной стороне</div>
+          <div><p>Если известна только нужная ширина или высота, используйте <code>.scaledToWidth(width)</code> или <code>.scaledToHeight(height)</code> — вторую сторону Qt вычислит пропорционально.</p></div>
+        </div><hr><h2 id="sec-filedialog">Выбор файлов и папок: <code>QFileDialog</code></h2><p>Чтобы не зашивать пути в код и не заставлять пользователя печатать длинный путь руками, используют системный (нативный) диалог <code>QFileDialog</code>:</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Метод <code>QFileDialog</code></th><th>Что делает</th><th>Что возвращает</th></tr></thead><tbody><tr><td><strong><code>getOpenFileName(parent, title, dir, filter)</code></strong></td><td>Выбор одного файла для открытия</td><td>Кортеж <code>(путь, выбранный_фильтр)</code></td></tr><tr><td><strong><code>getOpenFileNames(parent, title, dir, filter)</code></strong></td><td>Выбор нескольких файлов сразу</td><td>Кортеж <code>(список_путей, выбранный_фильтр)</code></td></tr><tr><td><strong><code>getSaveFileName(parent, title, dir, filter)</code></strong></td><td>Диалог сохранения файла</td><td>Кортеж <code>(путь, выбранный_фильтр)</code></td></tr><tr><td><strong><code>getExistingDirectory(parent, title, dir)</code></strong></td><td>Выбор папки</td><td>Строка с путём (или <code>&quot;&quot;</code> при отмене)</td></tr></tbody></table></div><p>Разные фильтры разделяются <strong>двойной точкой с запятой <code>;;</code></strong>.</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>from PyQt6.QtWidgets import QFileDialog
+
+# Открытие одного файла
+fname, _ = QFileDialog.getOpenFileName(
+    self,
+    &#39;Выбрать картинку&#39;,
+    &#39;&#39;,
+    &#39;Картинка (*.jpg);;Картинка (*.png);;Все файлы (*)&#39;,
+)
+if fname:
+    self.pixmap = QPixmap(fname)
+
+# Открытие нескольких файлов
+files, _ = QFileDialog.getOpenFileNames(
+    self, &#39;Выберите файлы&#39;, &#39;&#39;, &#39;Картинки (*.jpg *.png);;Все файлы (*)&#39;
+)
+
+# Сохранение файла (обязательно распаковываем кортеж!)
+save_path, _ = QFileDialog.getSaveFileName(
+    self, &#39;Сохранить картинку&#39;, &#39;my_picture.png&#39;, &#39;PNG (*.png);;JPEG (*.jpg *.jpeg);;Все файлы (*)&#39;
+)
+if save_path:
+    self.pixmap.save(save_path)
+
+# Выбор директории
+folder = QFileDialog.getExistingDirectory(self, &#39;Выбрать папку с картинками&#39;, &#39;&#39;)</code></pre>
+        </figure><div class="callout danger">
+          <div class="callout-title">Не забудьте распаковать кортеж из getOpenFileName / getSaveFileName!</div>
+          <div><p>Функции <code>getOpenFileName</code> и <code>getSaveFileName</code> возвращают <strong>кортеж из двух строк</strong> <code>(&#39;&#39;, &#39;&#39;)</code> даже при нажатии «Отмена», а не пустую строку! Если забыть <code>fname, _ = ...</code> или <code>[0]</code>, проверка <code>if fname:</code> всегда будет истинной, а <code>.save(fname)</code> упадёт.</p></div>
+        </div><hr><h2 id="sec-input-dialogs"><code>QInputDialog</code>, <code>QColorDialog</code>, <code>QFontDialog</code> и <code>QMessageBox</code></h2><h3>1. Диалоги ввода данных: <code>QInputDialog</code></h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Метод</th><th>Для чего</th><th>Основные параметры</th><th>Возвращает</th></tr></thead><tbody><tr><td><strong><code>getText</code></strong></td><td>Ввод одной строки</td><td><code>(self, title, label)</code></td><td><code>(text, ok_pressed)</code></td></tr><tr><td><strong><code>getInt</code></strong></td><td>Целое число</td><td><code>(self, title, label, value, min, max, step)</code></td><td><code>(num, ok_pressed)</code></td></tr><tr><td><strong><code>getDouble</code></strong></td><td>Дробное число</td><td><code>(self, title, label, value, min, max, decimals)</code></td><td><code>(num, ok_pressed)</code></td></tr><tr><td><strong><code>getItem</code></strong></td><td>Выбор из списка</td><td><code>(self, title, label, items, current_idx, editable)</code></td><td><code>(item, ok_pressed)</code></td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>name, ok = QInputDialog.getText(self, &#39;Знакомство&#39;, &#39;Как тебя зовут?&#39;)
+age, ok = QInputDialog.getInt(self, &#39;Возраст&#39;, &#39;Сколько тебе лет?&#39;, 18, 0, 150, 1)
+rating, ok = QInputDialog.getDouble(self, &#39;Оценка&#39;, &#39;Оценка (0.0 - 10.0):&#39;, 8.5, 0.0, 10.0, 1)
+country, ok = QInputDialog.getItem(
+    self, &#39;Страна&#39;, &#39;Выбери страну:&#39;, (&#39;Россия&#39;, &#39;Германия&#39;, &#39;Япония&#39;), 0, False
+)</code></pre>
+        </figure><h3>2. Выбор цвета: <code>QColorDialog</code> и объект <code>QColor</code></h3><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>color = QColorDialog.getColor()
+if color.isValid():  # False, если пользователь нажал «Отмена»
+    # Автоматически подбираем контрастный цвет текста по яркости фона
+    text_color = &quot;white&quot; if color.lightness() &lt; 128 else &quot;black&quot;
+    self.color_btn.setStyleSheet(
+        f&#39;background-color: {color.name()}; color: {text_color};&#39;
+    )</code></pre>
+        </figure><p>Полезные методы <code>QColor</code>: <code>.name()</code> (<code>&#39;#rrggbb&#39;</code>), <code>.red()</code>, <code>.green()</code>, <code>.blue()</code> (<code>0–255</code>), <code>.hue()</code>, <code>.saturation()</code>, <code>.lightness()</code>, <code>.alpha()</code> (прозрачность <code>0–255</code>).</p><h3>3. Выбор шрифта: <code>QFontDialog</code> и объект <code>QFont</code></h3><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>font, ok_pressed = QFontDialog.getFont(self.label.font(), self)
+if ok_pressed:
+    self.label.setFont(font)
+    # Доступные свойства: font.family(), font.pointSize(), font.bold(), font.italic()</code></pre>
+        </figure><h3>4. Сообщения и подтверждения: <code>QMessageBox</code></h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Метод</th><th>Иконка и назначение</th><th>Когда применять</th></tr></thead><tbody><tr><td><strong><code>QMessageBox.information(...)</code></strong></td><td>ℹ️ Информация</td><td>Уведомление об успешном действии</td></tr><tr><td><strong><code>QMessageBox.warning(...)</code></strong></td><td>⚠️ Предупреждение</td><td>Некритичная проблема (например, несохранённые данные)</td></tr><tr><td><strong><code>QMessageBox.critical(...)</code></strong></td><td>🚨 Критическая ошибка</td><td>Сбой открытия файла, ошибка SQL</td></tr><tr><td><strong><code>QMessageBox.question(...)</code></strong></td><td>❓ Вопрос с кнопками</td><td>Подтверждение удаления или опасного действия</td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>answer = QMessageBox.question(
+    self,
+    &#39;Подтверждение&#39;,
+    &#39;Удалить файл навсегда?&#39;,
+    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+    QMessageBox.StandardButton.No,  # кнопка по умолчанию
+)
+if answer == QMessageBox.StandardButton.Yes:
+    print(&#39;Удаляем...&#39;)</code></pre>
+        </figure><hr><h2 id="sec-painter">Рисование на виджетах: <code>QPainter</code> и <code>paintEvent</code></h2><p>В PyQt6 рисовать прямо на виджете можно <strong>только внутри специального метода <code>paintEvent(self, event)</code></strong>, который Qt вызывает автоматически при создании окна, изменении размера или после вызова <strong><code>self.update()</code></strong>.</p><h3>Кисть (<code>QBrush</code>) vs Карандаш (<code>QPen</code>)</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Инструмент</th><th>За что отвечает</th><th>Основные методы рисования <code>QPainter</code></th></tr></thead><tbody><tr><td><strong><code>qp.setPen(QPen(...))</code></strong></td><td>Цвет, толщина и стиль <strong>контура / линий</strong></td><td><code>drawLine(x1, y1, x2, y2)</code>, <code>drawArc(...)</code></td></tr><tr><td><strong><code>qp.setBrush(QColor(...))</code></strong></td><td>Цвет <strong>заливки</strong> внутри замкнутых фигур</td><td><code>drawRect(x, y, w, h)</code>, <code>drawEllipse(x, y, w, h)</code>, <code>drawPolygon(...)</code>, <code>drawText(...)</code></td></tr></tbody></table></div><h3>Рисование по нажатию кнопки через <code>.update()</code></h3><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtGui import QPainter, QColor
+from PyQt6.QtWidgets import QWidget, QApplication, QPushButton
+
+
+class ConditionalPainter(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        self.setGeometry(300, 300, 200, 200)
+        self.setWindowTitle(&#39;Рисуем по требованию&#39;)
+        self.btn = QPushButton(&#39;Нарисовать флаг!&#39;, self)
+        self.btn.move(40, 155)
+        self.btn.resize(120, 30)
+        self.btn.clicked.connect(self.trigger_paint)
+        self.do_paint = False
+
+    def trigger_paint(self):
+        self.do_paint = True
+        # Ставит перерисовку в очередь событий Qt (не рисуем прямо здесь!)
+        self.update()
+
+    def paintEvent(self, event):
+        if self.do_paint:
+            qp = QPainter()
+            qp.begin(self)
+            self.draw_flag(qp)
+            qp.end()
+            self.do_paint = False
+
+    def draw_flag(self, qp):
+        qp.setBrush(QColor(255, 255, 255))
+        qp.drawRect(30, 30, 120, 30)
+        qp.setBrush(QColor(0, 57, 166))
+        qp.drawRect(30, 60, 120, 30)
+        qp.setBrush(QColor(213, 43, 30))
+        qp.drawRect(30, 90, 120, 30)</code></pre>
+        </figure><h3>Перевод математических координат в экранные (звезда)</h3><p>В математике ось <code>Y</code> направлена вверх, а в окне PyQt — вниз. При построении геометрических фигур (например, пятиконечной звезды по окружности) удобно написать функции перевода <code>xs(x)</code> и <code>ys(y)</code>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>from math import cos, pi, sin
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPainter, QPen
+
+SCREEN_SIZE = [500, 500]
+SIDE_LENGTH = 200
+SIDES_COUNT = 5
+
+
+def xs(x):
+    return x + SCREEN_SIZE[0] // 2
+
+
+def ys(y):
+    return SCREEN_SIZE[1] // 2 - y
+
+
+def draw_star(qp):
+    nodes = [
+        (SIDE_LENGTH * cos(i * 2 * pi / SIDES_COUNT),
+         SIDE_LENGTH * sin(i * 2 * pi / SIDES_COUNT))
+        for i in range(SIDES_COUNT)
+    ]
+    nodes2 = [(int(xs(n[0])), int(ys(n[1]))) for n in nodes]
+
+    # Внешний пятиугольник
+    for i in range(-1, len(nodes2) - 1):
+        qp.drawLine(*nodes2[i], *nodes2[i + 1])
+
+    # Красная звезда (соединяем вершины через одну)
+    qp.setPen(QPen(Qt.GlobalColor.red, 2))
+    for i in range(-2, len(nodes2) - 2):
+        qp.drawLine(*nodes2[i], *nodes2[i + 2])</code></pre>
+        </figure><hr><h2 id="sec-lsystem">L-системы и фракталы</h2><p><strong>L-система</strong> (система Линденмайера, 1968) строит сложные ветвящиеся фигуры и фракталы за два этапа:</p><ol><li><strong>Генерация L-строки:</strong> берём начальную строку (<strong>аксиому</strong>) и заданное число шагов заменяем в ней символы по правилам (<strong>теоремам</strong>).</li><li><strong>Отрисовка черепашкой:</strong> идём по символам получившейся строки и выполняем команды карандаша.</li></ol><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Символ</th><th>Действие художника-карандаша</th></tr></thead><tbody><tr><td><code>F</code></td><td>Нарисовать отрезок длиной шага <code>l</code> и переместиться вперёд</td></tr><tr><td><code>f</code></td><td>Переместиться вперёд <strong>без рисования</strong></td></tr><tr><td><code>+</code></td><td>Повернуться на угол <code>\varphi</code> по часовой стрелке</td></tr><tr><td><code>-</code></td><td>Повернуться на угол <code>\varphi</code> против часовой стрелки</td></tr><tr><td><code>[</code></td><td>Сохранить текущие координаты и угол в стек (начало ветки)</td></tr><tr><td><code>]</code></td><td>Вернуться к последнему сохранённому состоянию из стека</td></tr><tr><td>`\</td><td>`</td><td>Развернуться на <code>180^\circ</code></td></tr></tbody></table></div><h3>Математические формулы шага и поворота</h3><p>Если карандаш находится в точке <code>(x_0, y_0)</code>, угол равен <code>\alpha</code>, а длина шага — <code>l</code>, то новые координаты вычисляются так:</p><ul><li><strong>В радианах:</strong></li></ul><div class="callout info"><div class="callout-title">Формула</div><code>x_1 = x_0 + l \cdot \cos(\alpha), \qquad y_1 = y_0 + l \cdot \sin(\alpha)</code></div><ul><li><strong>В градусах</strong> (переводим через <code>math.radians(alpha)</code>):</li></ul><div class="callout info"><div class="callout-title">Формула</div><code>x_1 = x_0 + l \cdot \cos\left(\frac{\alpha \cdot \pi}{180}\right), \qquad y_1 = y_0 + l \cdot \sin\left(\frac{\alpha \cdot \pi}{180}\right)</code></div><ul><li><strong>Обновление угла:</strong> <code>alpha = (alpha + phi) % 360</code></li></ul><div class="callout info">
+          <div class="callout-title">Кривая Коха vs Кривая Гильберта</div>
+          <div><ul><li><strong>Кривая Коха:</strong> аксиома <code>F</code>, угол <code>60^\circ</code>, теорема <code>F -&gt; F-F++F-F</code>.</li><li><strong>Кривая Гильберта:</strong> аксиома <code>X</code>, угол <code>90^\circ</code>, теоремы <code>X -&gt; -YF+XFX+FY-</code>, <code>Y -&gt; +XF-YFY-FX+</code>. Символы <code>X</code> и <code>Y</code> участвуют только в разрастании строки, а при рисовании игнорируются!</li></ul></div>
+        </div><details class="chapter-lab" data-lab="qt-painter-lsystem-lab">
+          <summary>Интерактивная лаборатория: QPainter (Pen vs Brush) и симулятор L-систем</summary>
+          <p>Поэкспериментируйте с примитивами QPainter и посмотрите шаг за шагом, как растёт L-строка и рисуется кривая Коха, Гильберта и фрактальное дерево.</p>
+          <div class="lab-mount" role="status"></div>
+        </details></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="pyqt6-designer-layouts.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="pyqt6-textbrowser-menu-qss.html">К следующему уроку →</a></nav>
+    </main>
+  </div>
+</body>
+</html>

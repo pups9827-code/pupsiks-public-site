@@ -7,56 +7,6 @@ const panels = Array.from(panelsContainer.querySelectorAll('.panel'), element =>
   content: element.querySelector('.panel-content'),
 }));
 const hoverDevice = window.matchMedia('(any-hover: hover)');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const collectionForm = document.querySelector('.panel-collection-form');
-const collectionPassword = collectionForm.elements.password;
-const collectionSubmit = collectionForm.querySelector('button[type="submit"]');
-const collectionFeedback = document.querySelector('#collection-feedback');
-
-collectionPassword.addEventListener('input', () => {
-  collectionPassword.removeAttribute('aria-invalid');
-  collectionFeedback.textContent = '';
-});
-
-collectionForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  if (collectionSubmit.disabled) return;
-
-  collectionFeedback.textContent = '';
-  collectionPassword.removeAttribute('aria-invalid');
-  collectionSubmit.disabled = true;
-  try {
-    const response = await fetch(collectionForm.action, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: new URLSearchParams(new FormData(collectionForm)),
-    });
-
-    const destination = new URL(response.url, location.href);
-    if (response.status === 204 || (response.redirected && response.ok && destination.origin === location.origin && destination.pathname === '/presentation/')) {
-      collectionForm.reset();
-      location.assign('/presentation/collection.html');
-      return;
-    }
-
-    const failure = response.headers.get('content-type')?.includes('application/json')
-      ? await response.json()
-      : { message: response.status === 403 ? 'Неверный пароль.' : 'Не удалось проверить пароль. Попробуй ещё раз.' };
-    collectionFeedback.textContent = failure.message;
-    if (failure.code === 'invalid_password') {
-      collectionPassword.setAttribute('aria-invalid', 'true');
-      if (collectionForm.contains(document.activeElement)) {
-        collectionPassword.focus();
-        collectionPassword.select();
-      }
-    }
-  } catch {
-    collectionFeedback.textContent = 'Не удалось проверить пароль. Попробуй ещё раз.';
-  } finally {
-    collectionSubmit.disabled = false;
-  }
-});
-
 const terminalFeed = document.querySelector('.terminal-feed');
 const terminalLog = [
   'SIM_CORE :: INITIALIZE VIRTUAL CONSOLE',
@@ -73,36 +23,40 @@ const terminalLog = [
   '[trace] buffer flushed',
 ];
 
-const terminalLines = document.createDocumentFragment();
-for (let frame = 0; frame < 72; frame += 1) {
-  const line = document.createElement('span');
-  const event = terminalLog[frame % terminalLog.length];
-  const address = (0x3c40 + frame * 173).toString(16).toUpperCase();
-  const variant = frame % 4;
-  let metadata = '';
-  if (variant === 2) {
-    metadata = `  :: OFFSET=0x${address}`;
-  } else if (variant !== 0) {
-    const segment = String((frame * 7) % 41).padStart(2, '0');
-    metadata = variant === 1
-      ? `  :: TICK=${frame} / SECTOR_${segment}`
-      : `  :: MEMORY_MAP[${segment}] > FRAME_0x${address} > LOCAL_REPLAY`;
+function prepareTerminal() {
+  if (terminalFeed.childElementCount) return;
+  const terminalLines = document.createDocumentFragment();
+  for (let frame = 0; frame < 72; frame += 1) {
+    const line = document.createElement('span');
+    const event = terminalLog[frame % terminalLog.length];
+    const address = (0x3c40 + frame * 173).toString(16).toUpperCase();
+    const variant = frame % 4;
+    let metadata = '';
+    if (variant === 2) {
+      metadata = `  :: OFFSET=0x${address}`;
+    } else if (variant !== 0) {
+      const segment = String((frame * 7) % 41).padStart(2, '0');
+      metadata = variant === 1
+        ? `  :: TICK=${frame} / SECTOR_${segment}`
+        : `  :: MEMORY_MAP[${segment}] > FRAME_0x${address} > LOCAL_REPLAY`;
+    }
+    line.textContent = `0x${address}  ${event}${metadata}`;
+    terminalLines.append(line);
   }
-  line.textContent = `0x${address}  ${event}${metadata}`;
-  terminalLines.append(line);
-}
-terminalFeed.append(terminalLines);
+  terminalFeed.append(terminalLines);
 
-for (const group of document.querySelectorAll('[data-loop-copy]')) {
-  const copy = group.cloneNode(true);
-  copy.removeAttribute('data-loop-copy');
-  group.after(copy);
+  for (const group of document.querySelectorAll('[data-loop-copy]')) {
+    const copy = group.cloneNode(true);
+    copy.removeAttribute('data-loop-copy');
+    group.after(copy);
+  }
 }
 
 let activePanel = null;
 let widePanel = null;
 
 function setPreview(panel, active) {
+  if (active && panel.element.dataset.panel === 'python') prepareTerminal();
   panel.element.classList.toggle('is-active', active);
   panel.trigger.setAttribute('aria-expanded', String(active));
   panel.content.inert = !active;
@@ -128,21 +82,21 @@ function selectPanel(panel) {
 panels.forEach((panel, index) => {
   const { element, trigger } = panel;
 
-  element.addEventListener('pointerenter', (event) => {
-    if (collectionForm.contains(document.activeElement)) return;
-    if (event.pointerType !== 'touch' && hoverDevice.matches) selectPanel(panel);
+  // WebKit sometimes reports a touch as a click without pointerType.
+  // Only hover with a mouse. Focus alone must not consume the first tap.
+  element.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && hoverDevice.matches &&
+        !panelsContainer.querySelector('.panel-content :focus-visible')) selectPanel(panel);
   });
-
-  trigger.addEventListener('click', (event) => {
-    if (event.pointerType === 'touch' && panel === activePanel) {
-      selectPanel(null);
-    } else {
-      selectPanel(panel);
-    }
-  });
-
-  trigger.addEventListener('focus', () => {
-    if (trigger.matches(':focus-visible')) selectPanel(panel);
+  let pointer = '';
+  trigger.addEventListener('pointerdown', event => { pointer = event.pointerType; });
+  trigger.addEventListener('pointercancel', () => { pointer = ''; });
+  trigger.addEventListener('click', event => {
+    // Hover already opens the preview. Keep it open for the subsequent mouse click.
+    const fromMouse = event.detail > 0 && (pointer || event.pointerType) === 'mouse';
+    pointer = '';
+    const toggle = !(fromMouse && hoverDevice.matches);
+    selectPanel(toggle && panel === activePanel ? null : panel);
   });
 
   trigger.addEventListener('keydown', (event) => {
@@ -160,7 +114,7 @@ if (location.hash === '#sql-practice') location.replace('./sql/');
 // Leave the spines in place while the preview dissolves to black.
 panelsContainer.addEventListener('pointerleave', (event) => {
   if (event.pointerType === 'touch') return;
-  if (panelsContainer.querySelector(':focus-visible') || collectionForm.contains(document.activeElement)) return;
+  if (panelsContainer.querySelector(':focus-visible')) return;
   showPreview(null);
 });
 
@@ -172,33 +126,8 @@ panelsContainer.addEventListener('focusout', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  if (collectionForm.contains(document.activeElement)) activePanel?.trigger.focus({ preventScroll: true });
+  if (activePanel?.content.contains(document.activeElement)) activePanel?.trigger.focus({ preventScroll: true });
   selectPanel(null);
 });
 
-const guideLinks = document.querySelectorAll('.python-content .collection-link');
-let guideExit;
-
-function openGuide(event) {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-      event.altKey || event.shiftKey || reduceMotion.matches) return;
-
-  event.preventDefault();
-  if (guideExit) return;
-
-  guideExit = document.body.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: 420,
-    easing: 'ease',
-    fill: 'forwards',
-  });
-  const destination = event.currentTarget.href;
-  guideExit.onfinish = () => location.assign(destination);
-}
-
-for (const link of guideLinks) link.addEventListener('click', openGuide);
-
-// A page restored with Back keeps its animations, including their final frame.
-window.addEventListener('pageshow', () => {
-  guideExit?.cancel();
-  guideExit = undefined;
-});
+document.documentElement.classList.add('panels-ready');

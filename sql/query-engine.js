@@ -1,24 +1,13 @@
 'use strict';
 
-const runSqlPracticeQuery = (() => {
+self.runSqlPracticeQuery = (() => {
   const inWorker = typeof document === 'undefined';
   const base = new URL('.', inWorker ? self.location.href : document.currentScript.src);
-  let engine;
 
-  function loadScript(name) {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = new URL(name, base).href;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.append(script);
-    });
-  }
-
-  async function loadEngine() {
+  async function loadEngine({ signal, loadScript } = {}) {
     try {
       if (inWorker) {
-        importScripts('catalog.js?v=2', 'sql-wasm.js');
+        importScripts('catalog.js?v=3', 'sql-wasm.js');
       } else {
         await loadScript('sql-wasm.js');
       }
@@ -28,9 +17,14 @@ const runSqlPracticeQuery = (() => {
         delete window.pupsiksSqliteBytes;
         return await initSqlJs({ wasmBinary });
       }
-      return await initSqlJs({ locateFile: name => new URL(name, base).href });
+      // sql.js caches its initialization promise, including a rejected one.
+      // Complete the network step before initializing the module.
+      const response = await fetch(new URL('sql-wasm.wasm', base), { signal });
+      if (!response.ok) throw new Error('SQLite unavailable');
+      const wasmBinary = new Uint8Array(await response.arrayBuffer());
+      return await initSqlJs({ wasmBinary });
     } catch {
-      throw new Error('Не удалось загрузить SQLite. Обнови страницу и попробуй снова.');
+      throw new Error('Не удалось загрузить SQLite. Проверь соединение и нажми «Выполнить» ещё раз.');
     }
   }
 
@@ -94,9 +88,7 @@ const runSqlPracticeQuery = (() => {
     return pack(result.rows, row => columnOrder.map(index => row[index])) === pack(expected.rows, row => row);
   }
 
-  async function execute(index, source) {
-    engine ||= loadEngine();
-    const SQL = await engine;
+  function execute(SQL, index, source) {
     const { datasets, tasks, checkRows } = sqlCatalog;
     const task = tasks[index];
     const db = createDatabase(SQL, datasets[task.dataset]);
@@ -130,17 +122,29 @@ const runSqlPracticeQuery = (() => {
   }
 
   if (inWorker) {
-    self.addEventListener('message', async ({ data: { index, source } }) => {
+    // Drop a failed warm-up even if it happens before the first query.
+    const ready = loadEngine().catch(error => {
+      self.postMessage({ loadError: error.message });
+      return null;
+    });
+    self.addEventListener('message', async ({ data: { id, index, source } }) => {
+      const SQL = await ready;
+      if (!SQL) return;
+      self.postMessage({ id, started: true });
       try {
-        self.postMessage({ output: await execute(index, source) });
+        self.postMessage({ id, output: execute(SQL, index, source) });
       } catch (error) {
-        self.postMessage({ error: error.message });
+        self.postMessage({ id, error: error.message });
       }
     });
-    // Load SQLite while the learner writes. Report any load error on execution.
-    engine = loadEngine();
-    engine.catch(() => {});
   }
 
-  return execute;
+  // Cache only successful initialization in the offline / no-Worker path.
+  let engine;
+  return async (index, source, options) => {
+    const SQL = engine || await loadEngine(options);
+    if (options.signal.aborted) return;
+    engine = SQL;
+    return execute(SQL, index, source);
+  };
 })();

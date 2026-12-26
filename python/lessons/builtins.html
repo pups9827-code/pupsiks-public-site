@@ -10,8 +10,9 @@
   <title>Простые встроенные функции, math — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms" aria-current="page">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms" aria-current="page">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../algorithms.html?v=docs4#builtins">Линейные алгоритмы и циклы</a>
+        <a class="lesson-back label" href="../algorithms.html#builtins">Линейные алгоритмы и циклы</a>
         <h1>Простые встроенные функции, math</h1>
         <p>Как не перепутать апельсины с яблочным пирогом и посчитать его площадь</p>
       </header>
@@ -46,7 +47,7 @@
       <h2 id="topic-1">🧩Типы данных: Цифры, буквы и всё, что между ними, или Почему 5 ≠ &#x27;5&#x27;</h2>
       <p>Python как конструктор: каждый блок (данные) имеет свою форму (тип). На прошлом уроке мы не сильно акцентировали на этом внимание, но давайте вспомним пару важных тезисов оттуда:</p>
       <p>строки обязательно должны быть в кавычках;</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>input() всегда возвращает строку, пусть даже и пустую (когда пользователь просто нажал Enter).</code></pre>
       </figure>
       <p>Если вы вдруг забыли, то запись строки в переменную выглядит так:</p>
@@ -55,7 +56,7 @@
       </figure>
       <p>Но что, если мы не строчками хотим обмениваться как на рэп-баттле, а вызываем на дуэль математику?</p>
       <p>Пока будет катастрофа:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · TypeError</figcaption>
         <pre tabindex="0"><code>a = input()       # Пользователь вводит &#x27;5&#x27;  
 print(a + 1)      # Ошибка: нельзя сложить строку &#x27;5&#x27; и число 1</code></pre>
       </figure>
@@ -185,7 +186,7 @@ leftover_coins = gold_coins % pirates     # 3 (остаток)</code></pre>
       </figure>
       <p>Не пренебрегайте операциями целочисленного деления и получения остатка — часто с их помощью можно сделать алгоритмы значительно элегантнее, чем без них. Например, самая простая проверка на чётность — это получить остаток от деления на 2.</p>
       <p>Бывают случаи, когда нам нужно получить сразу и результат целочисленного деления, и остаток. В таких случаях на помощь придёт функция divmod(), с использованием которой последние две строчки предыдущего примера превратятся в:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>coins_per_pirate, leftover_coins = divmod(gold_coins, pirates)</code></pre>
       </figure>
       <h2 id="part-122">🚦 Приоритет операций: кто первый в очереди?</h2>
@@ -284,16 +285,18 @@ print(math.pi)  # 3.141592653589793</code></pre>
       </figure>
       <p>Давайте посмотрим на несколько функций из модуля math.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>math.sqrt(): Квадратный корень.
+        <pre tabindex="0"><code>import math
+
+# math.sqrt(): Квадратный корень.
 print(math.sqrt(25))  # 5.0
-math.ceil(): Округление вверх.
+# math.ceil(): Округление вверх.
 print(math.ceil(2.3))  # 3 (даже 2.1 станет 3)
-math.floor(): Округление вниз.
+# math.floor(): Округление вниз.
 print(math.floor(2.9))  # 2 (даже 2.999 не станет 3)
-math.hypot(): Значение гипотенузы по двум катетам
+# math.hypot(): Значение гипотенузы по двум катетам
 a, b = 3, 4  
 c = math.hypot(a, b)  # 5.0 (теорема Пифагора)
-math.log(): Логарифм числа по произвольному основанию, то есть в какую степень надо возвести основание, чтобы получилось заданное число.
+# math.log(): Логарифм числа по произвольному основанию, то есть в какую степень надо возвести основание, чтобы получилось заданное число.
 print(math.log(100, 10))  # 2.0 → потому что 10² = 100  
 print(math.log(8, 2))     # 3.0 → 2³ = 8
 # Если не указать второй аргумент, то будет по основанию e
@@ -313,7 +316,7 @@ print(math.log2(8)) # По основанию 2</code></pre>
       <p>1 радиан — это угол, при котором длина дуги равна радиусу.</p>
       <p>1 полный оборот = 2π радиан (~6.28). Почему? Потому что длина окружности равна 2πr.</p>
       <p>Формулы для перевода из градусов в радианы и обратно:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Формула</figcaption>
         <pre tabindex="0"><code>радианы = градусы × (π / 180)  
 градусы = радианы × (180 / π)  </code></pre>
       </figure>
@@ -322,16 +325,22 @@ print(math.log2(8)) # По основанию 2</code></pre>
       <p>Если подсунуть градусы — получите баги, достойные античной трагедии.</p>
       <p>К счастью, ничего самим считать нам не надо, библиотека math содержит все нужные функции. В радианы:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>angle_deg = 180  
+        <pre tabindex="0"><code>import math
+
+angle_deg = 180  
 angle_rad = math.radians(angle_deg)  # Ровно π радиан</code></pre>
       </figure>
       <p>И обратно:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>angle_deg = math.degrees(angle_rad)  # Снова 180 градусов</code></pre>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>import math
+
+angle_deg = math.degrees(angle_rad)  # Снова 180 градусов</code></pre>
       </figure>
       <p>Пример использования тригонометрических функций:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>angle_deg = 45  
+        <pre tabindex="0"><code>import math
+
+angle_deg = 45  
 angle_rad = math.radians(angle_deg)  # Конвертация в радианы  
 
 print(math.sin(angle_rad))      # ≈ 0.7071  
@@ -340,7 +349,9 @@ print(math.tan(angle_rad))      # ≈ 1.0  </code></pre>
       </figure>
       <p>Есть и обратные функции</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print(math.degrees(math.asin(0.7071)))  # Из значения синуса в значение угла в радианах и обратно в градусы ≈ 45.0  </code></pre>
+        <pre tabindex="0"><code>import math
+
+print(math.degrees(math.asin(0.7071)))  # Из значения синуса в значение угла в радианах и обратно в градусы ≈ 45.0  </code></pre>
       </figure>
       <h2 id="part-240">🌟 Итог: Математика побеждена! (Но это не точно.)</h2>
       <p>Вы узнали:</p>
@@ -351,8 +362,8 @@ print(math.tan(angle_rad))      # ≈ 1.0  </code></pre>
       <p>почему в ГДЗ по математике нет никакого смысла (как будто до этого урока он был).</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="environment.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="conditions.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="environment.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="conditions.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

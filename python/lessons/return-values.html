@@ -10,8 +10,9 @@
   <title>Функции. Возвращение значений — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#return-values">Функции</a>
+        <a class="lesson-back label" href="../functions.html#return-values">Функции</a>
         <h1>Функции. Возвращение значений</h1>
         <p>Создаём чёрные ящики</p>
       </header>
@@ -103,7 +104,7 @@ else:
       </figure>
       <p>Обратите внимание: это описание расположено в блоке кода с отступом.</p>
       <p>После объявления мы можем использовать нашу функцию solve_the_quadratic_equation() всякий раз, когда в нашем коде возникает необходимость найти корни квадратного уравнения:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>solve_the_quadratic_equation()
 # Какой-то 
 # Блок
@@ -153,7 +154,7 @@ print_elements([123, 456, 789])</code></pre>
       <p>При первом вызове функции print_elements() переменная elements будет равна friends_list. При втором вызове переменная elements будет равна [123, 456, 789].</p>
       <p>Для того чтобы функция смогла выполниться, сначала должны вычислиться все её аргументы. Аргументы вычисляются слева направо.</p>
       <p>Нетрудно догадаться, что при вызове ничего удивительного не происходит:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print_elements([&#x27;Hello&#x27;] + [&#x27;world&#x27;])</code></pre>
       </figure>
       <p>Списки сначала складываются, а затем передаются в функцию.</p>
@@ -191,7 +192,7 @@ def print_random_file(files):
     return x * 2</code></pre>
       </figure>
       <p>Эта функция получила число x в качестве аргумента, умножила его на 2 и вернула результат в основную программу. Значением, которое функция вернула, можно воспользоваться. Например, мы можем посчитать длину окружности с использованием этой функции:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>radius = 3
 length = 3.14 * double_it(radius)</code></pre>
       </figure>
@@ -275,14 +276,14 @@ print(my_sum([1, 2, 3, 4]))</code></pre>
       </figure>
       <p>Хотя return False не заключён ни в какое условие, выполняется он только тогда, когда элемент не найден. Если элемент найден, мы сразу выходим из функции и до этой строки просто не доходим. Оператор return очень удобен, когда нужно выйти из глубины функции.</p>
       <p>Такой преждевременный возврат из функции часто используют как условие-стражник (guard condition), которое не пропускает интерпретатор при невыполнении условий. Например, мы пишем функцию-калькулятор, которая принимает строку с арифметическим выражением и печатает результат на экране. Но если в функцию передана строка &#x27;quit&#x27;, мы должны выйти из функции, не пытаясь ничего вычислить. Один из способов записать это:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>def calculate(s):
     if s != &#x27;quit&#x27;:
         # ... сложная логика ...
         print(result)</code></pre>
       </figure>
       <p>Но бывает удобно убрать один, а иногда и несколько уровней вложенности, написав условие-стражник:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>def calculate(s):
     if s == &#x27;quit&#x27;:
         return
@@ -306,15 +307,17 @@ print(get_coordinates(&quot;Клад&quot;))  # =&gt; (1, 2)</code></pre>
       </figure>
       <p>Команда возврата нескольких значений</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>return x, y</code></pre>
+        <pre tabindex="0"><code>def coordinates(x, y):
+    return x, y</code></pre>
       </figure>
       <p>снаружи функции идентична команде возврата кортежа с этими значениями</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>return (x, y)</code></pre>
+        <pre tabindex="0"><code>def coordinates(x, y):
+    return (x, y)</code></pre>
       </figure>
       <p>Но первый вариант ведь красивее? Используйте его.</p>
       <p>Это работает, только когда аргументов больше одного:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>return 1 не эквивалентен return (1,) — в первом случае вернётся число, а во втором — кортеж из одного элемента.
 return не эквивалентен return tuple() — в первом случае вернётся None, а во втором — пустой кортеж.</code></pre>
       </figure>
@@ -335,7 +338,7 @@ result = get_coordinates(&#x27;Клад&#x27;)
 print(result)  # =&gt; (1, 2)</code></pre>
       </figure>
       <p>Воспользоваться множественным присваиванием, тогда значения автоматически будут распределены по разным переменным.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>x, y = get_coordinates(&#x27;Кошачий лоток&#x27;)
 print(x)  # =&gt; 3
 print(y)  # =&gt; 4</code></pre>
@@ -348,14 +351,14 @@ print(y)  # =&gt; 4</code></pre>
         return 1.5, 2.5
     else:
         return 1.5, 2.5, 0
-Теперь вызов x, y = get_coordinates(index) будет ломаться на нечётных индексах, а x, y, z = get_coordinates(index) — на чётных индексах. В итоге мы не сможем записать ни один из вариантов так, чтобы он не сломался при каких-нибудь условиях.</code></pre>
+# Теперь вызов x, y = get_coordinates(index) будет ломаться на нечётных индексах, а x, y, z = get_coordinates(index) — на чётных индексах. В итоге мы не сможем записать ни один из вариантов так, чтобы он не сломался при каких-нибудь условиях.</code></pre>
       </figure>
       <h2 id="part-268">🌟 Итог: потрясающая функциональность</h2>
       <p>Сегодня мы узнали, что:</p>
       <p>функции устраняют дублирование — пишите один раз, используйте много раз;</p>
       <p>имена имеют значение — называйте функции так, чтобы было понятно их назначение (надеемся, что это правило вы уже успешно применяете с именами переменных);</p>
       <p>аргументы функций делают код гибким;</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>return — это ответ функции: без него функция возвращает None;</code></pre>
       </figure>
       <p>множественный возврат работает через запаковку значений в кортеж;</p>
@@ -364,8 +367,8 @@ print(y)  # =&gt; 4</code></pre>
       <p>P. S. Хорошая функция должна делать что-то одно, но делать это хорошо</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="office-documents.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="scope.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="office-documents.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="scope.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

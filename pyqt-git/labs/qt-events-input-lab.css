@@ -46,7 +46,7 @@
   }
 
 [data-lab-layout="layout-1"] { display:flex;flex-direction:column;gap:12px; }
-[data-lab-layout="layout-2"] { outline:none;border-color:#34d39966; }
+[data-lab-layout="layout-2"] { border-color:#34d39966; }
 [data-lab-layout="layout-3"] { font-family:monospace;font-size:13px;line-height:1.8;color:#ececf1; }
 [data-lab-layout="layout-4"] { color:#34d399; }
 [data-lab-layout="layout-5"] { color:#818cf8; }

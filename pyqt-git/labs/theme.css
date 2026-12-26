@@ -16,7 +16,7 @@
 
   --text-primary: #ececf1;
   --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-muted: #92929d;
 
   --accent-emerald: #34d399;
   --accent-emerald-dim: rgba(52, 211, 153, 0.14);
@@ -317,7 +317,6 @@ input[type="range"] {
   height: 5px;
   border-radius: 99px;
   background: #282832;
-  outline: none;
 }
 
 input[type="range"]::-webkit-slider-thumb {
@@ -404,4 +403,10 @@ input[type="range"]::-webkit-slider-thumb {
 :focus-visible {
   outline: 2px solid var(--accent-emerald);
   outline-offset: 3px;
+}
+
+.code-box pre:focus-visible { outline-offset: -2px; }
+.lab-shell { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

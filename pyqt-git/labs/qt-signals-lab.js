@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -46,7 +48,7 @@ export const markup = `
 
       <div class="panel-box">
         <div class="panel-label"><span>Журнал событий (Event Log)</span><span>в реальном времени</span></div>
-        <div class="log-feed" id="logFeed"></div>
+        <div class="log-feed" id="logFeed" tabindex="0" role="log" aria-label="Журнал событий"></div>
       </div>
     </div>
 
@@ -58,7 +60,7 @@ export const markup = `
           <span>Python · Активный фрагмент</span>
           <button class="copy-mini" id="copyBtn">Копировать</button>
         </div>
-        <pre id="codeOut"></pre>
+        <pre tabindex="0" id="codeOut"></pre>
       </div>
 
       <div class="callout-card" id="explainCard">
@@ -151,9 +153,9 @@ export function initialize(shadow) {
 
       codeOut.textContent = useParensBug
         ? `# ❌ ОШИБКА: скобки () вызывают функцию прямо сейчас!
-  self.btn.clicked.connect(self.count())`
+self.btn.clicked.connect(self.count())`
         : `# ✓ ВЕРНО: передаём ссылку на метод без скобок
-  self.btn.clicked.connect(self.count)`;
+self.btn.clicked.connect(self.count)`;
 
       explainCard.className = useParensBug ? 'callout-card err' : 'callout-card';
       explainTitle.textContent = useParensBug ? 'ЧАСТАЯ ОШИБКА НОВИЧКОВ' : 'ПРАВИЛЬНАЯ ПЕРЕДАЧА СЛОТА';
@@ -177,6 +179,7 @@ export function initialize(shadow) {
 
       const inp = document.createElement('input');
       inp.className = 'qt-input';
+      inp.setAttribute('aria-label', 'Имя для приветствия');
       inp.placeholder = 'Введите имя...';
       inp.addEventListener('input', () => {
         const text = inp.value;
@@ -192,11 +195,11 @@ export function initialize(shadow) {
       codeOut.textContent =
   `self.name_input.textChanged.connect(self.update_greeting)
 
-  def update_greeting(self, text):
-      if text:
-          self.label.setText(f"Привет, {text}!")
-      else:
-          self.label.setText("Привет, ... напиши уже своё имя!")`;
+def update_greeting(self, text):
+    if text:
+        self.label.setText(f"Привет, {text}!")
+    else:
+        self.label.setText("Привет, ... напиши уже своё имя!")`;
 
       explainCard.className = 'callout-card';
       explainTitle.textContent = 'СИГНАЛ С ДАННЫМИ';
@@ -238,11 +241,11 @@ export function initialize(shadow) {
 
       codeOut.textContent =
   `self.button_1.clicked.connect(self.run)
-  self.button_2.clicked.connect(self.run)
+self.button_2.clicked.connect(self.run)
 
-  def run(self):
-      btn = self.sender()  # ссылка на нажатый виджет
-      self.label.setText(btn.text())`;
+def run(self):
+    btn = self.sender()  # ссылка на нажатый виджет
+    self.label.setText(btn.text())`;
 
       explainCard.className = 'callout-card warn';
       explainTitle.textContent = 'КОГДА ИСПОЛЬЗОВАТЬ SENDER()';
@@ -269,9 +272,7 @@ export function initialize(shadow) {
   });
 
   shadow.getElementById('copyBtn').addEventListener('click', (e) => {
-    navigator.clipboard?.writeText(codeOut.textContent);
-    e.target.textContent = 'Скопировано!';
-    setTimeout(() => e.target.textContent = 'Копировать', 1200);
+    globalThis.copyCode(e.currentTarget, codeOut);
   });
 
   render();

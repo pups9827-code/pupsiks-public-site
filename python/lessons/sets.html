@@ -10,8 +10,9 @@
   <title>Множества — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections" aria-current="page">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections" aria-current="page">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../collections.html?v=docs4#sets">Коллекции</a>
+        <a class="lesson-back label" href="../collections.html#sets">Коллекции</a>
         <h1>Множества</h1>
         <p>Мы два раза не повторяем. Мы два раза не повторяем</p>
       </header>
@@ -110,7 +111,7 @@ nums.update({5, 6}, (7, 8), &quot;9A&quot;)
       </figure>
       <p>Удалить элемент из множества можно тремя способами:</p>
       <p>метод .remove() — удаляет элемент по значению; если такого нет — ошибка KeyError;</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · KeyError</figcaption>
         <pre tabindex="0"><code>fruits = {&#x27;яблоко&#x27;, &#x27;банан&#x27;}
 fruits.remove(&#x27;банан&#x27;)
 print(fruits)  # {&#x27;яблоко&#x27;}
@@ -187,7 +188,7 @@ print(b.issuperset(a))  # True
 print(a == b)           # False</code></pre>
       </figure>
       <p>Или можно использовать операторы:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(a &lt;= b)  # Подмножество (включающее).
 print(a &lt; b)  # Строгое подмножество.
 print(b &gt;= a)  # Надмножество.</code></pre>
@@ -228,7 +229,7 @@ print(999999 in huge_set)   # Быстро!</code></pre>
       <p>Когда мы обходим множество в Python, его элементы не отсортированы и их порядок может отличаться между запусками. Но внутри одного запуска порядок, как правило, стабильный.</p>
       <p>Почему так происходит? Множества (и словари) в Python построены на хеш-таблицах. А это значит, что каждый элемент вычисляет свой хеш — специальное число, которое показывает, где его хранить в множестве.</p>
       <p>Расположение элементов зависит от их хешей,внутреннего размера таблицы (который может меняться при росте множества), а также начального значения «рандомизации» хешей. Если кратко, то, чтобы избежать некоторых атак (например, DOS на сервер через словарь), Python по умолчанию рандомизирует хеши объектов между запусками. Это значит, что один и тот же объект («кот») может иметь разный хеш при каждом новом запуске скрипта.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>Рандомизацию хешей можно отключить ключом запуска интерпретатора PYTHONHASHSEED=0, но крайне не рекомендуется.</code></pre>
       </figure>
       <p>И вообще, все операции с множествами внутри осуществляются не с самими элементами, а с их хешами для увеличения скорости, например сравнение множеств. При добавлении элемента в множество, вычисляется хеш-значение; если его нет в множестве, то элемент добавляется, иначе просто игнорируется.</p>
@@ -243,7 +244,7 @@ print(a == b, b == c, a == c)</code></pre>
       <p>Попробуйте разобраться, почему оно так работает, информации в этом пункте для этого достаточно 😎.</p>
       <h2 id="part-163">❄️ Холодный бонус</h2>
       <p>В Python существуют неизменяемые множества frozenset:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · AttributeError</figcaption>
         <pre tabindex="0"><code>vip = frozenset([&quot;Иван&quot;, &quot;Маша&quot;])
 vip.add(&quot;Петя&quot;)  # Ошибка: нельзя изменить frozenset!</code></pre>
       </figure>
@@ -294,8 +295,8 @@ print(a is None)     # ...вот так — правильно!</code></pre>
       <p>P. S. S. Даже если вам будет одиноко, помните, что вы не одни — у вас всегда есть None</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="lists.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="conversions.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="lists.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="conversions.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

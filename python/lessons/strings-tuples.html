@@ -10,8 +10,9 @@
   <title>Строки и кортежи — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections" aria-current="page">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections" aria-current="page">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../collections.html?v=docs4#strings-tuples">Коллекции</a>
+        <a class="lesson-back label" href="../collections.html#strings-tuples">Коллекции</a>
         <h1>Строки и кортежи</h1>
         <p>Неизменный порядок</p>
       </header>
@@ -62,18 +63,18 @@ line3 = &quot;&quot;&quot;Это
 line4 = &#x27;&#x27;&#x27;И это 
 многострочная 
 строка&#x27;&#x27;&#x27;
-line5 = (&quot;Это длинная строка. Просто &quot;</code></pre>
+line5 = (&quot;Это длинная строка. Просто &quot;
+         &quot;очень длинная строка, сложно представить, зачем &quot;
+         &quot;мне тут могла бы пригодиться строка настолько &quot;
+         &quot;большой длины&quot;)</code></pre>
       </figure>
-      <p>&quot;очень длинная строка, сложно представить, зачем &quot;</p>
-      <p>&quot;мне тут могла бы пригодиться строка настолько &quot;</p>
-      <p>&quot;большой длины&quot;)</p>
       <p>Получить как результат выполнения функции. Например, ввод от пользователя или преобразование какого-нибудь значения к строке:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
         <pre tabindex="0"><code>line6 = input()  # Что бы ни ввёл пользователь, сначала воспринимаем это как строку.
 line7 = str(100500)</code></pre>
       </figure>
       <p>А ещё мы можем получить новую строку, прибавив к одной строке другую (конкатенация) или умножив строку на число (дублирование).</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>new_line = line6 + line7  # Складываем две строки и получаем третью.
 new_line += line5  # Берём строку new_line, прибавляем к ней line5 и получаем НОВУЮ строку, которую записываем под именем new_line.</code></pre>
       </figure>
@@ -92,18 +93,18 @@ print(line[0])  # Первая буква строки.
 print(line[5])  # Шестая буква строки (или буква с индексом 5).</code></pre>
       </figure>
       <p>Как получить последнюю букву строки? Очень просто. Как и во всех других языках программирования, надо вычислить длину строки и вычесть единицу:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(line[len(line) - 1])  # Последняя буква.
 print(line[len(line) - 5])  # Пятая буква с конца.</code></pre>
       </figure>
       <p>Однако программисты на Python оказались ленивее многих других и задали себе вопрос — а может, выкинуть вычисление длины строки из формулы? Зачем писать это выражение каждый раз? (Можно, конечно, заранее один раз сохранить в переменную и использовать её, но это тоже лень.) Так появились отрицательные индексы.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># После унарного минуса пробел можно (и даже нужно) не ставить.
 print(line[-1])  # Последняя буква.
 print(line[-5])  # Пятая буква с конца.</code></pre>
       </figure>
       <p>С индексами надо быть аккуратными: если попробовать получить букву по индексу, которого нет в строке, то получите ошибку IndexError.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · IndexError</figcaption>
         <pre tabindex="0"><code>print(&#x27;&#x27;[100500])  # IndexError — в пустой строке нет буквы с таким индексом (никакой нет).</code></pre>
       </figure>
       <h2 id="part-58">🎯 Мы тебя достанем так или иначе</h2>
@@ -285,6 +286,7 @@ random_info = 42, &quot;Python&quot;, True  # Тут скобки не обяз�
 card = (&#x27;7&#x27;, &#x27;пик&#x27;)           
 
 # Никто не запретит положить кортеж в кортеж и т. д.
+coords = (12, 34)
 treasure = (&quot;Клад&quot;, coords)
 
 # Пустой кортеж (из 0 элементов).
@@ -298,9 +300,9 @@ tuple_str = (
     &quot;тоже&quot;,
     &quot;можно&quot;,
     &quot;задавать&quot;,
-    &quot;кортеж&quot;</code></pre>
+    &quot;кортеж&quot;
+)  # Скобки обязательны.</code></pre>
       </figure>
-      <p>)  # Скобки обязательны.</p>
       <p>Кортежи поддерживают следующие операции (почти как строки):</p>
       <p>подсчёт количества элементов с помощью len(),</p>
       <p>проверка вхождения элемента с помощью in,</p>
@@ -340,10 +342,10 @@ print(pizza_tuple.count(&quot;пепперони&quot;))  # 3 (количест�
 print(pizza_tuple.index(&quot;4 сыра&quot;))  # 3 (индекс &quot;4 сыра&quot;)</code></pre>
       </figure>
       <p>Можно в кортеже найти максимальный (max()) или минимальный элемент (min()), но все элементы должны быть сравнимыми между собой.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · TypeError</figcaption>
         <pre tabindex="0"><code>print(max(10, 30, 20.5))  # -&gt; 30
 print(min(&quot;python&quot;, &quot;java&quot;, &quot;c++&quot;))  # -&gt; с++ — раньше других по алфавиту.
-print(max(10, 20, &quot;python&quot;))  # -&gt; ValueError — нельзя сравнить число со строкой. </code></pre>
+print(max(10, 20, &quot;python&quot;))  # -&gt; TypeError — нельзя сравнить число со строкой. </code></pre>
       </figure>
       <p>А ещё можно посчитать сумму элементов кортежа (если все они — числа):</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
@@ -411,8 +413,8 @@ a3 = int(&#x27;0xff&#x27;, 16)   # 255</code></pre>
       <p>P. S. Строки и кортежи учат нас важному: иногда, чтобы что-то изменить, нужно создать новое.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="nested-loops.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="lists.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="nested-loops.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="lists.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

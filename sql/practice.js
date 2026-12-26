@@ -10,15 +10,16 @@
   const lines = $('sql-lines');
   const highlight = $('sql-highlight');
   const run = $('sql-run');
+  const stop = $('sql-stop');
   const tabs = Array.from(document.querySelectorAll('.sql-tabs [role="tab"]'));
   const renderedDataTabs = new Set();
-  const taskStates = tasks.map(task => ({ draft: task.initial, output: null, solved: false }));
+  const taskStates = tasks.map(task => ({ draft: task.initial, revision: 0, solved: false }));
   let current = 0;
   let levelTasks = [];
   const lastTaskByLevel = new Map();
-  let queryRunner;
-  let mainThreadScript;
-  let running = false;
+  let worker;
+  let activeRun;
+  let nextRunId = 0;
 
   const tokens = /(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:''|[^'])*(?:'|$)|"(?:""|[^"])*(?:"|$))|\b(SELECT|FROM|AS|WHERE|AND|OR|NOT|IN|LIKE|IS|NULL|BETWEEN|ORDER|BY|ASC|DESC|GROUP|HAVING|JOIN|INNER|LEFT|OUTER|CROSS|ON|USING|LIMIT|OFFSET|DISTINCT|COUNT|SUM|AVG|MIN|MAX|CASE|WHEN|THEN|ELSE|END|WITH|RECURSIVE|UNION|ALL|EXISTS)\b|\b(\d+(?:\.\d+)?)\b/gi;
   const tokenClasses = ['sql-comment', 'sql-string', 'sql-keyword', 'sql-number'];
@@ -54,8 +55,7 @@
     const insertion = (needsSpace(left) ? ' ' : '') + value + (needsSpace(right) ? ' ' : '');
     query.focus();
     query.setRangeText(insertion, selectionStart, selectionEnd, 'end');
-    taskStates[current].draft = query.value;
-    paintEditor();
+    editQuery();
   }
 
   function schemaButton(label) {
@@ -479,6 +479,7 @@
   }
 
   function showTask(index) {
+    cancelQuery();
     current = index;
     const task = tasks[index];
     if (activeDataset !== task.dataset) {
@@ -514,77 +515,150 @@
     paintEditor();
     renderSteps();
     showTab('result');
-    renderOutput(state.output);
+    renderOutput(null);
   }
 
-  const engineURL = new URL('query-engine.js?v=1', assetDirectory);
-
-  async function runOnMainThread(index, source) {
-    mainThreadScript ||= new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = engineURL.href;
-      script.onload = resolve;
-      script.onerror = () => reject(new Error('Не удалось загрузить SQLite. Обнови страницу и попробуй снова.'));
-      document.head.append(script);
-    });
-    await mainThreadScript;
-    return runSqlPracticeQuery(index, source);
+  function editQuery() {
+    cancelQuery();
+    const state = taskStates[current];
+    state.draft = query.value;
+    state.revision++;
+    if ($('sql-feedback').dataset.state !== 'idle') renderOutput(null);
+    paintEditor();
   }
 
-  function createQueryRunner() {
-    if (location.protocol === 'file:' || !window.Worker) return runOnMainThread;
+  const engineURL = new URL('query-engine.js?v=3', assetDirectory);
+  const fallback = $('sql-fallback');
+  fallback.hidden = location.protocol !== 'file:' && Boolean(window.Worker);
+  const loadBudget = 15000;
+  const queryBudget = 4000;
 
-    let worker;
+  async function runOnMainThread(request) {
+    request.controller = new AbortController();
+    const { signal } = request.controller;
+    function loadScript(name) {
+      return new Promise((resolve, reject) => {
+        if (signal.aborted) return reject(signal.reason);
+        const script = document.createElement('script');
+        script.src = new URL(name, assetDirectory).href;
+        const abort = () => {
+          script.remove();
+          reject(signal.reason);
+        };
+        signal.addEventListener('abort', abort, { once: true });
+        script.onload = () => {
+          signal.removeEventListener('abort', abort);
+          resolve();
+        };
+        script.onerror = () => {
+          signal.removeEventListener('abort', abort);
+          script.remove();
+          reject(new Error('Не удалось загрузить SQLite. Проверь соединение и нажми «Выполнить» ещё раз.'));
+        };
+        document.head.append(script);
+      });
+    }
+    if (!window.runSqlPracticeQuery) await loadScript(engineURL);
+    const output = await window.runSqlPracticeQuery(request.index, request.source, { signal, loadScript });
+    finish(request, output);
+  }
+
+  function setBusy(busy) {
+    const hadFocus = document.activeElement === (busy ? run : stop);
+    run.hidden = run.disabled = busy;
+    stop.hidden = !busy;
+    if (hadFocus) (busy ? stop : run).focus({ preventScroll: true });
+  }
+
+  function finish(request, output) {
+    if (request !== activeRun) return;
+    clearTimeout(request.timer);
+    request.controller?.abort();
+    activeRun = null;
+    setBusy(false);
+    const state = taskStates[current];
+    if (current !== request.index || state.revision !== request.revision || query.value !== request.source) {
+      renderOutput(null);
+      return;
+    }
+    if (output?.state === 'correct') {
+      state.solved = true;
+      renderSteps();
+    }
+    renderOutput(output);
+  }
+
+  function discardWorker() {
+    worker?.terminate();
+    worker = null;
+  }
+
+  function cancelQuery(message) {
+    if (!activeRun) return;
+    discardWorker();
+    finish(activeRun, message ? { state: 'idle', message, detail: 'Можно изменить запрос и запустить снова.' } : null);
+  }
+
+  function fail(request, detail) {
+    if (request !== activeRun) return;
+    discardWorker();
+    finish(request, { state: 'error', message: 'Не удалось выполнить запрос', detail });
+  }
+
+  function startWorker() {
+    if (worker || location.protocol === 'file:' || !window.Worker) return;
     try {
       worker = new Worker(engineURL);
+      fallback.hidden = true;
     } catch {
-      return runOnMainThread;
+      fallback.hidden = false;
+      return; // Worker API unavailable. No query has been sent.
     }
-    let pending;
-    worker.onmessage = ({ data }) => {
-      if (!pending) return;
-      const { resolve, reject } = pending;
-      pending = null;
-      if ('error' in data) reject(new Error(data.error));
-      else resolve(data.output);
-    };
-    worker.onerror = event => {
-      event.preventDefault();
-      worker.terminate();
-      queryRunner = runOnMainThread;
-      if (pending) {
-        const { index, source, resolve, reject } = pending;
-        pending = null;
-        runOnMainThread(index, source).then(resolve, reject);
+    const instance = worker;
+    instance.onmessage = ({ data }) => {
+      const request = activeRun;
+      if (worker !== instance) return;
+      if (data.loadError) {
+        if (request) fail(request, data.loadError);
+        else discardWorker();
+        return;
+      }
+      if (!request || request.id !== data.id) return;
+      if (data.started) {
+        clearTimeout(request.timer);
+        request.timer = setTimeout(() => fail(request, 'Время выполнения превысило 4 секунды. Упрости запрос и повтори.'), queryBudget);
+      } else if (data.error) {
+        finish(request, { state: 'error', message: 'Не удалось выполнить запрос', detail: data.error });
+      } else {
+        finish(request, data.output);
       }
     };
-    return (index, source) => new Promise((resolve, reject) => {
-      pending = { index, source, resolve, reject };
-      worker.postMessage({ index, source });
-    });
+    instance.onmessageerror = instance.onerror = event => {
+      event.preventDefault();
+      if (worker !== instance) return;
+      // A failed query must never be replayed on the UI thread.
+      if (activeRun) fail(activeRun, 'Обработчик SQLite остановился. Попробуй выполнить запрос снова.');
+      else discardWorker();
+    };
   }
 
   async function runQuery() {
-    if (running) return;
+    if (activeRun) return;
+    const id = ++nextRunId;
     const index = current;
     const source = query.value;
-    const state = taskStates[index];
-    running = true;
-    run.disabled = true;
-    state.output = { state: 'pending', message: 'Выполняю запрос…', detail: '' };
+    const request = { id, index, source, revision: taskStates[index].revision };
+    activeRun = request;
+    setBusy(true);
     showTab('result');
-    renderOutput(state.output);
+    renderOutput({ state: 'pending', message: 'Выполняю запрос…', detail: '' });
+    request.timer = setTimeout(() => fail(request, 'SQLite не загрузилась вовремя. Проверь соединение и повтори.'), loadBudget);
     try {
-      queryRunner ||= createQueryRunner();
-      state.output = await queryRunner(index, source);
-      state.solved ||= state.output.state === 'correct';
+      startWorker();
+      if (worker) worker.postMessage({ id, index, source });
+      else await runOnMainThread(request);
     } catch (error) {
-      state.output = { state: 'error', message: 'Не удалось выполнить запрос', detail: error.message };
-    } finally {
-      running = false;
-      run.disabled = false;
-      renderSteps();
-      if (current === index) renderOutput(state.output);
+      fail(request, error.message);
     }
   }
 
@@ -613,18 +687,14 @@
   $('task-next').addEventListener('click', () => showTask(levelTasks[levelTasks.indexOf(current) + 1]));
   $('sql-shortcut').textContent = /Mac/.test(navigator.platform) ? '⌘ ↵' : 'Ctrl ↵';
   $('sql-reset').addEventListener('click', () => {
-    query.value = taskStates[current].draft = tasks[current].initial;
+    query.value = tasks[current].initial;
+    editQuery();
     query.focus();
     query.setSelectionRange(query.value.length, query.value.length);
-    paintEditor();
   });
-  query.addEventListener('focus', () => {
-    queryRunner ||= createQueryRunner();
-  }, { once: true });
-  query.addEventListener('input', () => {
-    taskStates[current].draft = query.value;
-    paintEditor();
-  });
+  stop.addEventListener('click', () => cancelQuery('Выполнение остановлено'));
+  query.addEventListener('focus', startWorker, { once: true });
+  query.addEventListener('input', editQuery);
   query.addEventListener('scroll', syncScroll);
   query.addEventListener('keydown', event => {
     if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {

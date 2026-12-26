@@ -10,8 +10,9 @@
   <title>Условный оператор — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms" aria-current="page">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms" aria-current="page">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../algorithms.html?v=docs4#conditions">Линейные алгоритмы и циклы</a>
+        <a class="lesson-back label" href="../algorithms.html#conditions">Линейные алгоритмы и циклы</a>
         <h1>Условный оператор</h1>
         <p>Условный оператор и не только — как заставить код принимать решения</p>
       </header>
@@ -158,17 +159,17 @@ else:
       <h2 id="topic-2">🧩 Логическое трио: not, and, or. Следите за руками (и условиями)</h2>
       <p>Другим способом избежать превращения кода в ночной кошмар из вложенных условий являются логические операции, которые позволяют делать сложные условия. Их всего три. Вот они в порядке уменьшения приоритета:</p>
       <p>not — «не». Инвертирует истину в ложь и наоборот. Срабатывает всегда первым.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>if not is_cat_hungry:  
     print(&quot;Кот сыт. Все живы!&quot;)</code></pre>
       </figure>
       <p>and — «и». Чтобы получить истину, надо, чтобы обе части были истинны, иначе — False.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>if name == &quot;Цезарь&quot; and password == &quot;Ave123&quot;:
     print(&quot;Добро пожаловать в императорский чат.&quot;)</code></pre>
       </figure>
       <p>or — «или». True получится, даже если хотя бы одно из условий будет истинным.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>if is_weekend or is_holiday:  
     print(&quot;Ура, можно валяться в гамаке!&quot;)</code></pre>
       </figure>
@@ -216,24 +217,24 @@ else:
       <h2 id="topic-3">🧶 Вот это понаставили условий</h2>
       <p>Иногда условий становится настолько много, что они перестают влезать в длину строки, отмеренную нам PEP8, а что ещё хуже, читать их становится просто невозможно.</p>
       <p>В таких случаях просто необходимо разбить условие на несколько строчек. Для этого используются круглые скобки:</p>
-      <p>if (user_age &gt; 12 and</p>
-      <p>user_balance &gt;= 1000 and</p>
-      <p>not is_banned):</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>    print(&quot;Доступ разрешён!&quot;)</code></pre>
+        <pre tabindex="0"><code>user_age, user_balance, is_banned = 18, 1200, False
+if (user_age &gt; 12 and
+    user_balance &gt;= 1000 and
+    not is_banned):
+    print(&quot;Доступ разрешён!&quot;)</code></pre>
       </figure>
       <p>Кроме того, можно записать результат выполнения условия или его части в переменную ещё до оператора if для того, чтобы сократить запись и сделать код более читаемым. Сравните:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
         <pre tabindex="0"><code>print(&#x27;Введите имена двух братьев из мифов, кино или видеоигр:&#x27;)
 brother1 = input()
-brother2 = input()</code></pre>
-      </figure>
-      <p>if (brother1 == &#x27;Ромул&#x27; and brother2 == &#x27;Рем&#x27; or</p>
-      <p>brother1 == &#x27;Кастор&#x27; and (brother2 == &#x27;Поллукс&#x27; or brother2 == &#x27;Полидевк&#x27;) or</p>
-      <p>brother1 == &#x27;Тор&#x27; and brother2 == &#x27;Локи&#x27; or</p>
-      <p>brother1 == &#x27;Марио&#x27; and brother2 == &#x27;Луиджи&#x27;):</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>    print(&#x27;✅ Ага, знаток! Даже поп-культуру захватил!&#x27;)
+brother2 = input()
+
+if (brother1 == &#x27;Ромул&#x27; and brother2 == &#x27;Рем&#x27; or
+    brother1 == &#x27;Кастор&#x27; and (brother2 == &#x27;Поллукс&#x27; or brother2 == &#x27;Полидевк&#x27;) or
+    brother1 == &#x27;Тор&#x27; and brother2 == &#x27;Локи&#x27; or
+    brother1 == &#x27;Марио&#x27; and brother2 == &#x27;Луиджи&#x27;):
+    print(&#x27;✅ Ага, знаток! Даже поп-культуру захватил!&#x27;)
 else:
     print(&#x27;❌ Неа. Может, вы перепутали Кастора с Человеком-пауком?&#x27;)</code></pre>
       </figure>
@@ -256,7 +257,7 @@ else:
       <p>Второй вариант намного проще читать.</p>
       <h2 id="part-184">💤 Когда ничего не хочется прямо сейчас</h2>
       <p>Мы уже говорили, что внутри блочного оператора должна быть как минимум одна строчка кода. Но бывает, что мы знаем условие, а вот обработку того, что будет происходить при его истинности, пока не придумали (или нас накрыла внезапная волна лени). В этом случае можно воспользоваться специальной командой-заглушкой pass, которая ничего не делает, но при этом наш код не будет падать с синтаксической ошибкой.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>if user_status == &quot;admin&quot;:  
     # TODO: Добавить права админа  
     pass  
@@ -264,7 +265,7 @@ else:
     print(&quot;Доступ запрещён! 🛑&quot;)</code></pre>
       </figure>
       <p>Иногда в качестве заглушки используется оператор, который называется ellipsis, а записывается как троеточие .... Это тоже валидно.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>if conquer_the_wold:
    # Потом. Сегодня лень.
    ...</code></pre>
@@ -349,8 +350,8 @@ match pizza_pieces:
       <p>P. S. Не оставляй pass на завтра в коде, который можно написать сегодня.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="builtins.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="while-loop.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="builtins.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="while-loop.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

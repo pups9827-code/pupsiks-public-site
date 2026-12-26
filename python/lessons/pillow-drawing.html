@@ -10,8 +10,9 @@
   <title>Библиотека PIL. Рисование — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files" aria-current="page">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files" aria-current="page">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../files.html?v=docs4#pillow-drawing">Файлы и библиотеки</a>
+        <a class="lesson-back label" href="../files.html#pillow-drawing">Файлы и библиотеки</a>
         <h1>Библиотека PIL. Рисование</h1>
         <p>Кисти, краски, два скрипта</p>
       </header>
@@ -119,11 +120,11 @@ im.save(&quot;owl2.jpg&quot;)  # Сохраняем результат</code></p
       <p>С помощью атрибута .size (не метода!) объекта-картинки мы можем получить размер изображения, который хранится в виде кортежа: сначала ширина, потом высота в пикселях, что соответствует размерности pixels.</p>
       <p>Далее переберём все элементы pixels двумя циклами for и для каждого элемента получим значение трёх компонент цвета. Запишем в массив pixels эти значения обратно, но немного изменив порядок.</p>
       <p>Для получения трёх компонент цвета каждого пикселя мы используем множественное присваивание, поэтому пишем:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>r, g, b = pixels[i, j]</code></pre>
       </figure>
       <p>вместо</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>pixel = pixels[i, j]
 r = pixel[0]
 g = pixel[1]
@@ -165,7 +166,7 @@ new_image.save(&#x27;my_шедевр.png&#x27;)</code></pre>
       <p>Для рисования надо передать наше открытое изображение в ImageDraw.Draw, а результат сохранить в переменную. Потом можно использовать у полученного объекта различные функции по рисованию примитивов, при этом результаты будут сразу применены к нашему открытому изображению.</p>
       <p>Порисуем немного:</p>
       <p>Линии (line). Нужны координаты точек, заливка, толщина и (опционально) тип углов:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># Простая линия
 draw.line((50, 50, 450, 50), fill=&#x27;red&#x27;, width=5)
 
@@ -178,7 +179,7 @@ for x in range(50, 450, 20):
     draw.line((x, 250, x + 10, 250), fill=&#x27;green&#x27;, width=3)</code></pre>
       </figure>
       <p>Прямоугольники (rectangle). Координаты верхнего левого угла, правого нижнего, цвет заливки, цвет контура, толщина контура, радиус скругления углов:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># Простой прямоугольник
 draw.rectangle((50, 50, 150, 150), fill=&#x27;red&#x27;, outline=&#x27;black&#x27;, width=2)
 
@@ -190,7 +191,7 @@ draw.rounded_rectangle((200, 50, 300, 150), radius=10,
 draw.rectangle((350, 50, 450, 150), fill=(255, 0, 0))</code></pre>
       </figure>
       <p>Эллипсы и круги (ellipse). Углы прямоугольника, в который надо вписать эллипс, + стандартная история с цветами и контуром:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># Эллипс
 draw.ellipse((50, 200, 150, 250), fill=&#x27;green&#x27;, outline=&#x27;black&#x27;, width=2)
 
@@ -198,8 +199,10 @@ draw.ellipse((50, 200, 150, 250), fill=&#x27;green&#x27;, outline=&#x27;black&#x
 draw.ellipse((200, 200, 300, 300), fill=&#x27;yellow&#x27;, outline=&#x27;red&#x27;, width=3)</code></pre>
       </figure>
       <p>Многоугольники (polygon). Набор точек + цвета с контуром:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Треугольник
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>import math
+
+# Треугольник
 draw.polygon([(50, 350), (100, 300), (150, 350)], 
              fill=&#x27;orange&#x27;, outline=&#x27;black&#x27;, width=2)
 
@@ -219,7 +222,7 @@ for i in range(10):
 draw.polygon(points, fill=&#x27;yellow&#x27;, outline=&#x27;red&#x27;, width=2)</code></pre>
       </figure>
       <p>Дуги и секторы (arc, pie). Всё стандартно для эллипсов + угол начала и конца в градусах:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># Дуга (только контур)
 draw.arc((50, 400, 150, 450), start=0, end=180, fill=&#x27;red&#x27;, width=3)
 
@@ -232,7 +235,7 @@ draw.chord((350, 400, 450, 450), start=90, end=270,
            fill=&#x27;blue&#x27;, outline=&#x27;white&#x27;, width=3)</code></pre>
       </figure>
       <p>Текст (text). Где писать, что писать. Дополнительно можно поиграть со шрифтами.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>draw.text((50, 470), &quot;Hello Pillow!&quot;, fill=&#x27;black&#x27;)</code></pre>
       </figure>
       <p>Если нарисовать всё-всё вышеперечисленное на одной картинке, то получится что-то вроде этого:</p>
@@ -296,8 +299,8 @@ im.save(file_name)</code></pre>
       <p>у вас есть миллион изображений на диске (привет, os.walk()), на каждое из которых надо добавить какую-нибудь информацию — рамку, водяной знак или текстовую подпись.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="filesystem.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="pillow-transforms.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="filesystem.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="pillow-transforms.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

@@ -23,8 +23,8 @@
   .intro-footer { animation-delay: var(--intro-footer-delay); }
 
   .panel {
-    --divider-start: 420ms;
-    --title-start: 1580ms;
+    --divider-start: 0ms;
+    --title-start: 60ms;
   }
 
   .panel + .panel::after {
@@ -32,22 +32,22 @@
   }
 
   .panel:nth-child(2) {
-    --divider-start: 520ms;
-    --title-start: 2240ms;
+    --divider-start: 60ms;
+    --title-start: 140ms;
   }
 
   .panel:nth-child(3) {
-    --divider-start: 620ms;
-    --title-start: 2900ms;
+    --divider-start: 120ms;
+    --title-start: 220ms;
   }
 
   .panel:nth-child(4) {
-    --divider-start: 720ms;
-    --title-start: 3560ms;
+    --divider-start: 180ms;
+    --title-start: 300ms;
   }
 
   .panel-title {
-    animation: panel-title-in var(--intro-title-timing) var(--title-start) backwards;
+    animation: panel-title-in 440ms cubic-bezier(.42, 0, .58, 1) var(--title-start) backwards;
   }
 
   @supports (mask-clip: no-clip) {

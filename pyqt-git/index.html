@@ -8,15 +8,15 @@
 <meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Документация — pupsiks</title>
+<title>Введение в PyQt6: окна, виджеты, сигналы и слоты — pupsiks</title>
 <link rel="stylesheet" href="../intro.css">
-<link rel="stylesheet" href="../python/docs.css?v=unified4">
-<link rel="stylesheet" href="course.css?v=catalog2">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
 <script src="../metrika.js" defer></script>
-<link rel="preload" href="course.js?v=chapter1" as="script">
-<link rel="preload" href="../python/docs.js?v=docs-perf1" as="script">
-<script src="preview-data.js?v=chapter1" defer></script>
-<script src="load-course.js?v=chapter1" defer></script>
+<script src="load-course.js?v=static2" data-slugs="pyqt6-intro pyqt6-designer-layouts pyqt6-dialogs-images-painter pyqt6-textbrowser-menu-qss pyqt6-tables-tabs-stack pyqt6-sql-select-join pyqt6-sql-crud pyqt6-events-pyinstaller git-intro-pycharm-remotes git-branches-conflicts-flow"></script>
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -30,26 +30,283 @@
       <nav class="chapters" aria-label="Темы документации">
         <p class="label">Темы</p>
         <ol id="navList">
-          <li><a href="../python/index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../python/index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../python/index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../python/index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../python/index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../python/index.html?v=docs4#pyqt6" data-topic="pyqt6">PyQt6</a></li>
-          <li><a href="../python/index.html?v=docs4#git" data-topic="git">Git</a></li>
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6" aria-current="true">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git">Git</a></li>
         </ol>
       </nav>
     </aside>
 
 
     <main>
+      <noscript><nav aria-label="Главы курса"><ol><li><a href="pyqt6-intro.html">Введение в PyQt6: окна, виджеты, сигналы и слоты</a></li><li><a href="pyqt6-designer-layouts.html">QtDesigner, pyuic6, компоновка Layout и группы виджетов</a></li><li><a href="pyqt6-dialogs-images-painter.html">Диалоги, работа с изображениями, QPainter и L-системы</a></li><li><a href="pyqt6-textbrowser-menu-qss.html">QTextBrowser, главное меню и стилизация QSS</a></li><li><a href="pyqt6-tables-tabs-stack.html">Таблицы (QTableWidget и QTableView), вкладки и стеки</a></li><li><a href="pyqt6-sql-select-join.html">Базы данных, SQL и SQLite в PyQt6 (Часть 1: SELECT и JOIN)</a></li><li><a href="pyqt6-sql-crud.html">SQL и PyQt6 (Часть 2: Агрегаты, GROUP BY, INSERT, UPDATE, DELETE)</a></li><li><a href="pyqt6-events-pyinstaller.html">Клавиатура, мышь, таймеры и сборка приложения (PyInstaller)</a></li><li><a href="git-intro-pycharm-remotes.html">Введение в Git: локальный репозиторий, PyCharm и SourceCraft</a></li><li><a href="git-branches-conflicts-flow.html">Ветки, разрешение конфликтов, Merge vs Rebase и командные Flow</a></li></ol></nav></noscript>
       <header class="overview" id="overview">
-        <a class="lesson-back label" id="courseBack" href="../python/index.html?v=docs4"></a>
-        <h1 id="chapterTitle"></h1>
-        <p id="chapterSummary"></p>
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#pyqt6">Документация / PyQt6</a>
+        <h1 id="chapterTitle">Введение в PyQt6: окна, виджеты, сигналы и слоты</h1>
+        <p id="chapterSummary">От чёрной консоли к интерактивным многооконным GUI-приложениям</p>
       </header>
-      <article class="lesson-body" id="articleRoot"></article>
-      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"></nav>
+      <article class="lesson-body" id="articleRoot"><p>До этого ваши программы общались с пользователем через консоль (<strong>CLI</strong> — <em>Command Line Interface</em>): чёрный экран, ввод через <code>input()</code>, вывод через <code>print()</code>. Для разработчика это привычно, но обычному пользователю нужен <strong>GUI</strong> (<em>Graphical User Interface</em>) — окна, кнопки, поля ввода и графика.</p><hr><h2 id="sec-gui-vs-cli">GUI vs консоль и модель событий</h2><p>Любое современное графическое приложение (не только в Python, но и в браузере или на смартфоне) работает по одной и той же петле: <strong>Событие → Обработчик → Действие</strong>.</p><div class="diagram-box">
+    <div class="diagram-head">Схема / Диаграмма (flowchart LR)</div>
+    <div class="flow-pills"><div class="flow-step">UПользователь (клик, ввод клавиши)  →  (&quot;Генерирует событие&quot;)  EЦикл событий (app.exec)</div><div class="flow-step">E  →  (&quot;Передаёт сигнал&quot;)  HОбработчик (слот)</div><div class="flow-step">H  →  (&quot;Меняет интерфейс&quot;)  AДействие (обновление окна / текста)</div><div class="flow-step">A  →  (&quot;Ожидание следующего события&quot;)  E</div></div>
+  </div><p>В консольной программе <code>input()</code> останавливает весь скрипт и ждёт нажатия <code>Enter</code>. В GUI-программе всё наоборот: интерфейс <strong>всегда активен</strong>, а программа просто реагирует на события, когда пользователь нажимает кнопку, двигает мышь или печатает символ.</p><h3>Популярные GUI-библиотеки для Python</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Библиотека</th><th>Плюсы</th><th>Минусы</th><th>Для чего подходит</th></tr></thead><tbody><tr><td><strong><code>tkinter</code></strong></td><td>Встроена в Python («из коробки»)</td><td>Устаревший внешний вид, бедный набор виджетов</td><td>Быстрые простейшие утилиты</td></tr><tr><td><strong><code>Kivy</code></strong></td><td>Заточена под тачскрины и мобильные ОС</td><td>Нестандартный внешний вид для десктопа</td><td>Мобильные и сенсорные приложения</td></tr><tr><td><strong><code>PyQt6</code></strong></td><td>Мощнейшая обёртка над Qt6, нативный вид, QtDesigner</td><td>Нужно устанавливать через <code>pip</code>, строгая лицензия GPL/коммерческая</td><td>Десктоп-приложения любой сложности</td></tr><tr><td><strong><code>PySide6</code></strong></td><td>Официальная обёртка от разработчиков Qt, лицензия LGPL</td><td>Практически та же база, отличия минимальны</td><td>Коммерческие и открытые проекты</td></tr></tbody></table></div><hr><h2 id="sec-history-setup">Что такое Qt и подготовка среды</h2><p><strong>Qt</strong> (произносится как <em>cute</em> — «милый») — это крупная кроссплатформенная библиотека на <strong>C++</strong>, разработка которой началась ещё в 1991 году в Норвегии (компания Trolltech). На Qt написаны такие программы, как <strong>VLC media player</strong> и рабочее окружение <strong>KDE</strong>. <strong>PyQt6</strong> — это Python-обёртка, позволяющая управлять классами Qt прямо из Python.</p><div class="callout info">
+          <div class="callout-title">Забавный факт о названии</div>
+          <div><p>Букву <strong>Q</strong> в названии выбрали просто потому, что она красиво смотрелась в шрифте редактора Emacs у одного из авторов, а <strong>t</strong> означает <em>toolkit</em> (набор инструментов).</p></div>
+        </div><h3>Подготовка проекта и установка</h3><ol><li>Создайте отдельный проект в PyCharm или VS Code и обязательно включите <strong>виртуальное окружение (<code>venv</code>)</strong>, чтобы библиотеки разных проектов не конфликтовали друг с другом.</li><li><strong>Критически важно для путей:</strong> в пути до проекта и Python не должно быть кириллицы и пробелов, иначе Qt может не найти плагины и шрифты.</li></ol><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Путь</th><th>Статус</th></tr></thead><tbody><tr><td><code>C:\Users\Вася\проекты\мой_pyqt</code></td><td>❌ Ошибки запуска и загрузки ресурсов</td></tr><tr><td><code>C:\Users\Vasya\projects\my_pyqt</code></td><td>✅ Надёжная работа без сюрпризов</td></tr></tbody></table></div><p>Установите PyQt6 и проверьте импорт:</p><figure class="example">
+          <figcaption class="label">bash</figcaption>
+          <pre tabindex="0"><code>pip install pyqt6</code></pre>
+        </figure><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>from PyQt6.QtWidgets import QApplication
+
+print(&quot;PyQt6 установлен успешно!&quot;)</code></pre>
+        </figure><hr><h2 id="sec-first-window">Анатомия первого окна PyQt6</h2><p>Всё в интерфейсе PyQt состоит из <strong>виджетов</strong> (<em>widgets</em>): кнопка — виджет, текстовая метка — виджет, и само окно — тоже виджет. Виджеты образуют <strong>дерево иерархии</strong>, где у каждого элемента (кроме главного окна) есть родитель.</p><p>Базовые классы лежат в модуле <code>PyQt6.QtWidgets</code>. Разберём минимальную рабочую программу:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtWidgets import QApplication, QWidget
+
+
+class Example(QWidget):
+    def __init__(self):
+        # 1. Обязательно инициализируем базовый класс QWidget
+        super().__init__()
+        # 2. Всю настройку интерфейса выносим в отдельный метод
+        self.initUI()
+
+    def initUI(self):
+        # Координаты (x=300, y=300) и размер окна (300×300)
+        self.setGeometry(300, 300, 300, 300)
+        self.setWindowTitle(&#39;Первая программа&#39;)
+
+
+if __name__ == &#39;__main__&#39;:
+    # Главный объект приложения — связь с ОС
+    app = QApplication(sys.argv)
+    ex = Example()
+    ex.show()
+    # Запуск бесконечного цикла обработки событий до закрытия окна
+    sys.exit(app.exec())</code></pre>
+        </figure><h3>Зачем нужна каждая строчка?</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Элемент кода</th><th>Что делает и почему без него не работает</th></tr></thead><tbody><tr><td><code>class Example(QWidget)</code></td><td>Наследуемся от <code>QWidget</code> — базового пустого окна.</td></tr><tr><td><code>super().__init__()</code></td><td>Запускает конструктор <code>QWidget</code>. Без него внутренние структуры C++ не создадутся и программа упадёт.</td></tr><tr><td><code>self.initUI()</code></td><td>Выделенный метод для настройки виджетов (название в <code>camelCase</code> оставляют для совместимости со стилем Qt).</td></tr><tr><td><code>app = QApplication(sys.argv)</code></td><td>Системный менеджер приложения. Передаём <code>sys.argv</code> для поддержки флагов командной строки.</td></tr><tr><td><code>ex.show()</code></td><td>Виджет по умолчанию скрыт в памяти; <code>.show()</code> выводит его на экран.</td></tr><tr><td><code>sys.exit(app.exec())</code></td><td><code>app.exec()</code> запускает главный цикл событий (event loop) и после закрытия окна возвращает код выхода ОС.</td></tr></tbody></table></div><details class="chapter-lab" data-lab="qt-first-app-builder">
+          <summary>Конструктор решения: соберите первое PyQt6-приложение по частям</summary>
+          <p>Потренируйтесь собирать каркас окна и кнопку с обработчиком в правильном порядке и проверьте результат в предпросмотре.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-coords-widgets">Координаты, QPushButton и sizeHint</h2><p>В экранной системе координат PyQt точка <code>(0, 0)</code> всегда находится в <strong>левом верхнем углу</strong> (как экрана, так и родительского виджета): ось <code>X</code> идёт вправо, ось <code>Y</code> — <strong>вниз</strong>.</p><img class="chapter-diagram" src="geometry.svg" alt="Оси экрана, положение окна и координаты кнопки внутри окна" loading="lazy"><p>Чтобы добавить кнопку <code>QPushButton</code> внутрь окна, передаём <code>self</code> вторым аргументом — это делает окно <strong>родителем</strong> кнопки:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>from PyQt6.QtWidgets import QApplication, QWidget, QPushButton
+
+
+class Example(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        self.setGeometry(300, 300, 300, 300)
+        self.setWindowTitle(&#39;Вторая программа&#39;)
+
+        # self вторым аргументом задаёт родительский виджет
+        self.btn = QPushButton(&#39;Кнопка&#39;, self)
+        self.btn.resize(100, 100)  # ширина и высота кнопки
+        self.btn.move(100, 100)    # смещение от левого верхнего угла окна</code></pre>
+        </figure><div class="callout tip">
+          <div class="callout-title">Локальная переменная или self.btn?</div>
+          <div><ul><li>Если виджет нужен <strong>только при создании</strong> интерфейса (например, статичная подпись), хватит локальной переменной <code>lbl = QLabel(...)</code>.</li><li>Если к виджету нужно <strong>обращаться позже</strong> из других методов (менять текст, читать ввод, красить), обязательно сохраняйте его в атрибут: <code>self.btn = ...</code>.</li></ul></div>
+        </div><p>Чтобы текст на кнопке не обрезался, можно не угадывать ширину вручную, а передать в <code>resize()</code> метод <strong><code>sizeHint()</code></strong> — Qt сам посчитает оптимальный размер под текст:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>self.btn.resize(self.btn.sizeHint())</code></pre>
+        </figure><details class="chapter-lab" data-lab="qt-geometry-lab">
+          <summary>Интерактивная лаборатория: координаты PyQt6, setGeometry, move и sizeHint</summary>
+          <p>Подвигайте ползунки и посмотрите, как работают экранные координаты <code>(0, 0)</code>, смещение кнопки внутри родителя и авторазмер <code>sizeHint()</code>.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-signals-slots">Сигналы и слоты</h2><p>В Qt механизм «Событие → Обработчик» реализован через <strong>сигналы и слоты</strong>:</p><ul><li><strong>Сигнал (Signal)</strong> — «радиопередача», которую объект излучает при изменении состояния (клик, ввод текста, закрытие). Объекту всё равно, слушает ли его кто-нибудь.</li><li><strong>Слот (Slot)</strong> — обычная функция или метод, настроенный на эту «волну».</li></ul><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Понятие Qt</th><th>Аналогия с радио</th><th>В коде PyQt6</th></tr></thead><tbody><tr><td>Сигнал (<code>Signal</code>)</td><td>Трансляция радиостанции</td><td><code>self.btn.clicked</code></td></tr><tr><td>Слот (<code>Slot</code>)</td><td>Радиоприёмник</td><td><code>self.hello</code></td></tr><tr><td>Соединение (<code>Connect</code>)</td><td>Настройка на нужную частоту</td><td><code>self.btn.clicked.connect(self.hello)</code></td></tr></tbody></table></div><h3>Свойства системы сигналов и слотов</h3><ul><li>К одному сигналу можно подключить <strong>несколько слотов</strong> (и даже один и тот же слот дважды — он вызовется дважды).</li><li>Несколько разных сигналов могут вести к <strong>одному слоту</strong>.</li><li>Сигнал можно подключить даже к <strong>другому сигналу</strong>.</li></ul><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtWidgets import QApplication, QWidget, QPushButton
+
+
+class Example(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        self.setGeometry(300, 300, 300, 300)
+        self.setWindowTitle(&#39;Счётчик нажатий&#39;)
+
+        self.btn = QPushButton(&#39;0&#39;, self)
+        self.btn.resize(100, 100)
+        self.btn.move(100, 100)
+        self.btn.clicked.connect(self.count)
+
+    def count(self):
+        # Простой пример: читаем текст кнопки и увеличиваем на 1
+        current = int(self.btn.text())
+        self.btn.setText(f&quot;{current + 1}&quot;)</code></pre>
+        </figure><div class="callout danger">
+          <div class="callout-title">Самая частая ошибка: круглые скобки в connect()</div>
+          <div><p>Никогда не пишите <code>self.btn.clicked.connect(self.hello())</code>! Круглые скобки вызывают метод <strong>сразу при запуске</strong>, а в <code>.connect()</code> передаётся <code>None</code>, что вызывает ошибку <code>TypeError</code>. Правильно передавать <strong>ссылку на метод без скобок</strong>: <code>self.btn.clicked.connect(self.hello)</code>.</p></div>
+        </div><details class="chapter-lab" data-lab="qt-signals-lab">
+          <summary>Интерактивный симулятор: сигналы, ловушка со скобками, textChanged и sender()</summary>
+          <p>Проверьте на практике разницу между <code>connect(self.count)</code> и <code>connect(self.count())</code>, ввод в реальном времени и определение кнопки через <code>sender()</code>.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-display-input">Отображение и ввод: QLabel, QLCDNumber и QLineEdit</h2><p>Хранить счётчик внутри текста самой кнопки удобно только в микро-примерах. Для текста, чисел и ввода данных есть специализированные виджеты:</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Виджет</th><th>Назначение</th><th>Как записать данные</th><th>Как прочитать данные</th><th>Ключевой сигнал</th></tr></thead><tbody><tr><td><strong><code>QLabel</code></strong></td><td>Нередактируемая надпись (или картинка)</td><td><code>.setText(&quot;...&quot;)</code></td><td><code>.text()</code></td><td>—</td></tr><tr><td><strong><code>QLCDNumber</code></strong></td><td>Ретро-дисплей калькулятора</td><td><code>.display(число_или_строка)</code></td><td><code>.value()</code> / <code>.intValue()</code></td><td>—</td></tr><tr><td><strong><code>QLineEdit</code></strong></td><td>Однострочное поле ввода</td><td><code>.setText(&quot;...&quot;)</code></td><td><code>.text()</code></td><td><code>textChanged(str)</code></td></tr></tbody></table></div><div class="callout info">
+          <div class="callout-title">Что умеет показывать QLCDNumber?</div>
+          <div><p>Помимо цифр, <code>QLCDNumber</code> умеет отображать некоторые буквы и знаки: <code>O</code> (как 0), <code>S</code> (как 5), <code>g</code> (как 9), <code>-</code>, <code>.</code>, <code>A, B, C, D, E, F, h, H, L, o, P, r, u, U, Y</code>, пробел — можно вывести слова вроде <code>Error</code> или <code>Help</code>.</p></div>
+        </div><h3>Пример 1: Счётчик на <code>QLabel</code> + <code>QLCDNumber</code></h3><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtWidgets import QApplication, QWidget, QPushButton, QLCDNumber, QLabel
+
+
+class Example(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        self.setGeometry(300, 300, 400, 400)
+        self.setWindowTitle(&#39;Пятая программа&#39;)
+
+        self.btn = QPushButton(&#39;Кнопка&#39;, self)
+        self.btn.resize(self.btn.sizeHint())
+        self.btn.move(100, 150)
+        self.btn.clicked.connect(self.inc_click)
+
+        self.label = QLabel(&quot;Количество нажатий на кнопку&quot;, self)
+        self.label.move(80, 30)
+
+        self.lcd_count = QLCDNumber(self)
+        self.lcd_count.move(110, 80)
+
+        self.count = 0  # данные храним в атрибуте, а не в тексте виджета
+
+    def inc_click(self):
+        self.count += 1
+        self.lcd_count.display(self.count)</code></pre>
+        </figure><h3>Пример 2: Ввод текста по кнопке и в реальном времени (<code>textChanged</code>)</h3><p>Сигнал <code>textChanged</code> срабатывает при <strong>каждом</strong> изменении поля <code>QLineEdit</code> и автоматически передаёт новую строку первым аргументом в слот:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtWidgets import QApplication, QWidget, QLabel, QLineEdit
+
+
+class LiveGreeter(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        self.setGeometry(300, 300, 400, 200)
+        self.setWindowTitle(&#39;Живое приветствие&#39;)
+
+        self.label = QLabel(&#39;Привет, ...&#39;, self)
+        self.label.move(40, 30)
+        self.label.resize(300, 30)
+
+        self.name_input = QLineEdit(self)
+        self.name_input.move(40, 80)
+        self.name_input.textChanged.connect(self.update_greeting)
+
+    def update_greeting(self, text):
+        if text.strip():
+            self.label.setText(f&quot;Привет, {text}!&quot;)
+        else:
+            self.label.setText(&quot;Привет, ... напиши уже своё имя!&quot;)</code></pre>
+        </figure><hr><h2 id="sec-sender">Кто послал сигнал: <code>self.sender()</code></h2><p>Если несколько однотипных кнопок (например, клавиши калькулятора) подключены к одному и тому же слоту, узнать, какая именно кнопка вызвала метод, можно через <strong><code>self.sender()</code></strong>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>class Example(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        self.setGeometry(300, 300, 300, 200)
+        self.setWindowTitle(&#39;Кто отправил сигнал&#39;)
+
+        self.button_1 = QPushButton(&quot;Кнопка 1&quot;, self)
+        self.button_1.move(90, 40)
+        self.button_1.clicked.connect(self.run)
+
+        self.button_2 = QPushButton(&quot;Кнопка 2&quot;, self)
+        self.button_2.move(90, 80)
+        self.button_2.clicked.connect(self.run)
+
+        self.label = QLabel(&quot;Пока никто не отправлял&quot;, self)
+        self.label.move(50, 120)
+
+    def run(self):
+        clicked_button = self.sender()
+        self.label.setText(clicked_button.text())</code></pre>
+        </figure><div class="callout tip">
+          <div class="callout-title">Когда использовать sender(), а когда нет</div>
+          <div><p>Используйте <code>sender()</code>, когда логика кнопок почти одинакова и различается только их текстом или параметром. Если кнопки выполняют принципиально разные задачи (например, «Открыть» и «Удалить»), пишите для каждой отдельный понятный слот.</p></div>
+        </div><hr><h2 id="sec-multiwin">Многооконные приложения</h2><p>В реальных программах помимо главного окна есть окна настроек, ввода данных и «О программе».</p><h3><code>QWidget</code> vs <code>QMainWindow</code></h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Класс</th><th>Особенности</th><th>Когда использовать</th></tr></thead><tbody><tr><td><strong><code>QWidget</code></strong></td><td>Чистое «голое» окно (стены без мебели)</td><td>Дочерние окна, формы, диалоги, базовые компоненты</td></tr><tr><td><strong><code>QMainWindow</code></strong></td><td>Окно с каркасом: встроенная строка меню (<code>QMenuBar</code>), тулбар, статус-бар (<code>QStatusBar</code>) и центральный виджет</td><td>Главное окно приложения</td></tr></tbody></table></div><h3>Передача данных туда и обратно между окнами</h3><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtWidgets import (
+    QApplication, QWidget, QPushButton, QMainWindow, QLabel, QLineEdit
+)
+
+
+class MainForm(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        self.setGeometry(300, 300, 350, 200)
+        self.setWindowTitle(&#39;Главная штаб-квартира&#39;)
+
+        self.greeting = QLabel(&#39;Имя пока не введено...&#39;, self)
+        self.greeting.move(20, 20)
+        self.greeting.resize(310, 30)
+
+        self.btn = QPushButton(&#39;Открыть форму ввода&#39;, self)
+        self.btn.move(20, 70)
+        self.btn.resize(self.btn.sizeHint())
+        self.btn.clicked.connect(self.open_input_form)
+
+    def open_input_form(self):
+        # Сохраняем в self.input_form! Локальную переменную удалит сборщик мусора.
+        self.input_form = InputForm(self)
+        self.input_form.show()
+
+    def receive_name(self, name):
+        self.greeting.setText(f&#39;Привет, {name}!&#39;)
+
+
+class InputForm(QWidget):
+    def __init__(self, parent_form):
+        super().__init__()
+        self.parent_form = parent_form
+        self.initUI()
+
+    def initUI(self):
+        self.setGeometry(400, 400, 250, 120)
+        self.setWindowTitle(&#39;Как вас зовут?&#39;)
+
+        self.name_label = QLabel(&#39;Имя:&#39;, self)
+        self.name_label.move(20, 20)
+
+        self.name_input = QLineEdit(self)
+        self.name_input.move(70, 20)
+
+        self.ok_btn = QPushButton(&#39;OK&#39;, self)
+        self.ok_btn.move(80, 60)
+        self.ok_btn.clicked.connect(self.submit)
+
+    def submit(self):
+        name = self.name_input.text().strip()
+        if name:
+            self.parent_form.receive_name(name)
+            self.close()</code></pre>
+        </figure><div class="callout danger">
+          <div class="callout-title">Почему второе окно «мигает и исчезает»?</div>
+          <div><p>Если написать <code>form = InputForm(self)</code> вместо <code>self.form = InputForm(self)</code>, локальная переменная <code>form</code> уничтожится сразу после завершения метода <code>open_input_form()</code>, и сборщик мусора Python тут же закроет окно! Всегда сохраняйте открываемые окна в <code>self.*</code>.</p></div>
+        </div><p>Полезные приёмы управления окнами:</p><ul><li><code>self.hide()</code> — скрыть окно (без уничтожения), <code>self.show()</code> — показать снова.</li><li><code>self.close()</code> — закрыть окно.</li><li><code>self.setEnabled(False)</code> — заблокировать взаимодействие с формой на время работы дочернего окна.</li><li><strong>High-DPI экраны:</strong> в старых версиях PyQt5 для чёткого масштабирования применяли атрибуты <code>AA_EnableHighDpiScaling</code> и <code>AA_UseHighDpiPixmaps</code>. В <strong>PyQt6</strong> High-DPI масштабирование уже включено по умолчанию (эти атрибуты удалены, поэтому в совместимом коде их проверяют через <code>hasattr(QtCore.Qt, ...)</code>).</li></ul><hr><h2 id="sec-cheatsheet">Итоговая шпаргалка</h2><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Класс / Метод</th><th>Зачем нужен</th></tr></thead><tbody><tr><td><code>QApplication(sys.argv)</code> / <code>app.exec()</code></td><td>Связь с ОС и главный цикл событий</td></tr><tr><td><code>QWidget</code> / <code>QMainWindow</code></td><td>Базовое окно / главное окно с меню и статус-баром</td></tr><tr><td><code>setGeometry(x, y, w, h)</code></td><td>Позиция и размеры окна</td></tr><tr><td><code>move(x, y)</code> / <code>resize(w, h)</code></td><td>Позиция и размеры дочернего виджета</td></tr><tr><td><code>sizeHint()</code> / <code>adjustSize()</code></td><td>Рекомендуемый размер виджета по содержимому</td></tr><tr><td><code>QPushButton</code> + <code>.clicked.connect(fn)</code></td><td>Кнопка и подписка слота на нажатие</td></tr><tr><td><code>QLabel</code> / <code>QLCDNumber</code></td><td>Вывод текста и цифрового табло (<code>.display()</code>)</td></tr><tr><td><code>QLineEdit</code> + <code>textChanged</code></td><td>Однострочный ввод и реакция на каждую букву</td></tr><tr><td><code>self.sender()</code></td><td>Определение виджета, который отправил сигнал</td></tr></tbody></table></div></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="../python/lessons/class-design.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="pyqt6-designer-layouts.html">К следующему уроку →</a></nav>
     </main>
   </div>
 </body>

@@ -10,8 +10,9 @@
   <title>Преобразования коллекций — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections" aria-current="page">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections" aria-current="page">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../collections.html?v=docs4#conversions">Коллекции</a>
+        <a class="lesson-back label" href="../collections.html#conversions">Коллекции</a>
         <h1>Преобразования коллекций</h1>
         <p>Режем, клеим, собираем аппликации (почти как на уроке ИЗО)</p>
       </header>
@@ -129,7 +130,7 @@ sentence = &quot; &quot;.join(words)  # &quot;Я хочу кофе прямо с
       <p>Надо:</p>
       <p>&#x27;, &#x27;.join([&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;])  # ✅</p>
       <p>Другая распространённая ошибка использования .join() связана с тем, что корректно метод работает, только если в качестве параметра передан список строк. Если там есть элементы другого типа, то будет ошибка TypeError.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · TypeError</figcaption>
         <pre tabindex="0"><code>numbers = [1, 2, 3]
 print(&quot;, &quot;.join(numbers))  # ❌ Ошибка!</code></pre>
       </figure>
@@ -192,7 +193,7 @@ print(&quot;cat&quot;.rjust(10, &#x27;.&#x27;)) # &#x27;.......cat&#x27;</code><
       </figure>
       <p>Это как таблица в тетрадке: строки — ученики, колонки — предметы.</p>
       <p>Чтобы получить определённую оценку, надо написать так:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(grades[0][1])
 # 4 — оценка первого ученика по второму предмету.</code></pre>
       </figure>
@@ -208,7 +209,7 @@ print(li[-1][-1][-1][-1][-1][-1][-1][-1][0])
 # 1. У каждого списка, который мы получаем, последний элемент — это он же, а нулевой — 1.</code></pre>
       </figure>
       <p>Чтобы перебрать элементы вложенных списков, необходимо воспользоваться вложенными циклами (не зря они называются одинаково):</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>for student in grades:
     for mark in student:
         print(mark, end=&#x27; &#x27;)
@@ -245,8 +246,8 @@ for i, row in enumerate(grades, 1):
       <p>P. S. Список строк говорит нам, что всегда можно объединиться вокруг чего-то общего.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="sets.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="comprehensions.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="sets.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="comprehensions.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

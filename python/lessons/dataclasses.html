@@ -10,8 +10,9 @@
   <title>ООП 5. Dataclasses — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop" aria-current="page">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop" aria-current="page">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../oop.html?v=docs4#dataclasses">ООП</a>
+        <a class="lesson-back label" href="../oop.html#dataclasses">ООП</a>
         <h1>ООП 5. Dataclasses</h1>
         <p>Избавляемся от рутины (без нейросетей)</p>
       </header>
@@ -74,9 +75,12 @@
         <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
       </figure>
       <p>Вот так теперь будет выглядеть наш класс для блюда в столовой:</p>
-      <p>@dataclass</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Dish:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class Dish:
     name: str
     calories: int
     price: float</code></pre>
@@ -89,11 +93,11 @@
       <p>Это как если бы у нас был робот-помощник, который смотрит на чертёж дома и сам строит фундамент, стены и крышу. Но чертеж рисовать всё равно нужно.</p>
       <p>Давайте ещё пример:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class VideoGame:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class VideoGame:
     title: str                    # Название игры
     genre: str                    # Жанр
     year: int                     # Год выхода
@@ -123,11 +127,11 @@ print(f&quot;Платформы: {&#x27;, &#x27;.join(minecraft.platforms)}&quot
       </figure>
       <p>Важное напоминание про аннотации типов. Вы же помните, что name: str, age: int — это подсказки для нас и IDE, а сам Python это никак не проверяет.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Confusion:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class Confusion:
     definitely_a_number: int    # Тут точно должно быть число, да?
 
 # А вот и нет! Python такой: «Мне всё равно, делай что хочешь»
@@ -141,11 +145,11 @@ print(weird)  # Confusion(definitely_a_number=&#x27;это строка, лол&
       <h2 id="topic-2">💁 Общеизвестные факты</h2>
       <p>В мире не так много неизменных вещей, одна из них — писать меньше кода, сохраняя его функциональность. Например, не хочется указывать все параметры при создании объекта. Например, большинство котиков пушистые, так зачем каждый раз это писать?</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class SmartCat:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class SmartCat:
     name: str                           # Имя — обязательно!
     age: int                            # Возраст — тоже обязательно!
     color: str = &quot;полосатый&quot;            # Если не указать, будет полосатый
@@ -171,21 +175,24 @@ unique_cat = SmartCat(
 print(unique_cat)</code></pre>
       </figure>
       <p>Нужно помнить о том, что все поля без значения по умолчанию должны объявляться до полей с значением по умолчанию. Это правило похоже на параметры функций в Python: нельзя после параметра с дефолтом объявить параметр без дефолта. Если попробовать нарушить, получим ошибку:</p>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Bad:
+      <figure class="example"><figcaption class="label">Ошибка · TypeError</figcaption>
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class Bad:
     a: int = 10
     b: int       # Упс, поле без дефолта после поля с дефолтом</code></pre>
       </figure>
       <p>При попытке запустить скрипт с таким классом Python вежливо ругнётся: TypeError: non-default argument &#x27;b&#x27; follows default argument &#x27;a&#x27;. Исправляется просто: b нужно объявить выше a, или дать b тоже какое-то значение по умолчанию.</p>
       <p>Очень важное напоминание: нельзя использовать изменяемые объекты в качестве значений по умолчанию.</p>
       <p>В этот раз Python более настойчив и даже не позволит нам выстрелить себе в ногу:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class BrokenStudent:
+      <figure class="example"><figcaption class="label">Ошибка · ValueError</figcaption>
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class BrokenStudent:
     name: str
     grades: list = []  # ОШИБКА! Python будет ругаться!</code></pre>
       </figure>
@@ -194,11 +201,11 @@ print(unique_cat)</code></pre>
       <p>Если бы Python разрешил такое, то все студенты делили бы один и тот же список оценок! Добавил пятёрку Васе — она появилась у всех. Хаос, потому что с двойками это тоже работает!</p>
       <p>Для изменяемых значений по умолчанию используй field() с параметром default_factory:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass, field</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Student:
+        <pre tabindex="0"><code>from dataclasses import dataclass, field
+
+
+@dataclass
+class Student:
     name: str
     age: int
     grades: list = field(default_factory=list)  # Создаёт новый пустой список для каждого студента
@@ -223,9 +230,12 @@ print(f&quot;Оценки Пети: {petya.grades}&quot;)   # [2]
       <p>repr — отвечает за автогенерацию метода .__repr__(). По умолчанию repr=True, и dataclass сделает красивое строковое представление объекта. Если поставить repr=False, метод .__repr__() не будет сгенерирован вовсе. Это может пригодиться, если вы хотите определить свой вручную или если отображать объект не имеет смысла.</p>
       <p>eq — (внезапно) отвечает за метод равенства .__eq__(). По умолчанию eq=True, и объекты сравниваются по всем полям. eq=False отключает автогенерацию сравнения: тогда a == b будет True только если a is b. Отключать это имеет смысл редко, разве что ваш класс несравним по логике или вы хотите сами реализовать особое сравнение.</p>
       <p>order — включает генерацию методов сравнения .__lt__(), .__le__(), .__gt__(), .__ge__(). По умолчанию order=False. Если включить, dataclass сгенерирует эти методы, сравнивая объекты лексикографически по всем полям в порядке их объявления. Важно: для order=True требуется, чтобы eq=True (иначе неясно, как сравнивать). Также все поля должны поддерживать сравнение, иначе при попытке сравнить объекты получите ошибку. Пример использования:</p>
-      <p>@dataclass(order=True)</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Knight:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass(order=True)
+class Knight:
     name: str
     level: int
 
@@ -238,9 +248,12 @@ print(k1 &lt; k2)   # Сработает __lt__, сравнение сначал
       <p>unsafe_hash — если очень нужно, можно насильно включить метод .__hash__() даже для изменяемых dataclass. Но слово unsafe (небезопасный) прозрачно намекает: разработчик берёт на себя ответственность не менять объект, пока он используется как ключ в словаре, иначе словарь сломается. Честно говоря, лучше не включать этот флажок без крайней необходимости.</p>
       <p>init — по умолчанию True, что заставляет @dataclass генерировать стандартный .__init__(). Обычно не отключают, разве что у вас специфический случай: например, вы хотите определить свой .__init__() вручную или использовать dataclass в качестве класса-наследника, где конструктор уже задан в родителе.</p>
       <p>match_args — параметр, появившийся в Python 3.10. По умолчанию True. Он отвечает за интеграцию со структурным сопоставлением (match/case). Когда match_args=True, dataclass определяет специальный атрибут __match_args__, благодаря которому вы можете распаковывать объект в match как кортеж из полей. Например:</p>
-      <p>@dataclass</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Point:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class Point:
     x: int
     y: int
 
@@ -264,11 +277,11 @@ match p:
       <p>kw_only	False	Только keyword-аргумент (с Python 3.10)</p>
       <p>Пример:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass, field</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class SuperHero:
+        <pre tabindex="0"><code>from dataclasses import dataclass, field
+
+
+@dataclass
+class SuperHero:
     # Обычное поле с значением по умолчанию
     name: str = &quot;Неизвестный герой&quot;
 
@@ -322,11 +335,11 @@ print(obj)        # Вывод: MyClass(x=42, y=99)</code></pre>
       <h2 id="part-254">🏆 Всё еще достоин</h2>
       <p>Использование dataclass вовсе не ограничивает нас в функциональности класса. Это всё тот же Python-класс, которому просто помогли с бытовухой. Можно спокойно добавлять собственные методы, свойства, классовые методы — всё, что душе угодно.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass, field</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Student:
+        <pre tabindex="0"><code>from dataclasses import dataclass, field
+
+
+@dataclass
+class Student:
     name: str
     grades: list[int] = field(default_factory=list)
 
@@ -347,11 +360,11 @@ print(s.average())  # 4.5</code></pre>
       </figure>
       <p>Стоит упомянуть особый метод .__post_init__(). Если его определить, он будет вызван автоматически сразу после сгенерированного .__init__(). Это полезно, когда нужно выполнить дополнительную инициализацию или проверку полей. Например:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class User:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class User:
     username: str
 
     def __post_init__(self):
@@ -364,17 +377,17 @@ print(s.average())  # 4.5</code></pre>
       <p>Dataclasses поддерживают наследование, и это работает почти так же, как с обычными классами. Почти. Есть пара нюансов, о которых нужно знать.</p>
       <p>Сначала пример без подвоха:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Person:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class Person:
     name: str
-    age: int</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Student(Person):
+    age: int
+
+
+@dataclass
+class Student(Person):
     school: str   # Добавляем новое поле
 
 
@@ -551,8 +564,8 @@ class Weekday(Enum):
       <p>P. S. Бойлерплейтили, бойлерплейтили да и выбойлерплейтили.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="inheritance.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="class-design.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="inheritance.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="class-design.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

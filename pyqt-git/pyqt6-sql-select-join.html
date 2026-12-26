@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Базы данных, SQL и SQLite в PyQt6 (Часть 1: SELECT и JOIN) — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6" aria-current="true">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#pyqt6">Документация / PyQt6</a>
+        <h1 id="chapterTitle">Базы данных, SQL и SQLite в PyQt6 (Часть 1: SELECT и JOIN)</h1>
+        <p id="chapterSummary">Реляционная модель, ER-диаграммы, фильтрация SELECT/WHERE/LIKE/JOIN и вывод в QTableWidget</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><hr><h2 id="sec-db-intro">Зачем БД вместо CSV и что такое SQLite</h2><p>Плоские CSV-файлы удобны только для небольших списков: при росте данных они дублируют строки (<code>&quot;фантастика&quot;</code> по 15 000 раз), медленно ищутся и не проверяют типы. <strong>Реляционная база данных (БД)</strong> хранит информацию в нескольких связанных таблицах, а управляет ими программа — <strong>СУБД</strong>.</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>СУБД</th><th>Тип</th><th>Где используется</th><th>Особенности</th></tr></thead><tbody><tr><td><strong>SQLite</strong></td><td>Встраиваемая (файл <code>.sqlite</code>/<code>.db</code>)</td><td>Chrome, Telegram, iOS, Android, Python</td><td>Не требует сервера, уже встроена в Python (<code>import sqlite3</code>)</td></tr><tr><td><strong>PostgreSQL</strong></td><td>Серверная</td><td>Instagram, Spotify, Reddit</td><td>Мощная, бесплатная, строгая</td></tr><tr><td><strong>MySQL</strong></td><td>Серверная</td><td>YouTube, веб-сервисы</td><td>Классика веб-бэкенда</td></tr><tr><td><strong>Oracle / MS SQL</strong></td><td>Серверная</td><td>Банки, корпорации</td><td>Дорогие коммерческие лицензии</td></tr><tr><td><strong>MongoDB</strong></td><td>NoSQL (документная)</td><td>Uber, eBay</td><td>Хранит JSON-документы вместо таблиц</td></tr></tbody></table></div><div class="callout info">
+          <div class="callout-title">Динамическая типизация в SQLite</div>
+          <div><p>В SQLite основные типы полей — <code>INTEGER</code>, <code>TEXT</code>, <code>REAL</code>, <code>BLOB</code>, но (в отличие от PostgreSQL и MySQL) SQLite не запрещает положить строку в числовой столбец. Тем не менее всегда придерживайтесь выбранных типов!</p></div>
+        </div><hr><h2 id="sec-er-model">Реляционная модель и ER-диаграммы</h2><p>В реляционной БД таблицы (<strong>сущности</strong>) связываются через ключи:</p><ul><li><strong>Первичный ключ (<code>PRIMARY KEY</code>, <code>id</code>)</strong> — уникальный номер каждой строки (как номер паспорта).</li><li><strong>Внешний ключ (<code>FOREIGN KEY</code>)</strong> — ссылка на <code>id</code> в другой таблице (например, <code>films.genre</code> хранит число из <code>genres.id</code> вместо повторения текста жанра).</li></ul><div class="diagram-box">
+    <div class="diagram-head">Схема / Диаграмма (erDiagram)</div>
+    <div class="flow-pills"><div class="flow-step">GENRES  () --o{ FILMS : &quot;genre = id&quot;</div><div class="flow-step">GENRES {</div><div class="flow-step">INTEGER id PK</div><div class="flow-step">TEXT title</div><div class="flow-step">FILMS {</div><div class="flow-step">INTEGER id PK</div><div class="flow-step">TEXT title</div><div class="flow-step">INTEGER year</div><div class="flow-step">INTEGER genre FK</div><div class="flow-step">INTEGER duration</div></div>
+  </div><p>Для визуальной работы с <code>.sqlite</code> файлами удобны <strong>SQLiteStudio</strong>, <strong>DB Browser for SQLite</strong>, <strong>DBeaver</strong> или веб-инструмент <code>sqliteonline.com</code>.</p><hr><h2 id="sec-select-where"><code>SELECT</code>, <code>WHERE</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code></h2><p>Ключевые слова SQL принято писать <strong>ЗАГЛАВНЫМИ</strong> буквами, а имена таблиц и полей — строчными.</p><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>-- Все столбцы (*) фильмов 2010 года
+SELECT * FROM films WHERE year = 2010;
+
+-- Конкретные поля с псевдонимами (алиасами) через AS
+SELECT title AS название, year AS год FROM films WHERE year = 2010;</code></pre>
+        </figure><h3>Основные операторы фильтрации в <code>WHERE</code></h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Оператор</th><th>Что делает</th><th>Пример</th></tr></thead><tbody><tr><td><code>AND</code> / <code>OR</code> / <code>NOT</code></td><td>Логические связки</td><td><code>WHERE year &gt; 2005 AND NOT genre = 3</code></td></tr><tr><td><code>BETWEEN a AND b</code></td><td>Диапазон <strong>включительно</strong> <code>[a, b]</code></td><td><code>WHERE duration BETWEEN 45 AND 90</code></td></tr><tr><td><code>IN (...)</code></td><td>Проверка вхождения в список</td><td><code>WHERE duration IN (45, 90)</code></td></tr><tr><td><code>LIKE</code> / <code>NOT LIKE</code></td><td>Поиск по шаблону строки</td><td><code>WHERE title LIKE &#39;А_к%&#39;</code></td></tr></tbody></table></div><div class="callout danger">
+          <div class="callout-title">Не пишите двойные неравенства в SQL!</div>
+          <div><p>Запись вроде <code>45 &lt;= duration &lt;= 90</code> работает в Python, но в SQL даёт <strong>неверный логический результат</strong> без ошибки синтаксиса! Всегда пишите <code>duration &gt;= 45 AND duration &lt;= 90</code> или <code>duration BETWEEN 45 AND 90</code>.</p></div>
+        </div><h3>Шаблоны в <code>LIKE</code></h3><ul><li><strong><code>%</code></strong> — любое количество любых символов (в том числе <strong>0 символов</strong>).</li><li><strong><code>_</code></strong> — ровно <strong>один</strong> любой символ.</li></ul><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>SELECT * FROM films WHERE title LIKE &#39;%звёзд%&#39;; -- содержит «звёзд» где угодно
+SELECT * FROM films WHERE title LIKE &#39;___&#39;;     -- ровно 3 символа
+SELECT * FROM films WHERE title NOT LIKE &#39;__д%а&#39;; -- 3-я не «д» и не кончается на «а»</code></pre>
+        </figure><hr><h2 id="sec-sort-limit"><code>ORDER BY</code>, <code>DISTINCT</code>, <code>LIMIT</code> и <code>OFFSET</code></h2><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>-- Уникальные года (без дубликатов)
+SELECT DISTINCT year FROM films;
+
+-- Сортировка: сначала по году по убыванию (DESC), затем по названию по возрастанию (ASC)
+SELECT title, year FROM films ORDER BY year DESC, title ASC;
+
+-- Пагинация: пропустить первые 20 строк и взять следующие 10
+SELECT * FROM films LIMIT 10 OFFSET 20;</code></pre>
+        </figure><hr><h2 id="sec-subquery-join">Подзапросы и <code>JOIN</code> (<code>INNER</code>, <code>LEFT</code>, self-join)</h2><h3>Подзапрос вместо «магического id»</h3><p>Вместо жёсткого <code>WHERE genre = 8</code> лучше найти <code>id</code> жанра динамически:</p><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>SELECT title
+FROM films
+WHERE genre = (
+    SELECT id FROM genres WHERE title = &#39;фантастика&#39;
+);</code></pre>
+        </figure><h3>Соединение таблиц: <code>INNER JOIN</code> vs <code>LEFT JOIN</code></h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Тип соединения</th><th>Как склеивает строки</th><th>Если пары во второй таблице нет</th></tr></thead><tbody><tr><td><strong><code>INNER JOIN</code></strong></td><td>Строгое пересечение по условию <code>ON</code></td><td>Строка <strong>выбрасывается</strong> из результата</td></tr><tr><td><strong><code>LEFT JOIN</code></strong></td><td>Берёт <strong>все</strong> строки левой таблицы + совпадения из правой</td><td>Строка левой таблицы остаётся, а правые колонки заполняются <strong><code>NULL</code></strong></td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>-- Сборка данных из 4 таблиц (база Chinook)
+SELECT Track.Name AS TrackName,
+       Genre.Name AS GenreName,
+       Album.Title AS AlbumTitle,
+       Artist.Name
+FROM Track
+LEFT JOIN Genre  ON Track.GenreId = Genre.GenreId
+LEFT JOIN Album  ON Track.AlbumId = Album.AlbumId
+LEFT JOIN Artist ON Album.ArtistId = Artist.ArtistId
+WHERE Artist.Name = &#39;U2&#39;
+ORDER BY TrackName;
+
+-- Самосоединение (таблица с самой собой через алиасы emp и mgr)
+SELECT emp.Name AS Сотрудник, mgr.Name AS Начальник
+FROM employees AS emp
+LEFT JOIN employees AS mgr ON emp.ReportsTo = mgr.EmployeeId;</code></pre>
+        </figure><details class="chapter-lab" data-lab="qt-sql-playground">
+          <summary>Интерактивная лаборатория SQL: посмотрите разницу INNER JOIN, LEFT JOIN, GROUP BY и HAVING</summary>
+          <p>Нажимайте на запросы и смотрите в реальном времени, как меняется итоговая таблица и откуда берутся значения NULL.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-sqlite3-python">SQLite из Python (PEP 249, <code>?</code>, SQL-инъекции)</h2><p>Работа с любой реляционной БД в Python подчиняется стандарту <strong>PEP 249</strong>: создаём <strong>подключение (<code>connection</code>)</strong> и <strong>курсор (<code>cursor</code>)</strong> для выполнения запросов.</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sqlite3
+
+con = sqlite3.connect(&quot;films_db.sqlite&quot;)
+cur = con.cursor()
+
+# Способы чтения результата:
+all_rows = cur.execute(&quot;SELECT * FROM films WHERE year = 2010&quot;).fetchall()  # список кортежей
+one_row = cur.execute(&quot;SELECT * FROM films WHERE id = 1&quot;).fetchone()        # 1 кортеж или None
+five_rows = cur.execute(&quot;SELECT * FROM films&quot;).fetchmany(5)                 # первые 5 кортежей
+
+con.close()</code></pre>
+        </figure><h3>Защита от SQL-инъекций: только параметризация <code>?</code></h3><div class="callout danger">
+          <div class="callout-title">Никогда не подставляйте переменные в SQL через f-строки!</div>
+          <div><p>Если подставить ввод пользователя через <code>f&quot;... WHERE year = {year}&quot;</code>, злоумышленник может ввести <code>2010; DROP TABLE films; --</code> и уничтожить таблицу. Используйте плейсхолдер <strong><code>?</code></strong> — библиотека сама безопасно экранирует данные!</p></div>
+        </div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code># ✅ Правильно и безопасно:
+result = cur.execute(
+    &quot;SELECT * FROM films WHERE title LIKE ? AND duration &gt; ?&quot;,
+    (&quot;А%&quot;, 90),
+).fetchall()
+
+# ⚠️ Ловушка с кортежем из ОДНОГО элемента — не забудьте запятую!
+result = cur.execute(&quot;SELECT * FROM films WHERE year = ?&quot;, (2009,)).fetchall()</code></pre>
+        </figure><h3>Удобные улучшения: <code>sqlite3.Row</code> и <code>with</code></h3><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sqlite3
+
+con = sqlite3.connect(&quot;films_db.sqlite&quot;)
+con.row_factory = sqlite3.Row  # позволяет обращаться к полям по имени: row[&quot;title&quot;]
+
+with con:  # автоматически делает commit() при успехе или rollback() при ошибке
+    cur = con.cursor()
+    for row in cur.execute(&quot;SELECT title, year FROM films LIMIT 3&quot;).fetchall():
+        print(f&quot;{row[&#39;title&#39;]} ({row[&#39;year&#39;]})&quot;)
+
+con.close()  # контекстный менеджер sqlite3 управляет транзакцией, но НЕ закрывает con!</code></pre>
+        </figure><hr><h2 id="sec-pyqt-explorer">SQL-обозреватель в PyQt6 (<code>cursor.description</code>)</h2><p>Атрибут <strong><code>cursor.description</code></strong> хранит метаданные всех столбцов последнего <code>SELECT</code>-запроса (<code>desc[0]</code> — имя столбца). Это позволяет автоматически подписывать заголовки <code>QTableWidget</code> под любой запрос:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sqlite3
+import sys
+from PyQt6 import uic
+from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidgetItem, QMessageBox
+
+
+class DBExplorer(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        uic.loadUi(&#39;UI1.ui&#39;, self)
+        self.connection = sqlite3.connect(&quot;films_db.sqlite&quot;)
+        self.pushButton.clicked.connect(self.select_data)
+        self.textEdit.setPlainText(&quot;SELECT * FROM films LIMIT 50&quot;)
+        self.select_data()
+
+    def select_data(self):
+        query = self.textEdit.toPlainText()
+        try:
+            cursor = self.connection.cursor()
+            res = cursor.execute(query).fetchall()
+            if cursor.description:
+                columns = [desc[0] for desc in cursor.description]
+                self.tableWidget.setColumnCount(len(columns))
+                self.tableWidget.setHorizontalHeaderLabels(columns)
+            self.tableWidget.setRowCount(len(res))
+            for i, row in enumerate(res):
+                for j, elem in enumerate(row):
+                    self.tableWidget.setItem(i, j, QTableWidgetItem(str(elem)))
+            self.setWindowTitle(f&#39;SQL Explorer — найдено записей: {len(res)}&#39;)
+        except Exception as e:
+            QMessageBox.critical(self, &quot;Ошибка SQL&quot;, f&quot;Проверьте запрос:\n\n{e}&quot;)
+
+    def closeEvent(self, event):
+        self.connection.close()</code></pre>
+        </figure></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="pyqt6-tables-tabs-stack.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="pyqt6-sql-crud.html">К следующему уроку →</a></nav>
+    </main>
+  </div>
+</body>
+</html>

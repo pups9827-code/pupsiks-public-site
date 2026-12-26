@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клавиатура, мышь, таймеры и сборка приложения (PyInstaller) — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6" aria-current="true">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#pyqt6">Документация / PyQt6</a>
+        <h1 id="chapterTitle">Клавиатура, мышь, таймеры и сборка приложения (PyInstaller)</h1>
+        <p id="chapterSummary">Перехват событий QKeyEvent и QMouseEvent, горячие клавиши QShortcut, QTimer, SQLite-проектирование, PyInstaller и requirements.txt</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><hr><h2 id="sec-keyboard">Клавиатура: <code>keyPressEvent</code>, модификаторы и <code>QShortcut</code></h2><p>Когда нужно реагировать на нажатия клавиш в играх или редакторах, переопределяют защищённый метод виджета <strong><code>keyPressEvent(self, event)</code></strong> (виджет должен быть в фокусе/активном окне).</p><h3>Основные методы <code>QKeyEvent</code> и константы <code>Qt.Key</code></h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Константа / Метод</th><th>Что означает</th></tr></thead><tbody><tr><td><code>event.key()</code></td><td>Код клавиши (<code>Qt.Key.Key_A</code> .. <code>Key_Z</code>, <code>Key_Space</code>, <code>Key_Return</code>, <code>Key_Escape</code>, <code>Key_Left</code> .. <code>Key_Down</code>, <code>Key_F1</code> .. <code>Key_F12</code>)</td></tr><tr><td><code>event.text()</code></td><td>Текстовый символ клавиши (<code>&quot;f&quot;</code>, <code>&quot;Б&quot;</code>)</td></tr><tr><td><code>event.modifiers()</code></td><td>Зажатые клавиши-модификаторы (<code>ControlModifier</code>, <code>ShiftModifier</code>, <code>AltModifier</code>)</td></tr><tr><td><code>event.isAutoRepeat()</code></td><td><code>True</code>, если событие сгенерировано автоповтором ОС при долгом удержании</td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>from PyQt6.QtCore import Qt
+
+
+def keyPressEvent(self, event):
+    # Комбинация Alt + Shift + Q — объединяем модификаторы побитовым ИЛИ (|)
+    if (
+        event.modifiers() == (Qt.KeyboardModifier.AltModifier | Qt.KeyboardModifier.ShiftModifier)
+        and event.key() == Qt.Key.Key_Q
+    ):
+        self.close()
+    elif event.key() == Qt.Key.Key_Escape:
+        self.close()</code></pre>
+        </figure><div class="callout danger">
+          <div class="callout-title">Ловушка: | вместо or</div>
+          <div><p>Для комбинации модификаторов используйте именно побитовое <strong><code>|</code></strong> (<code>AltModifier | ShiftModifier</code>), а <strong>не</strong> логическое <code>or</code>!</p></div>
+        </div><h3>Простой способ для горячих клавиш: <code>QShortcut</code></h3><p>Если не нужна сложная логика <code>keyPressEvent</code>, проще создать <code>QShortcut</code>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>from PyQt6.QtGui import QShortcut, QKeySequence
+
+QShortcut(QKeySequence(&quot;Ctrl+Q&quot;), self).activated.connect(self.close)
+QShortcut(QKeySequence(&quot;F5&quot;), self).activated.connect(self.refresh)</code></pre>
+        </figure><hr><h2 id="sec-mouse">Мышь: события курсора и <code>setMouseTracking</code></h2><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Метод виджета</th><th>Когда вызывается</th></tr></thead><tbody><tr><td><code>mousePressEvent(event)</code></td><td>Нажата кнопка мыши (<code>Qt.MouseButton.LeftButton</code>, <code>RightButton</code>, <code>MiddleButton</code>)</td></tr><tr><td><code>mouseReleaseEvent(event)</code></td><td>Кнопка мыши отпущена</td></tr><tr><td><code>mouseMoveEvent(event)</code></td><td>Курсор двигается внутри виджета</td></tr><tr><td><code>mouseDoubleClickEvent(event)</code></td><td>Двойной клик</td></tr><tr><td><code>wheelEvent(event)</code></td><td>Прокрутка колёсика (<code>event.angleDelta().y() &gt; 0</code> — вверх)</td></tr><tr><td><code>enterEvent(event)</code> / <code>leaveEvent(event)</code></td><td>Курсор вошёл в виджет / вышел из него</td></tr></tbody></table></div><div class="callout info">
+          <div class="callout-title">Почему mouseMoveEvent не работает без клика?</div>
+          <div><p>По умолчанию в целях экономии ресурсов <code>mouseMoveEvent</code> срабатывает <strong>только при зажатой кнопке мыши</strong>. Чтобы ловить каждое движение курсора даже без нажатия, включите в <code>initUI</code>: <code>self.setMouseTracking(True)</code>.</p></div>
+        </div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>def mousePressEvent(self, event):
+    x, y = event.pos().x(), event.pos().y()
+    if event.button() == Qt.MouseButton.LeftButton:
+        self.btn.setText(f&quot;Левая ({x}, {y})&quot;)
+    elif event.button() == Qt.MouseButton.RightButton:
+        self.btn.setText(f&quot;Правая ({x}, {y})&quot;)
+
+# Одновременное удержание нескольких кнопок — множественное число .buttons()!
+def mouseMoveEvent(self, event):
+    if event.buttons() == (Qt.MouseButton.LeftButton | Qt.MouseButton.RightButton):
+        print(&quot;Зажаты обе кнопки!&quot;)</code></pre>
+        </figure><hr><h2 id="sec-gameloop">Плавное движение на <code>QTimer</code> + <code>isAutoRepeat</code></h2><p>Если двигать персонажа прямо внутри <code>keyPressEvent</code>, движение будет «дёрганым» из-за задержки автоповтора ОС и нельзя будет нормально двигаться по диагонали. Правильная схема для игр:</p><ol><li>В <code>keyPressEvent</code> (игнорируя <code>event.isAutoRepeat()</code>) ставим флаг направления в словаре <code>self.moving[...] = True</code>.</li><li>В <code>keyReleaseEvent</code> (тоже игнорируя <code>isAutoRepeat()</code>) ставим <code>False</code>.</li><li>Запускаем <code>QTimer</code> с интервалом <code>16</code> мс (≈ 60 FPS), который обновляет координаты и вызывает <code>self.update()</code>.</li></ol><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>self.timer = QTimer(self)
+self.timer.timeout.connect(self.update_position)
+self.timer.start(16)  # ~60 кадров в секунду
+self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)</code></pre>
+        </figure><details class="chapter-lab" data-lab="qt-events-input-lab">
+          <summary>Интерактивная лаборатория: шпион клавиш, трекинг мыши и конструктор PyInstaller</summary>
+          <p>Нажимайте клавиши, проверьте разницу при включении setMouseTracking(True) и соберите готовую команду PyInstaller под вашу ОС.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-pyinstaller">Сборка независимого файла через <code>PyInstaller</code></h2><p>Чтобы программу можно было запустить на компьютере, где не установлен Python и PyQt6, проект упаковывают в исполняемый файл (<code>.exe</code> на Windows или бинарник/app на macOS/Linux):</p><figure class="example">
+          <figcaption class="label">bash</figcaption>
+          <pre tabindex="0"><code>pip install pyinstaller
+pyinstaller --onefile --noconsole --name=&quot;КиноБаза&quot; main.py</code></pre>
+        </figure><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Флаг</th><th>Назначение</th></tr></thead><tbody><tr><td><code>--onefile</code></td><td>Упаковать всё в один исполняемый файл в папке <code>dist/</code></td></tr><tr><td><code>--noconsole</code> / <code>--windowed</code></td><td>Скрыть чёрное окно консоли (при первой отладке лучше убрать, чтобы видеть ошибки!)</td></tr><tr><td><code>--icon=app.ico</code></td><td>Иконка приложения</td></tr><tr><td><code>--name=MyApp</code></td><td>Имя итогового файла</td></tr><tr><td><code>--add-data &quot;src;dst&quot;</code> (Win) / <code>&quot;src:dst&quot;</code> (macOS/Linux)</td><td>Включить внешние файлы (картинки, <code>.sqlite</code>, <code>.ui</code>)</td></tr></tbody></table></div><h3>Важный трюк для путей: <code>resource_path()</code> и <code>sys._MEIPASS</code></h3><p>В режиме <code>--onefile</code> PyInstaller при запуске распаковывает вложенные файлы во временную папку <code>sys._MEIPASS</code>. Используйте обёртку <code>resource_path</code>, чтобы пути работали и при разработке, и после сборки:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import os
+import sys
+
+
+def resource_path(relative_path):
+    base_path = getattr(sys, &#39;_MEIPASS&#39;, os.path.abspath(&quot;.&quot;))
+    return os.path.join(base_path, relative_path)
+
+
+db_path = resource_path(&quot;films_db.sqlite&quot;)</code></pre>
+        </figure><hr><h2 id="sec-db-design">Создание своей БД и зависимости <code>requirements.txt</code></h2><h3>Программное создание SQLite-базы со связями</h3><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sqlite3
+
+con = sqlite3.connect(&quot;my_books.sqlite&quot;)
+cur = con.cursor()
+
+cur.execute(&quot;&quot;&quot;
+CREATE TABLE IF NOT EXISTS authors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    author TEXT NOT NULL
+)
+&quot;&quot;&quot;)
+cur.execute(&quot;&quot;&quot;
+CREATE TABLE IF NOT EXISTS books (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    author INTEGER NOT NULL,
+    year INTEGER,
+    FOREIGN KEY (author) REFERENCES authors(id)
+)
+&quot;&quot;&quot;)
+
+cur.executemany(&quot;INSERT INTO authors(author) VALUES(?)&quot;, [(&quot;Пушкин А.С.&quot;,), (&quot;Толстой Л.Н.&quot;,)])
+cur.executemany(
+    &quot;INSERT INTO books(title, author, year) VALUES(?, ?, ?)&quot;,
+    [(&quot;Евгений Онегин&quot;, 1, 1833), (&quot;Война и мир&quot;, 2, 1869)],
+)
+con.commit()
+con.close()</code></pre>
+        </figure><h3>Файл зависимостей <code>requirements.txt</code></h3><p>Если проект распространяется в исходном коде, все сторонние библиотеки фиксируют в <code>requirements.txt</code>:</p><figure class="example">
+          <figcaption class="label">text</figcaption>
+          <pre tabindex="0"><code>PyQt6==6.7.1
+requests&gt;=2.31.0,&lt;3.0
+Pillow~=10.1.0</code></pre>
+        </figure><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Команда / формат</th><th>Что делает</th></tr></thead><tbody><tr><td><code>pip install -r requirements.txt</code></td><td>Устанавливает все пакеты из файла (и их подзависимости)</td></tr><tr><td><code>pip freeze &gt; requirements.txt</code></td><td>Выгружает все пакеты текущего виртуального окружения <code>venv</code></td></tr><tr><td><code>requirements-dev.txt</code></td><td>Отдельный файл для инструментов разработки (<code>-r requirements.txt</code> + <code>pytest</code>, <code>flake8</code>, <code>black</code>)</td></tr></tbody></table></div></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="pyqt6-sql-crud.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="git-intro-pycharm-remotes.html">К следующему уроку →</a></nav>
+    </main>
+  </div>
+</body>
+</html>

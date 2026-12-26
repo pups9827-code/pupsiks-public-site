@@ -96,3 +96,5 @@
 
 .lab-mount { min-width: 0; }
 .lab-mount[role="status"]:not(:empty) { padding: 0 16px 14px; }
+
+.lab-retry { color: inherit; background: transparent; border: 1px solid currentColor; padding: .5rem 1rem; cursor: pointer; }

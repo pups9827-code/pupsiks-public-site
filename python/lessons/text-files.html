@@ -10,8 +10,9 @@
   <title>Текстовые файлы — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files" aria-current="page">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files" aria-current="page">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../files.html?v=docs4#text-files">Файлы и библиотеки</a>
+        <a class="lesson-back label" href="../files.html#text-files">Файлы и библиотеки</a>
         <h1>Текстовые файлы</h1>
         <p>Файловая грамота</p>
       </header>
@@ -55,13 +56,12 @@
       <p>Файлы — книги на полках.</p>
       <p>Путь к файлу — это адрес книги:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Windows</code></pre>
+        <pre tabindex="0"><code># Windows
+path = r&quot;C:\Документы\my\novels\python_novel.txt&quot;
+
+# Linux/macOS
+path = &quot;/home/user/documents/my/novels/python_novel.txt&quot;</code></pre>
       </figure>
-      <p>&quot;С:\Документы\my\novels\python_novel.txt&quot;</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Linux/Mac</code></pre>
-      </figure>
-      <p>&quot;/home//documents/my/novels/python_novel.txt&quot;</p>
       <p>Это как сказать: «Зайди в корпус C, пройди по коридору Документы, зайди в комнату my, открой шкаф novels и достань книгу python_novel.txt с полки».</p>
       <p>Путь может быть абсолютный (от корня) или относительный (типа ./python_novel.txt, то есть «в этом же шкафу, который мы уже открыли»).</p>
       <p>Есть и ещё одна договорённость: несмотря на то, что все файлы — это последовательности байт, некоторые из них операционные системы показывают без изменения (если не открывать специальными программами), а какие-то пытаются открыть в человекочитаемом виде. Первые файлы — бинарные (исполняемый файл для запуска игры, музыкальный трек, видеофайл, изображение), вторые — текстовые (файлы .txt, исходный код на любом языке программирования и т. д.). Для того чтобы операционной системе было понятно, что делать, у файла есть расширение — набор символов в имени после точки. Именно расширение подсказывает операционной системе, как нужно открывать файл.</p>
@@ -87,7 +87,7 @@ file2 = open(&quot;todont.txt&quot;, mode=&quot;r&quot;)  # Открываем �
       <p>&quot;b&quot; — бинарный режим (добавляется к другим, например &quot;rb&quot;) — показывает, что файл не надо пытаться трактовать как текст, а нужно показывать как есть — последовательностью байт.</p>
       <p>В реальной жизни открывать файл без проверки его существования — это прыгать в бассейн, не проверив, есть ли там вода. Делать так не стоит. Но так как проверять это мы научимся чуть позже, то зажмуримся и представим, что файл с указанным именем есть всегда (или у программы есть достаточное количество прав на его создание при открытии в режиме записи).</p>
       <p>После того как поработали с файлом, его надо обязательно закрыть с помощью метода .close():</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>file.close()
 file1.close()
 file2.close()</code></pre>
@@ -183,7 +183,7 @@ print(s1)</code></pre>
         print(&quot;По строке:&quot;, line.rstrip())  # И тут тоже убираем.</code></pre>
       </figure>
       <p>Есть соблазн сделать вот так:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>s = f.read().split(&#x27;\n&#x27;)  # ❌</code></pre>
       </figure>
       <p>Но не поддавайтесь! Это плохо по нескольким причинам:</p>
@@ -244,7 +244,7 @@ with open(&quot;obey_your_cat.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quo
       </figure>
       <p>В одном менеджере контекста можно открыть несколько файлов.</p>
       <p>Если мы открыли файл в бинарном режиме, а нам зачем-то хочется получить и байтов текст, это можно попробовать провернуть:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>text = data.decode(&quot;utf-8&quot;, errors=&quot;ignore&quot;)  # Часть данных потеряется!</code></pre>
       </figure>
       <p>Файл — это не просто «читай всё» или «пиши в конец». Внутри у него есть курсор, как в старых магнитофонах. Этим курсором можно управлять. Для работы с текстовыми файлами это практически не используется, в основном такая тонкая настройка нужна для работы с бинарными файлами.</p>
@@ -256,7 +256,7 @@ with open(&quot;obey_your_cat.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quo
     print(f.tell())  # 5</code></pre>
       </figure>
       <p>Метод .seek() — перемотка на нужную позицию в файле (в байтах):</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>f.seek(0)  # Вернуться в начало файла.</code></pre>
       </figure>
       <p>Пригодится, если прочитали файл и потом хочется снова читать его с начала, не открывая заново.</p>
@@ -269,8 +269,8 @@ with open(&quot;obey_your_cat.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quo
       <p>P. S. Будьте аккуратнее с открытием файлов в режиме &quot;w&quot;, а то в списке причин, почему вы не сделали домашку, к «съела собака» добавится «стёр питон».</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="generators.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="csv-json.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="generators.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="csv-json.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

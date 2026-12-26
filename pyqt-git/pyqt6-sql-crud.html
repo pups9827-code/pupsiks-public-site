@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL и PyQt6 (Часть 2: Агрегаты, GROUP BY, INSERT, UPDATE, DELETE) — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6" aria-current="true">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#pyqt6">Документация / PyQt6</a>
+        <h1 id="chapterTitle">SQL и PyQt6 (Часть 2: Агрегаты, GROUP BY, INSERT, UPDATE, DELETE)</h1>
+        <p id="chapterSummary">Агрегирование, HAVING, изменение данных, транзакции commit/rollback и CRUD-интерфейсы в PyQt6</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><hr><h2 id="sec-aggregates">Агрегатные функции: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code></h2><p>Агрегатные функции «сжимают» множество строк в одно итоговое значение прямо на стороне базы данных:</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Функция</th><th>Что вычисляет</th><th>Аналог в Python</th><th>Важный нюанс</th></tr></thead><tbody><tr><td>*<em>`COUNT(</em>)<code> / </code>COUNT(col)`**</td><td>Количество строк</td><td><code>len(items)</code></td><td><code>COUNT(*)</code> считает все строки, а <code>COUNT(col)</code> пропускает <code>NULL</code>; <code>COUNT(DISTINCT col)</code> — только уникальные</td></tr><tr><td><strong><code>SUM(col)</code></strong></td><td>Сумма числового столбца</td><td><code>sum(items)</code></td><td>Работает с числами</td></tr><tr><td><strong><code>AVG(col)</code></strong></td><td>Среднее арифметическое</td><td><code>sum / len</code></td><td><strong>Игнорирует <code>NULL</code>!</strong> Среднее от <code>(100, 200, NULL, 300)</code> будет <code>200</code>, а не <code>150</code></td></tr><tr><td><strong><code>MIN(col)</code> / <code>MAX(col)</code></strong></td><td>Минимум и максимум</td><td><code>min</code> / <code>max</code></td><td>Работают и с числами, и со строками (по алфавиту)</td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>SELECT COUNT(*) AS total_films,
+       MIN(year) AS earliest_year,
+       MAX(year) AS latest_year,
+       ROUND(AVG(duration), 1) AS avg_duration,
+       SUM(duration) AS total_minutes
+FROM films;</code></pre>
+        </figure><hr><h2 id="sec-groupby-having"><code>GROUP BY</code>, <code>HAVING</code> и порядок выполнения SQL</h2><p><code>GROUP BY</code> разбивает строки на группы и применяет агрегаты к каждой группе отдельно (например, число фильмов по каждому году или среднюю длительность по жанрам).</p><div class="diagram-box">
+    <div class="diagram-head">Схема / Диаграмма (flowchart LR)</div>
+    <div class="flow-pills"><div class="flow-step">F1. FROM (таблицы и JOIN)  →  W2. WHERE (фильтр ДО группировки)</div><div class="flow-step">W  →  G3. GROUP BY (разбиение на группы)</div><div class="flow-step">G  →  A4. COUNT / SUM / AVG (расчёт агрегатов)</div><div class="flow-step">A  →  H5. HAVING (фильтр ПОСЛЕ группировки)</div><div class="flow-step">H  →  S6. SELECT (вывод колонок)</div><div class="flow-step">S  →  O7. ORDER BY + LIMIT</div></div>
+  </div><p>Именно из-за этого порядка в <code>WHERE</code> <strong>нельзя</strong> писать <code>WHERE COUNT(*) &gt; 100</code> — на шаге 2 группы ещё не посчитаны! Фильтрацию по результатам агрегатов всегда пишут в <strong><code>HAVING</code></strong>:</p><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>SELECT year, COUNT(*) AS cnt
+FROM films
+GROUP BY year
+HAVING cnt &gt; 100
+ORDER BY cnt DESC;</code></pre>
+        </figure><div class="callout warning">
+          <div class="callout-title">Правило SELECT при использовании GROUP BY</div>
+          <div><p>В списке <code>SELECT</code> вместе с <code>GROUP BY</code> можно указывать <strong>только</strong>:</p><ol><li>Поля, перечисленные в <code>GROUP BY</code>;</li><li>Агрегатные функции (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>).</li></ol></div>
+        </div><details class="chapter-lab" data-lab="qt-sql-playground">
+          <summary>Интерактивная лаборатория SQL: проверьте GROUP BY, HAVING и ошибку WHERE COUNT(*)</summary>
+          <p>Нажмите вкладки «GROUP BY + HAVING» и «Ошибка: WHERE COUNT(*)», чтобы увидеть результат прямо на мини-базе.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-crud-sql"><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> и <code>CREATE TABLE</code></h2><h3>Добавление записей (<code>INSERT</code>)</h3><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>-- Явное указание полей (лучше всегда перечислять их!)
+INSERT INTO genres(title) VALUES(&#39;Лекции&#39;);
+
+-- Пакетная вставка нескольких строк одним запросом
+INSERT INTO genres(title) VALUES (&#39;Мюзикл&#39;), (&#39;Нуар&#39;), (&#39;Вестерн&#39;);
+
+-- Обработка конфликта первичного ключа id:
+INSERT OR REPLACE INTO genres(id, title) VALUES(1, &#39;Супержанр&#39;); -- перезапишет
+INSERT OR IGNORE INTO genres(id, title) VALUES(1, &#39;Пропустит&#39;);  -- молча пропустит</code></pre>
+        </figure><h3>Обновление (<code>UPDATE</code>) и удаление (<code>DELETE</code>)</h3><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>-- Обновление нескольких полей
+UPDATE films SET duration = 162, year = 2009 WHERE title = &#39;Аватар&#39;;
+
+-- Вычисления и конкатенация строк (в SQLite оператор ||)
+UPDATE films SET title = title || &#39; (HD)&#39; WHERE year &gt; 2000;
+
+-- Удаление по условию
+DELETE FROM films WHERE id = 248;</code></pre>
+        </figure><div class="callout danger">
+          <div class="callout-title">Катастрофа: UPDATE или DELETE без WHERE!</div>
+          <div><p>Если забыть условие <code>WHERE</code>, <code>UPDATE</code> перезапишет <strong>все</strong> строки таблицы, а <code>DELETE FROM films</code> мгновенно удалит <strong>все 15 000 записей</strong>. На практике вместо физического удаления часто используют <strong>soft delete</strong> — флаг <code>is_deleted = 1</code> через <code>UPDATE</code>.</p></div>
+        </div><h3>Создание таблицы (<code>CREATE TABLE</code>)</h3><figure class="example">
+          <figcaption class="label">sql</figcaption>
+          <pre tabindex="0"><code>CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    film_id INTEGER NOT NULL,
+    author TEXT NOT NULL,
+    text TEXT,
+    rating INTEGER CHECK(rating BETWEEN 1 AND 10),
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (film_id) REFERENCES films(id)
+);</code></pre>
+        </figure><hr><h2 id="sec-transactions">Транзакции: зачем нужен <code>commit()</code> и <code>rollback()</code></h2><p>Обычный <code>SELECT</code> только читает базу. Но все изменения (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) в <code>sqlite3</code> сначала живут в оперативной памяти (в <strong>транзакции</strong>) и попадают на диск <strong>только после <code>con.commit()</code></strong>.</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>try:
+    cur.execute(&quot;UPDATE accounts SET balance = balance - 100 WHERE id = ?&quot;, (a_id,))
+    cur.execute(&quot;UPDATE accounts SET balance = balance + 100 WHERE id = ?&quot;, (b_id,))
+    con.commit()    # фиксируем обе операции разом
+except Exception:
+    con.rollback()  # если вторая упала — откатываем и первую!</code></pre>
+        </figure><hr><h2 id="sec-pyqt-edit-delete">Редактирование и удаление записей из PyQt6</h2><h3>Паттерн 1: Отслеживание правок в <code>QTableWidget</code> через <code>itemChanged</code></h3><p>Сигнал <code>self.tableWidget.itemChanged</code> передаёт изменённую ячейку <code>item</code> (<code>item.row()</code>, <code>item.column()</code>, <code>item.text()</code>). Накопив изменения в словаре <code>self.modified</code>, по кнопке «Сохранить» формируем безопасный параметризованный <code>UPDATE</code>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>def update_result(self):
+    cur = self.con.cursor()
+    item_id = self.spinBox.value()
+    result = cur.execute(&quot;SELECT * FROM films WHERE id = ?&quot;, (item_id,)).fetchall()
+    self.tableWidget.setRowCount(len(result))
+    if not result:
+        self.statusBar().showMessage(&#39;Ничего не нашлось&#39;)
+        return
+    self.tableWidget.setColumnCount(len(result[0]))
+    self.titles = [desc[0] for desc in cur.description]
+    for i, row in enumerate(result):
+        for j, val in enumerate(row):
+            self.tableWidget.setItem(i, j, QTableWidgetItem(str(val)))
+    self.modified = {}
+
+
+def item_changed(self, item):
+    # Ключ = имя столбца по номеру колонки, значение = новый текст
+    self.modified[self.titles[item.column()]] = item.text()
+
+
+def save_results(self):
+    if self.modified:
+        cur = self.con.cursor()
+        assignments = &quot;, &quot;.join(f&quot;{col} = ?&quot; for col in self.modified)
+        values = list(self.modified.values()) + [self.spinBox.value()]
+        cur.execute(f&quot;UPDATE films SET {assignments} WHERE id = ?&quot;, values)
+        self.con.commit()
+        self.modified.clear()</code></pre>
+        </figure><h3>Паттерн 2: Удаление выделенных строк с подтверждением</h3><ul><li><code>self.tableWidget.selectedItems()</code> возвращает все выделенные <strong>ячейки</strong>, поэтому номера строк собираем через <code>set(...)</code>, чтобы убрать дубликаты.</li><li>В БД удаляем по <strong><code>id</code> из нулевого столбца</strong> (а не по номеру строки в таблице!), предварительно спросив пользователя через <code>QMessageBox.question(...)</code>.</li></ul><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>def delete_elem(self):
+    rows = list({i.row() for i in self.tableWidget.selectedItems()})
+    ids = [self.tableWidget.item(r, 0).text() for r in rows]
+    if not ids:
+        return
+
+    valid = QMessageBox.question(
+        self,
+        &#39;Подтверждение&#39;,
+        f&quot;Действительно удалить элементы с id {&#39;, &#39;.join(ids)}?&quot;,
+        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+    )
+    if valid == QMessageBox.StandardButton.Yes:
+        cur = self.con.cursor()
+        placeholders = &quot;, &quot;.join(&#39;?&#39; * len(ids))
+        cur.execute(f&quot;DELETE FROM films WHERE id IN ({placeholders})&quot;, ids)
+        self.con.commit()
+        self.update_result()</code></pre>
+        </figure></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="pyqt6-sql-select-join.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="pyqt6-events-pyinstaller.html">К следующему уроку →</a></nav>
+    </main>
+  </div>
+</body>
+</html>

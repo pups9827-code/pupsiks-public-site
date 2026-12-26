@@ -10,8 +10,9 @@
   <title>Функции высшего порядка — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#higher-order-functions">Функции</a>
+        <a class="lesson-back label" href="../functions.html#higher-order-functions">Функции</a>
         <h1>Функции высшего порядка</h1>
         <p>Поговорим о высоком</p>
       </header>
@@ -287,11 +288,9 @@ temp_fahr_list = list(map(lambda c: c * 9/5 + 32, temp_c_list))</code></pre>
 # Посчитаем общую стоимость каждого заказа
 order_values = list(map(
     lambda order: order[&quot;цена&quot;] * order[&quot;количество&quot;], 
-    orders</code></pre>
-      </figure>
-      <p>))</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print(order_values)  # [1000, 500, 3000]</code></pre>
+    orders
+))
+print(order_values)  # [1000, 500, 3000]</code></pre>
       </figure>
       <p>Если вы хотите (а вы непременно захотите) передать результат filter() в map() или наоборот, то преобразование к списку не обязательно, функции прекрасно работают с итерируемыми объектами, которыми являются filter object и map object.</p>
       <h2 id="topic-5">📶 Высший sort</h2>
@@ -331,7 +330,7 @@ print(sorted(words, key=str.lower)) # Так тоже можно
 по_зарплате = sorted(persons, key=lambda person: person[&quot;зарплата&quot;], reverse=True)</code></pre>
       </figure>
       <p>Иногда нужно сортировать по нескольким критериям. Например, сначала по возрасту, а если возраст одинаковый — по зарплате. В этом случае используем в лямбда-функции кортежи, в которых перечисляем критерии в порядке убывания значимости:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># Возраст по возрастанию (обычно), зарплата по убыванию (отрицание)
 res = sorted(persons, key=lambda p: (p[&quot;возраст&quot;], -p[&quot;зарплата&quot;]))</code></pre>
       </figure>
@@ -386,11 +385,10 @@ print(cheapest)  # Пирожное (120 * 0.75 = 90) дешевле шокол�
 # Шаг 1: Добавляем средний балл
 students_with_mean = list(map(
     lambda s: {**s, &quot;средний_балл&quot;: sum(s[&quot;оценки&quot;]) / len(s[&quot;оценки&quot;])},
-    students</code></pre>
-      </figure>
-      <p>))  # Тут мы распаковываем исходный словарь и добавляем новую пару ключ — значение</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Шаг 2: Фильтруем по возрасту
+    students
+))  # Тут мы распаковываем исходный словарь и добавляем новую пару ключ — значение
+
+# Шаг 2: Фильтруем по возрасту
 young = list(filter(lambda s: s[&quot;возраст&quot;] &lt; 21, students_with_mean))
 
 # Шаг 3: Сортируем по среднему баллу (по убыванию)
@@ -401,14 +399,14 @@ for student in young_top:
     print(f&quot;- {student[&#x27;имя&#x27;]}: средний балл {student[&#x27;средний_балл&#x27;]:.1f}&quot;)</code></pre>
       </figure>
       <p>Или в одну строку (читаемость так себе, лучше так не делать):</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>young_top = sorted(
     list(filter(lambda s: s[&quot;возраст&quot;] &lt; 21, 
         list(map(lambda s: {**s, &quot;средний_балл&quot;: sum(s[&quot;оценки&quot;]) / len(s[&quot;оценки&quot;])}, students)))
     ),
-    key=lambda s: s[&quot;средний_балл&quot;], reverse=True</code></pre>
+    key=lambda s: s[&quot;средний_балл&quot;], reverse=True
+)[:2]</code></pre>
       </figure>
-      <p>)[:2]</p>
       <h2 id="part-331">🌟 Итог: такой порядок навели</h2>
       <p>Поздравляем, теперь вы владеете одним из самых элегантных инструментов Python — лямбда-функциями.</p>
       <p>А ещё мы:</p>
@@ -420,8 +418,8 @@ for student in young_top:
       <p>P. S. Не превращайте код в непонятные однострочники только потому, что можете! Читаемость всегда важнее краткости.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="variable-arguments.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="streams.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="variable-arguments.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="streams.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

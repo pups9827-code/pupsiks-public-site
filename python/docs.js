@@ -2,7 +2,7 @@
 
 const captions = document.querySelectorAll('.example > figcaption');
 
-if (captions.length) {
+if (captions.length && typeof globalThis.copyCode === 'function') {
   const template = document.createElement('button');
   template.type = 'button';
   template.className = 'copy-code';
@@ -10,21 +10,11 @@ if (captions.length) {
   for (const caption of captions) caption.append(template.cloneNode(true));
 
   document.addEventListener('click', async (event) => {
-    const button = event.target.closest('button.copy-code');
+    const button = event.target.closest('.example button.copy-code');
     if (!button) return;
 
     const code = button.closest('.example').querySelector('code');
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      button.textContent = 'Скопировано';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(code);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      button.textContent = 'Код выделен';
-    }
+    await globalThis.copyCode(button, code);
   });
 }
 
@@ -85,22 +75,13 @@ if (revealBlocks.length) {
   const overview = document.querySelector('.overview');
   const canObserve = 'IntersectionObserver' in window;
 
-  // One class hides all pending blocks. Only intersecting blocks need DOM updates.
-  page.classList.add('lesson-preparing');
-  if (canObserve) page.classList.add('lesson-reveal');
-
-  function showPage(event) {
-    if (event.persisted) return;
-    // Commit the paused appearance before restarting, including after a cached Back.
-    if (!reduceMotion.matches) void page.offsetWidth;
-    page.classList.remove('lesson-preparing');
-    if (!canObserve) return;
-
+  // This deferred script runs with a complete DOM. Never gate the lesson on window.load.
+  if (canObserve && !reduceMotion.matches) {
     const delays = ['0ms', 'var(--intro-lead-delay)', 'var(--intro-description-delay)', 'var(--intro-footer-delay)'];
     let firstBatch = true;
     const observer = new IntersectionObserver(entries => {
       let lead = '0ms';
-      if (firstBatch) {
+      if (firstBatch && overview) {
         const overviewBounds = overview.getBoundingClientRect();
         if (overviewBounds.bottom > 0 && overviewBounds.top < innerHeight) {
           lead = 'var(--intro-footer-delay)';
@@ -118,33 +99,10 @@ if (revealBlocks.length) {
       }
     });
     for (const block of revealBlocks) observer.observe(block);
+    page.classList.add('lesson-reveal');
   }
 
-  window.addEventListener('pageshow', showPage);
-}
-
-let exitAnimation;
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href]');
-  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
-      event.ctrlKey || event.altKey || event.shiftKey || reduceMotion.matches ||
-      link.target || link.hasAttribute('download')) return;
-
-  const destination = new URL(link.href);
-  if (destination.origin !== location.origin || destination.protocol !== location.protocol ||
-      (destination.pathname === location.pathname && destination.search === location.search)) return;
-
-  event.preventDefault();
-  if (exitAnimation) return;
-  exitAnimation = document.body.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: 500,
-    easing: 'ease-in-out',
-    fill: 'forwards',
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) updateNavigation();
   });
-  exitAnimation.onfinish = () => location.assign(destination.href);
-});
-
-window.addEventListener('pageshow', () => {
-  exitAnimation?.cancel();
-  exitAnimation = undefined;
-});
+}

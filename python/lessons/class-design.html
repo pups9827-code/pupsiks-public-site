@@ -10,8 +10,9 @@
   <title>ООП 6. Проектирование классов (ПВЗ) — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop" aria-current="page">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop" aria-current="page">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../oop.html?v=docs4#class-design">ООП</a>
+        <a class="lesson-back label" href="../oop.html#class-design">ООП</a>
         <h1>ООП 6. Проектирование классов (ПВЗ)</h1>
         <p>В шапочке архитектора</p>
       </header>
@@ -53,11 +54,11 @@
       <p>Бывают случаи, когда хочется, чтобы у объекта был атрибут, а на самом деле за ним пряталась какая-то логика: вычисления, проверки, преобразования. Один из способов это сделать — применить пару методов: set_field(self,value) и get_field(). Это такой Java-стиль, который в большинстве случаев приемлем, но есть и питонячий подход.</p>
       <p>Для установки значения есть декоратор @property. Он позволяет написать метод, который снаружи выглядит как обычный атрибут, а внутри может делать, что угодно: считать, валидировать, логировать, петь и плясать.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Person:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class Person:
     name: str
     age: int
 
@@ -71,11 +72,11 @@ print(p.age_in_days)  # 10950</code></pre>
       <p>Снаружи это выглядит так, будто у объекта просто есть поле age_in_days. Но каждый раз, когда мы делаем p.age_in_days, Python под капотом вызывает метод age_in_days() без аргументов и возвращает результат.</p>
       <p>С dataclass это заходит особенно хорошо: dataclass отвечает за «где хранить данные», а @property — за «как красиво к ним относиться».</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Rectangle:
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class Rectangle:
     width: float
     height: float
 
@@ -96,12 +97,12 @@ print(rect.area)      # 20
 print(rect.perimeter) # 18</code></pre>
       </figure>
       <p>Не реже, чем читать поля, возникает желание поля писать. Тут нам приходит на помощь ещё один декоратор — @field_name.setter. Он позволяет написать метод, который будет вызываться при присваивании значения полю.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from dataclasses import dataclass</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Person:
+      <figure class="example"><figcaption class="label">Ошибка · ValueError</figcaption>
+        <pre tabindex="0"><code>from dataclasses import dataclass
+
+
+@dataclass
+class Person:
     name: str
     _age: int  # Подчёркивание намекает: это «внутреннее» поле
 
@@ -236,22 +237,22 @@ class ParcelStatus(Enum):
     ARRIVED = auto()      # Приехала в ПВЗ
     ISSUED = auto()       # Отдана счастливому владельцу
     LOST = auto()         # «Ой, я не знаю, где она, пишите в поддержку»
-    RETURNED = auto()     # Клиенту не подошёл цвет</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Dimensions:
+    RETURNED = auto()     # Клиенту не подошёл цвет
+
+
+@dataclass
+class Dimensions:
     &quot;&quot;&quot;Габариты. Потому что посылки живут в 3D мире.&quot;&quot;&quot;
     length: float
     width: float
     height: float
 
     def volume(self) -&gt; float:
-        return self.length * self.width * self.height</code></pre>
-      </figure>
-      <p>@dataclass(order=True)</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Parcel:
+        return self.length * self.width * self.height
+
+
+@dataclass(order=True)
+class Parcel:
     &quot;&quot;&quot;
     Наша фундаментальная единица материи — ПОСЫЛКА.
     order=True позволяет нам сравнивать посылки (например, по весу или ID).
@@ -300,8 +301,10 @@ print(p1)</code></pre>
       <p>Напоминание: Наследование — это когда объект является чем-то (Собака является Животным). Композиция — это когда объект имеет что-то (У Собаки есть Хвост). В современном программировании мы стараемся предпочитать Композицию, потому что она гибче.</p>
       <p>Наш ПВЗ имеет склад. Имеет сотрудников. Но он не является складом.</p>
       <p>Попробуем собрать наш ПВЗ:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Shelf(IStorageUnit):
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>from typing import Optional
+
+class Shelf(IStorageUnit):
     &quot;&quot;&quot;Конкретная реализация полки.&quot;&quot;&quot;
 
     def __init__(self, capacity_kg: float):
@@ -412,8 +415,10 @@ class PickupPoint:
       <p>Внезапно бизнес решил, что люди хотят мерить одежду. Примерочная — это тоже вид IStorageUnit, но в ней хранятся не посылки, а люди. Ой-ёй. Наш IStorageUnit.store_item принимает Parcel.</p>
       <p>Ошибка проектирования Top-Down! Мы слишком жёстко привязались к типам.</p>
       <p>Решение: Нам нужно сделать методы более обобщёнными. Или признать, что Примерочная — это НЕ Склад. Скорее всего, второе. Примерочная — это ресурс.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class FittingRoom:
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>from typing import Optional
+
+class FittingRoom:
     def __init__(self):
         self.is_occupied = False
         self.current_human: Optional[Human] = None
@@ -435,8 +440,10 @@ class PickupPoint:
       <p>Мы просто добавляем fitting_rooms: list[FittingRoom] в наш класс PickupPoint. Композиция нас спасла! Нам не пришлось ломать иерархию наследования.</p>
       <p>Только выдохнули, как бизнес снова прибегает и с порога заявляет — хотим продавать мороженое! (И снова убегат). Значит, у нас появляется особый тип посылок — Заморозка. Она тает, если лежит на обычной полке.</p>
       <p>Нам нужен новый тип полки Fridge (Холодильник). И новый тип посылки FrozenParcel.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class FrozenParcel(Parcel):
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>from typing import Optional
+
+class FrozenParcel(Parcel):
     def __post_init__(self):
         super().__post_init__()
         self.max_temp_c = -5.0
@@ -537,22 +544,22 @@ class ParcelStatus(Enum):
     ARRIVED = auto()      # Приехала в ПВЗ
     ISSUED = auto()       # Отдана счастливому владельцу
     LOST = auto()         # «Ой, я не знаю, где она, пишите в поддержку!»
-    RETURNED = auto()     # Клиенту не подошёл цвет</code></pre>
-      </figure>
-      <p>@dataclass</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Dimensions:
+    RETURNED = auto()     # Клиенту не подошёл цвет
+
+
+@dataclass
+class Dimensions:
     &quot;&quot;&quot;Габариты. Потому что посылки живут в 3D мире.&quot;&quot;&quot;
     length: float
     width: float
     height: float
 
     def volume(self) -&gt; float:
-        return self.length * self.width * self.height</code></pre>
-      </figure>
-      <p>@dataclass(order=True)</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Parcel:
+        return self.length * self.width * self.height
+
+
+@dataclass(order=True)
+class Parcel:
     &quot;&quot;&quot;
     Наша фундаментальная единица материи — ПОСЫЛКА.
     order=True позволяет нам сравнивать посылки (например, по весу или ID).
@@ -905,8 +912,8 @@ main()</code></pre>
       <p>P. S. Проектирование — увлекательный процесс, но не забывайте делать перерывы и перекусы (тоже своего рода «Метод Сэндвича»).</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="dataclasses.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="../../pyqt-git/index.html?chapter=pyqt6-intro">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="dataclasses.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="../../pyqt-git/pyqt6-intro.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

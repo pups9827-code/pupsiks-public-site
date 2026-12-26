@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -26,7 +28,7 @@ export const markup = `
       <div class="panel-box" id="slidersBox"></div>
 
       <div class="panel-box" id="textBox" data-lab-layout="layout-1">
-        <div class="panel-label"><span>Надпись на кнопке</span><span id="hintSizeLabel">sizeHint: —</span></div>
+        <div class="panel-label"><label for="btnTextInput">Надпись на кнопке</label><span id="hintSizeLabel">sizeHint: —</span></div>
         <input type="text" class="text-input-mini" id="btnTextInput" value="Нажми на меня, я длинная кнопка">
         <div data-lab-layout="layout-2">
           <label data-lab-layout="layout-3">
@@ -41,7 +43,7 @@ export const markup = `
           <span>Python · Живой код</span>
           <button class="copy-mini" id="copyCodeBtn">Копировать</button>
         </div>
-        <pre id="codeOut"></pre>
+        <pre tabindex="0" id="codeOut"></pre>
       </div>
 
       <div class="status-strip neutral" id="cursorReadout">
@@ -103,14 +105,14 @@ export function initialize(shadow) {
       const px = originX + x;
       g.appendChild(el('line', { x1: px, y1: originY, x2: px, y2: originY + maxH, stroke: x === 0 ? '#3f3f4e' : '#191922', 'stroke-width': 1 }));
       if (x > 0 && x % 100 === 0) {
-        g.appendChild(el('text', { x: px, y: originY - 6, fill: '#71717a', 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'middle' }, `${x}${unitLabel}`));
+        g.appendChild(el('text', { x: px, y: originY - 6, fill: 'var(--text-muted)', 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'middle' }, `${x}${unitLabel}`));
       }
     }
     for (let y = 0; y <= maxH; y += step) {
       const py = originY + y;
       g.appendChild(el('line', { x1: originX, y1: py, x2: originX + maxW, y2: py, stroke: y === 0 ? '#3f3f4e' : '#191922', 'stroke-width': 1 }));
       if (y > 0 && y % 100 === 0) {
-        g.appendChild(el('text', { x: originX - 6, y: py + 3, fill: '#71717a', 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'end' }, `${y}`));
+        g.appendChild(el('text', { x: originX - 6, y: py + 3, fill: 'var(--text-muted)', 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'end' }, `${y}`));
       }
     }
     // Origin marker (0, 0) in TOP-LEFT!
@@ -131,7 +133,7 @@ export function initialize(shadow) {
       const { x, y, w, h } = state.geometry;
       // Screen border
       svg.appendChild(el('rect', { x: OX, y: OY, width: W, height: H, fill: 'none', stroke: '#32323d', 'stroke-width': 1.5, rx: 4 }));
-      svg.appendChild(el('text', { x: OX + W - 8, y: OY + H - 8, fill: '#52525b', 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'end' }, 'Монитор (экран)'));
+      svg.appendChild(el('text', { x: OX + W - 8, y: OY + H - 8, fill: 'var(--text-muted)', 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'end' }, 'Монитор (экран)'));
 
       // Distance guide lines
       svg.appendChild(el('line', { x1: OX, y1: OY + y, x2: OX + x, y2: OY + y, stroke: '#fbbf24', 'stroke-dasharray': '4 3', 'stroke-width': 1.2 }));
@@ -264,7 +266,7 @@ export function initialize(shadow) {
 
   function addSliderRows(specs, onInput) {
     for (const [name, min, max, val] of specs) {
-      const row = document.createElement('div');
+      const row = document.createElement('label');
       row.className = 'slider-row';
       row.innerHTML = `<span class="slider-name">${name}</span>
         <input type="range" min="${min}" max="${max}" value="${val}">
@@ -285,30 +287,30 @@ export function initialize(shadow) {
       const { x, y, w, h } = state.geometry;
       codeOut.textContent =
   `def initUI(self):
-      self.setGeometry(${x}, ${y}, ${w}, ${h})
-      self.setWindowTitle('Первая программа')`;
+    self.setGeometry(${x}, ${y}, ${w}, ${h})
+    self.setWindowTitle('Первая программа')`;
       explainTitle.textContent = 'SETGEOMETRY(X, Y, WIDTH, HEIGHT)';
       explainText.innerHTML = 'Первые два числа — координаты левого верхнего угла окна на мониторе, вторые два — ширина и высота. В PyQt точка <code>(0, 0)</code> находится в <b>ЛЕВОМ ВЕРХНЕМ</b> углу, а ось Y растёт <b>вниз</b>!';
     } else if (state.mode === 'child') {
       const { x, y, w, h } = state.child;
       codeOut.textContent =
   `self.btn = QPushButton('Кнопка', self)
-  self.btn.resize(${w}, ${h})
-  self.btn.move(${x}, ${y})`;
+self.btn.resize(${w}, ${h})
+self.btn.move(${x}, ${y})`;
       explainTitle.textContent = 'MOVE + RESIZE ВНУТРИ РОДИТЕЛЯ';
       explainText.innerHTML = 'Передавая <code>self</code> в <code>QPushButton(\'Кнопка\', self)</code>, мы привязываем кнопку к окну-родителю. Теперь <code>move(x, y)</code> отсчитывается от левого верхнего угла рабочей области родителя, а не от края монитора.';
     } else {
       const hint = calcSizeHint(state.btnText);
       if (state.useSizeHint) {
         codeOut.textContent =
-  `self.btn = QPushButton('${state.btnText.replace(/'/g, "\\'")}', self)
-  self.btn.resize(self.btn.sizeHint())  # ≈ (${hint.w}, ${hint.h})
-  self.btn.move(25, 90)`;
+  `self.btn = QPushButton(${JSON.stringify(state.btnText)}, self)
+self.btn.resize(self.btn.sizeHint())  # ≈ (${hint.w}, ${hint.h})
+self.btn.move(25, 90)`;
       } else {
         codeOut.textContent =
-  `self.btn = QPushButton('${state.btnText.replace(/'/g, "\\'")}', self)
-  self.btn.resize(${state.sizehint.w}, ${state.sizehint.h})  # жёсткий размер
-  self.btn.move(25, 90)`;
+  `self.btn = QPushButton(${JSON.stringify(state.btnText)}, self)
+self.btn.resize(${state.sizehint.w}, ${state.sizehint.h})  # жёсткий размер
+self.btn.move(25, 90)`;
       }
       explainTitle.textContent = 'SIZEHINT() — УМНЫЙ РАЗМЕР';
       explainText.innerHTML = '<code>sizeHint()</code> просит Qt рассчитать рекомендуемый размер виджета по его тексту и шрифту. Попробуйте ввести длинный текст и сравните с ручным <code>resize()</code>!';
@@ -354,9 +356,7 @@ export function initialize(shadow) {
   });
 
   shadow.getElementById('copyCodeBtn').addEventListener('click', (e) => {
-    navigator.clipboard?.writeText(codeOut.textContent);
-    e.target.textContent = 'Скопировано!';
-    setTimeout(() => e.target.textContent = 'Копировать', 1200);
+    globalThis.copyCode(e.currentTarget, codeOut);
   });
 
   svg.addEventListener('mousemove', (e) => {

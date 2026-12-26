@@ -10,8 +10,9 @@
   <title>ООП 4. Наследование — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop" aria-current="page">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop" aria-current="page">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../oop.html?v=docs4#inheritance">ООП</a>
+        <a class="lesson-back label" href="../oop.html#inheritance">ООП</a>
         <h1>ООП 4. Наследование</h1>
         <p>Код, я — твой отец</p>
       </header>
@@ -104,7 +105,7 @@ print(dog.name)   # Тоже работает!</code></pre>
       <p>Тут важно не запутаться. Наследование — про отношение «является частным случаем», а не «имеет». «Машина имеет двигатель» — это не наследование, это композиция.</p>
       <h2 id="part-65">🌳 Генеалогическое древо</h2>
       <p>Используя наследование, можно строить целые иерархии. Например, для геометрических фигур:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Схема</figcaption>
         <pre tabindex="0"><code>                Shape (абстрактная фигура)
                    |
          __________|__________
@@ -174,7 +175,7 @@ print(f&quot;Rectangle.area(): {rectangle.area()}&quot;)</code></pre>
       </figure>
       <p>Важность переопределения в том, что нам НЕ НУЖНО писать одну и ту же сложную логику несколько раз. Каждый класс знает, как считать СВОЮ площадь.</p>
       <p>А теперь волшебство полиморфизма: функция, которая не знает, какой именно класс ей передадут:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>def print_area(shape: Shape):
     &quot;&quot;&quot;Функция работает со всеми фигурами, которые наследуются от Shape&quot;&quot;&quot;
     if isinstance(shape, Shape):  # Работает и для классов-наследников
@@ -189,7 +190,7 @@ print_area(shape)       # Вызовет Shape.area()</code></pre>
       <h2 id="topic-3">🗣 Последую твоему совету, но и от себя добавлю</h2>
       <p>Помимо полного переопределения, есть ещё и такое понятие, как расширение.</p>
       <p>Расширение — делаем то, что делал родитель, но до этого и/или после добавляем своё поведение. Для того чтобы вызвать родительский метод, используем super():</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>class Square(Rectangle):
     def __init__(self, size):
         print(&quot;Сделали свой инициализатор, чтобы уменьшить количество параметров&quot;)
@@ -298,13 +299,13 @@ print(c.greet())  # Вызовется привет от А</code></pre>
       </figure>
       <p>Потому что A стоит первым в списке class C(A, B). Если бы было class C(B, A), результат был бы другим.</p>
       <p>Можно даже посмотреть полный порядок поиска методов:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(C.__mro__)
 # (&lt;class &#x27;C&#x27;&gt;, &lt;class &#x27;A&#x27;&gt;, &lt;class &#x27;B&#x27;&gt;, &lt;class &#x27;object&#x27;&gt;)</code></pre>
       </figure>
       <p>С множественным наследованием надо аккуратнее, потому что классы-родители где-то в иерархии могут иметь одинакового предка и в этом случае порядок вызовов может быть не всегда очевиден на первый взгляд, что может привести к неожиданному поведению кода. Самый частый адекватный сценарий множественного наследования — миксины mixins, классы-примеси или классы-приправы): маленькие классы, которые добавляют одну способность. Чаще всего это логирование, проверка авторизации или что-то в этом духе.</p>
       <p>Например, сделаем «умение логировать»:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>class LogMixin:
     def log(self, message):
         print(f&quot;[{self.__class__.__name__}]: {message}&quot;)
@@ -508,7 +509,7 @@ platypus.move()</code></pre>
       <h2 id="topic-7">🗺️ Карта граблей</h2>
       <p>Сам механизм наследования довольно простой, но в нём тем не менее есть несколько моментов, которые могут привести к ошибкам.</p>
       <p>Не забывайте вызвать конструктор родителя, где это необходимо.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · AttributeError</figcaption>
         <pre tabindex="0"><code># ❌
 class Parent:
     def __init__(self, name):
@@ -521,9 +522,14 @@ class Child(Parent):
 
 
 child = Child(&quot;Маша&quot;, 10)
-print(child.name)  # AttributeError!
+print(child.name)  # AttributeError!</code></pre>
+      </figure>
+      <figure class="example"><figcaption class="label">Python</figcaption>
+        <pre tabindex="0"><code>class Parent:
+    def __init__(self, name):
+        self.name = name
 
-# ✅
+
 class Child(Parent):
     def __init__(self, name, age):
         super().__init__(name)  # Вызвали родителя
@@ -534,16 +540,16 @@ child = Child(&quot;Маша&quot;, 10)
 print(f&quot;{child.name} — {child.age} лет&quot;)  # Маша — 10 лет</code></pre>
       </figure>
       <p>Не пытайтесь делать циклическое наследование.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · NameError</figcaption>
         <pre tabindex="0"><code># ❌
-class A(B):
+class A(B):  # Имя B ещё не определено
     pass
 
 
-class B(A):  # ОШИБКА: B не может наследоваться от A, если A наследуется от B!
+class B(A):
     pass
 
-# Python выдаст ошибку при попытке создать такой класс</code></pre>
+# Выполнение прервётся на первой строке с class A(B).</code></pre>
       </figure>
       <p>Не увлекайтесь со слишком глубокой иерархией.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
@@ -600,8 +606,8 @@ print(c.do_work())  # Комбинирую: Способ А + Способ Б </
       <p>P. S. Помните: в Python нет таких классов, которые не наследуются ни от кого. Все они — огромная семья.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="special-methods.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="dataclasses.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="special-methods.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="dataclasses.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

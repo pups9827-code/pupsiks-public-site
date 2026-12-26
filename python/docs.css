@@ -61,7 +61,7 @@ h3 { font-size: 1.12rem; font-weight: 600; margin: 24px 0 12px; }
 .chapter p { color: #d4d4dc; line-height: 1.65; font-size: 1.08rem; margin: 0 0 16px; }
 .chapter p code { color: #bddec5; font: .88em var(--mono); overflow-wrap: anywhere; }
 .example { margin: 22px 0 0; border: 1px solid var(--rule); border-radius: 9px; background: #0e0e11; overflow: hidden; }
-.example figcaption { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 5px 14px; border-bottom: 1px solid var(--rule); }
+.example figcaption { display: flex; flex-wrap: wrap; gap: 6px 12px; overflow-wrap: anywhere; align-items: center; justify-content: space-between; min-height: 42px; padding: 5px 14px; border-bottom: 1px solid var(--rule); }
 .copy-code { border-radius: 6px; color: var(--ink); border: 1px solid var(--rule); background: transparent; padding: 7px 10px; cursor: pointer; }
 .copy-code:hover { background: #242424; }
 pre { margin: 0; padding: 18px 16px; overflow: auto; font: .92rem/1.65 var(--mono); }
@@ -144,12 +144,6 @@ pre { margin: 0; padding: 18px 16px; overflow: auto; font: .92rem/1.65 var(--mon
     scroll-behavior: smooth;
   }
 
-  .lesson-preparing :is(.masthead, .sidebar nav, .lesson-back,
-      .overview h1, .overview p, .lesson-pagination) {
-    animation: none;
-    opacity: 0;
-  }
-
   main:has(.lesson-body) > .overview { animation: none; }
   .lesson-back, .lesson-back ~ h1, .lesson-back ~ p, .lesson-body > .revealing {
     animation: var(--intro-copy) backwards, var(--intro-title) backwards,
@@ -161,7 +155,9 @@ pre { margin: 0; padding: 18px 16px; overflow: auto; font: .92rem/1.65 var(--mon
 
   @media screen {
     :where(.lesson-reveal) :is(.lesson-body, .lesson-list) > :not(.revealing):not(:focus-within) { opacity: 0; }
-    .lesson-body > .revealing:focus-within { animation: none; }
+    /* A retry button must stay under the pointer while the open lab gains focus. */
+    .lesson-body > .revealing:focus-within,
+    .lesson-body > .chapter-lab[open] { animation: none; opacity: 1; }
 
     :where(.lesson-reveal) .lesson-list > :not(.revealing):not(:focus-within) {
       clip-path: var(--intro-clip-start);

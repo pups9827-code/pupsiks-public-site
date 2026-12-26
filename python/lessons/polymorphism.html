@@ -10,8 +10,9 @@
   <title>ООП 2. Полиморфизм — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop" aria-current="page">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop" aria-current="page">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../oop.html?v=docs4#polymorphism">ООП</a>
+        <a class="lesson-back label" href="../oop.html#polymorphism">ООП</a>
         <h1>ООП 2. Полиморфизм</h1>
         <p>Один на всех и все на одного</p>
       </header>
@@ -207,7 +208,7 @@ make_them_speak(animals)</code></pre>
       <h2 id="topic-3">💬 Расскажите пару слов о себе</h2>
       <p>Теперь разберёмся с ещё одним видом полиморфного поведения — строковым представлением объектов. А заодно познакомимся ещё с парочкой магических методов.</p>
       <p>Вернемся к примеру с фигурами. Если мы напишем:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>circle = Circle(10)
 print(circle)</code></pre>
       </figure>
@@ -216,14 +217,16 @@ print(circle)</code></pre>
       <p>Это стандартное представление объекта. Python говорит: «Это объект класса Circle, вот его адрес в памяти». Компьютеру ок, человеку — ну такое.</p>
       <p>В наших силах научить объект нормально представляться. Для этого есть специальный метод — .__str__().</p>
       <p>Спецметод .__str__() отвечает за человеческое представление объекта:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>print(obj) вызывает obj.__str__() (если он есть);
 str(obj) тоже;</code></pre>
       </figure>
       <p>f-строки f&quot;{obj}&quot; — тоже.</p>
       <p>Добавим метод в наш Circle:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>class Circle:
+        <pre tabindex="0"><code>from math import pi
+
+class Circle:
     def __init__(self, radius):
         self.radius = radius
 
@@ -238,21 +241,21 @@ str(obj) тоже;</code></pre>
         return f&quot;Круг радиуса {self.radius}&quot;</code></pre>
       </figure>
       <p>Теперь:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>c = Circle(10)
 print(c)          # Круг радиуса 10
 print(str(c))     # Круг радиуса 10
 print(f&quot;Фигура: {c}&quot;)  # Фигура: Круг радиуса 10</code></pre>
       </figure>
       <p>Но если мы положим наши фигуры в список:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>figures = [Circle(10), Circle(20), Circle(30)]
 print(figures)  
 # [&lt;__main__.Circle object at 0x00000271C0614B90&gt;, &lt;__main__.Circle object at 0x00000271C0614CD0&gt;, &lt;__main__.Circle object at 0x00000271C03EA2C0&gt;]</code></pre>
       </figure>
       <p>Да что же такое произошло? Python по умолчанию считает, что если мы печатаем коллекцию объектов как есть, то мы делаем это для логирования или отладки. Иными словами, неподготовленный пользователь с нежной душевной организацией такой вывод не увидит, а вот суровому разработчику красота не нужна — ему подавай информативность. Поэтому вызывается не метод .__str__(), а .__repr__().</p>
       <p>Метод .__repr__(self) нужен для официального, «технического» представления объекта.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>repr(obj) вызывает obj.__repr__();</code></pre>
       </figure>
       <p>при печати коллекций элементов у каждого из них вызывается obj.__repr__().</p>
@@ -281,7 +284,7 @@ print(figures)
         return f&quot;Circle(radius={self.radius})&quot;</code></pre>
       </figure>
       <p>Теперь:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>c = Circle(10)
 
 print(str(c))   # Круг радиуса 10
@@ -290,7 +293,7 @@ print([c])      # [Circle(radius=10)]</code></pre>
       </figure>
       <h2 id="topic-4">🪪 Проверка, приготовьте ваши паспорта</h2>
       <p>Теоретически мы можем писать так:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>def print_shape_info(shape):
     if isinstance(shape, Circle):
         ...
@@ -340,8 +343,8 @@ def print_person_info(person):
       <p>P. S. Полиморфизм учит: не важно, кто ты, — важно, что ты умеешь.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="oop-intro.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="special-methods.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="oop-intro.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="special-methods.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

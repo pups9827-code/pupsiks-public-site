@@ -10,8 +10,9 @@
   <title>Обработка коллекций. Потоковый ввод — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#streams">Функции</a>
+        <a class="lesson-back label" href="../functions.html#streams">Функции</a>
         <h1>Обработка коллекций. Потоковый ввод</h1>
         <p>Быть в потоке</p>
       </header>
@@ -50,7 +51,7 @@
       <p>Но перед этим немного продолжим тему прошлого урока и поговорим ещё про две функции.</p>
       <h2 id="topic-1">🌐 Всё или ничего что-нибудь</h2>
       <p>В Python есть две функции обработки коллекций: all() и any():</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>all(iterable) возвращает True, если все элементы «истинные».
 any(iterable) возвращает True, если хотя бы один элемент «истинный».
 all([]) → True — нет ни одного плохого элемента — значит, все хорошие.
@@ -137,7 +138,7 @@ has_hero  = any(map(pass_core, students))
 print(has_hero)  # True (да, есть такие)</code></pre>
       </figure>
       <p>Как и при составлении обычных условий, иногда бывает проще пойти от противного: написать «нет ни одного плохого» проще (или быстрее), чем «все хорошие».</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>all(p(x) for x in xs) == (not any(not p(x) for x in xs))
 any(p(x) for x in xs) == (not all(not p(x) for x in xs))</code></pre>
       </figure>
@@ -168,15 +169,21 @@ for line in sys.stdin:               # Читаем до EOF
       <p>Когда у вас много данных, то, безусловно, лучше обрабатывать их построчно, но, если их немного или для работы выбранного алгоритма это необходимо, удобно считать всё в память сразу.</p>
       <p>С помощью sys.stdin можно одной строкой кода прочитать весь ввод (о количестве строк которого мы ничего не знаем) в список. Реализуется это, например, так:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>data = list(map(str.strip, sys.stdin))</code></pre>
+        <pre tabindex="0"><code>import sys
+
+data = list(map(str.strip, sys.stdin))</code></pre>
       </figure>
       <p>Кроме того, можно считать все строки (с сохранением символов перевода строки) в список вот таким образом:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>data = sys.stdin.readlines()</code></pre>
+        <pre tabindex="0"><code>import sys
+
+data = sys.stdin.readlines()</code></pre>
       </figure>
       <p>А считать многострочный текст из стандартного потока ввода в текстовую переменную можно вот так:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>str_data = sys.stdin.read()</code></pre>
+        <pre tabindex="0"><code>import sys
+
+str_data = sys.stdin.read()</code></pre>
       </figure>
       <p>Прям как с обычными не виртуальными файлами.</p>
       <h2 id="topic-3">🚪 Все на вывод</h2>
@@ -255,8 +262,8 @@ with open(&#x27;output.txt&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as 
       <p>P. S. Стандартный поток ошибок stderr в отличие от stdout по умолчанию работает в небуферизованном режиме, потому что, когда приходят важные вести, нет сил себя сдерживать.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="higher-order-functions.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="typing-and-docstrings.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="higher-order-functions.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="typing-and-docstrings.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

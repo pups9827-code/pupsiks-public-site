@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QtDesigner, pyuic6, компоновка Layout и группы виджетов — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6" aria-current="true">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#pyqt6">Документация / PyQt6</a>
+        <h1 id="chapterTitle">QtDesigner, pyuic6, компоновка Layout и группы виджетов</h1>
+        <p id="chapterSummary">Визуальное проектирование интерфейса, два способа подключения .ui и адаптивные сетки</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><p>Расставлять кнопки руками через <code>move(x, y)</code> полезно только в самом начале, чтобы понять механику координат. На практике интерфейсы собирают визуально в <strong>QtDesigner</strong> — как в конструкторе. Он сохраняет описание всех виджетов и их свойств в XML-файл с расширением <code>.ui</code>.</p><hr><h2 id="sec-designer-install">QtDesigner: установка и интерфейс</h2><h3>Способы установки QtDesigner</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Способ</th><th>Команда / источник</th><th>Где искать файл запуска</th></tr></thead><tbody><tr><td><strong><code>pyqt6-tools</code></strong></td><td><code>pip install pyqt6-tools</code></td><td><code>pyqt6-tools designer</code> или <code>.venv/.../qt6_applications/Qt/bin/designer</code></td></tr><tr><td><strong><code>pyside6</code></strong></td><td><code>pip install pyside6</code></td><td><code>.venv/Lib/site-packages/PySide6/designer.exe</code> (Win) / <code>Designer.app/bin/designer</code> (macOS)</td></tr><tr><td><strong>Отдельный установщик</strong></td><td><a href="https://build-system.fman.io/qt-designer-download" target="_blank" rel="noopener noreferrer">fman Qt Designer builds</a></td><td>Устанавливается как обычная программа</td></tr></tbody></table></div><h3>Стартовые шаблоны форм</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Шаблон</th><th>Что создаёт</th></tr></thead><tbody><tr><td><strong>Main Window</strong></td><td>Главное окно (<code>QMainWindow</code>) со строкой меню и статус-баром</td></tr><tr><td><strong>Widget</strong></td><td>Чистый холст (<code>QWidget</code>) без меню — удобно для дочерних форм</td></tr><tr><td><strong>Dialog with Buttons Bottom / Right</strong></td><td>Диалоговое окно со стандартными кнопками OK / Cancel</td></tr><tr><td><strong>Dialog without Buttons</strong></td><td>Пустое диалоговое окно</td></tr></tbody></table></div><h3>Три главные панели QtDesigner</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Панель</th><th>Где расположена</th><th>За что отвечает</th></tr></thead><tbody><tr><td><strong>Widget Box</strong></td><td>Слева</td><td>Палитра элементов: <code>Buttons</code>, <code>Input Widgets</code>, <code>Display Widgets</code>, <code>Containers</code>, <code>Layouts</code></td></tr><tr><td><strong>Object Inspector</strong></td><td>Справа сверху</td><td>Иерархия всех виджетов на форме (кто в кого вложен, <code>objectName</code> и класс)</td></tr><tr><td><strong>Property Editor</strong></td><td>Справа снизу</td><td>Свойства выбранного виджета (в порядке наследования: <code>QObject → QWidget → ... → QPushButton</code>)</td></tr></tbody></table></div><hr><h2 id="sec-ui-xml">Как устроен <code>.ui</code> файл и имена виджетов</h2><p>Файл <code>.ui</code> — это обычный текстовый <strong>XML-документ</strong>, где каждый виджет описан тегом <code>&lt;widget&gt;</code>, а его параметры — тегами <code>&lt;property&gt;</code>.</p><div class="callout danger">
+          <div class="callout-title">Не путайте objectName и text!</div>
+          <div><ul><li><strong><code>objectName</code></strong> — имя переменной в Python (например, <code>self.btnSubmit</code>). <strong>Не используйте пробелы и кириллицу</strong> в <code>objectName</code>! Лучше применять префиксы по типу виджета: <code>btnSubmit</code>, <code>lblTitle</code>, <code>txtInput</code>, <code>tblUsers</code>.</li><li><strong><code>text</code></strong> — видимая надпись на экране (здесь можно писать по-русски и с пробелами).</li></ul></div>
+        </div><hr><h2 id="sec-connect-ui">Два способа подключения: <code>uic.loadUi</code> vs <code>pyuic6</code></h2><div class="diagram-box">
+    <div class="diagram-head">Схема / Диаграмма (flowchart TD)</div>
+    <div class="flow-pills"><div class="flow-step">UI01.ui (XML из QtDesigner)  →  (&quot;Способ 1: на лету&quot;)  Luic.loadUi(&#39;01.ui&#39;, self)</div><div class="flow-step">UI  →  (&quot;Способ 2: компиляция&quot;)  Cpyuic6 01.ui -o ui_01.py</div><div class="flow-step">C  →  (&quot;Множественное наследование&quot;)  Mclass MyWidget(QMainWindow, Ui_MainWindow)</div></div>
+  </div><h3>Способ 1: Загрузка напрямую через <code>uic.loadUi()</code> («метод дизайнера»)</h3><p>Читает <code>.ui</code> при каждом запуске программы и сразу добавляет все виджеты в <code>self</code>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6 import uic
+from PyQt6.QtWidgets import QApplication, QMainWindow
+
+
+class MyWidget(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        uic.loadUi(&#39;01.ui&#39;, self)
+        self.pushButton.clicked.connect(self.run)
+
+    def run(self):
+        self.label.setText(&quot;OK&quot;)
+
+
+if __name__ == &#39;__main__&#39;:
+    app = QApplication(sys.argv)
+    ex = MyWidget()
+    ex.show()
+    sys.exit(app.exec())</code></pre>
+        </figure><h3>Способ 2: Конвертация через <code>pyuic6</code> («метод инженера»)</h3><p>Утилита <code>pyuic6</code> превращает XML в обычный Python-класс <code>Ui_MainWindow</code> с методом <code>setupUi(self, MainWindow)</code>:</p><figure class="example">
+          <figcaption class="label">bash</figcaption>
+          <pre tabindex="0"><code>pyuic6 01.ui -o ui_01.py</code></pre>
+        </figure><p>Затем подключаем сгенерированный класс через <strong>множественное наследование</strong>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtWidgets import QApplication, QMainWindow
+from ui_01 import Ui_MainWindow
+
+
+class MyWidget(QMainWindow, Ui_MainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setupUi(self)
+        self.pushButton.clicked.connect(self.run)
+
+    def run(self):
+        self.label.setText(&quot;OK&quot;)
+
+
+if __name__ == &#39;__main__&#39;:
+    app = QApplication(sys.argv)
+    ex = MyWidget()
+    ex.show()
+    sys.exit(app.exec())</code></pre>
+        </figure><div class="callout warning">
+          <div class="callout-title">Главное правило работы с ui_01.py</div>
+          <div><p><strong>Никогда не пишите свой код внутри сгенерированного файла <code>ui_01.py</code>!</strong> При повторном запуске <code>pyuic6</code> все ваши правки сотрутся. Логика всегда живёт в <code>main.py</code>, а дизайн — в <code>.ui</code>.</p></div>
+        </div><h3>Сравнение двух способов</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Критерий</th><th><code>uic.loadUi()</code></th><th><code>pyuic6</code> + наследование</th></tr></thead><tbody><tr><td>Удобство при частых правках дизайна</td><td>✅ Изменил <code>.ui</code> → сразу работает</td><td>⚠️ Нужно перезапускать <code>pyuic6</code></td></tr><tr><td>Подсказки имён в IDE (автодополнение)</td><td>❌ IDE не знает атрибуты из XML</td><td>✅ Работает полноценный autocomplete</td></tr><tr><td>Скорость запуска</td><td>⚠️ Парсит XML при каждом старте</td><td>✅ Готовый Python-код</td></tr><tr><td>Когда выбирать</td><td>Прототипирование и разработка</td><td>Финальная сборка (релиз)</td></tr></tbody></table></div><hr><h2 id="sec-layouts">Менеджеры компоновки (Layouts)</h2><p>Если виджеты расставлены жёстко через <code>move(x, y)</code>, при растягивании или сужении окна они не двигаются и обрезаются. <strong>Layout</strong> — это невидимый контейнер, который сам управляет позициями и размерами вложенных виджетов.</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Класс Layout</th><th>Как располагает элементы</th><th>Главные методы</th></tr></thead><tbody><tr><td><strong><code>QVBoxLayout</code></strong></td><td>Столбиком сверху вниз</td><td><code>.addWidget(widget)</code></td></tr><tr><td><strong><code>QHBoxLayout</code></strong></td><td>В одну строку слева направо</td><td><code>.addWidget(widget)</code></td></tr><tr><td><strong><code>QGridLayout</code></strong></td><td>Табличная сетка (строки × столбцы)</td><td><code>.addWidget(w, row, col, rowSpan=1, colSpan=1)</code></td></tr><tr><td><strong><code>QFormLayout</code></strong></td><td>Две колонки: подпись + поле ввода</td><td><code>.addRow(&quot;Подпись:&quot;, widget)</code></td></tr></tbody></table></div><h3>Примеры в коде (и вложенные Layout)</h3><p>Сложные интерфейсы строятся как матрёшка — один Layout вкладывается в другой через <strong><code>.addLayout()</code></strong>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>from PyQt6.QtWidgets import (
+    QVBoxLayout, QHBoxLayout, QPushButton, QTextEdit, QLabel, QWidget
+)
+
+central = QWidget()
+main_layout = QVBoxLayout()
+
+main_layout.addWidget(QLabel(&quot;Мой супер-чат&quot;))
+main_layout.addWidget(QTextEdit())
+
+# Нижняя панель кнопок в строку
+button_layout = QHBoxLayout()
+button_layout.addWidget(QPushButton(&quot;Отправить&quot;))
+button_layout.addWidget(QPushButton(&quot;Удалить всё&quot;))
+
+# Вкладываем layout в layout именно через addLayout, а не addWidget!
+main_layout.addLayout(button_layout)
+central.setLayout(main_layout)</code></pre>
+        </figure><details class="chapter-lab" data-lab="qt-layouts-lab">
+          <summary>Интерактивная лаборатория: сравните Layouts и ручные координаты при изменении размера окна</summary>
+          <p>Переключайте режимы раскладки и двигайте ползунки ширины/высоты окна, чтобы увидеть адаптивность Layout наглядно.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-groups">Группировка <code>RadioButton</code> и <code>QButtonGroup</code></h2><p>Радиокнопки (<code>QRadioButton</code>) позволяют выбрать <strong>только один</strong> вариант среди «соседей». Если разместить на одной форме переключатели для цвета и для размера без разделения, они будут отключать друг друга все сразу.</p><h3>3 способа разделить независимые группы</h3><ol><li><strong>Физически положить в разные Layout или <code>QGroupBox</code>.</strong></li><li><strong>Объединить логически в <code>QButtonGroup</code></strong> (в QtDesigner: выделить кнопки → ПКМ → <em>Assign to button group</em> → <em>New button group</em>).</li></ol><p>Работа с <code>QButtonGroup</code> в Python позволяет повесить один обработчик на всю группу и перебирать её кнопки:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code># Один сигнал на клик по любой кнопке внутри группы
+self.buttonGroup.buttonClicked.connect(self.on_group_click)
+
+# Перебор всех кнопок группы
+for btn in self.buttonGroup.buttons():
+    print(f&quot;Кнопка: {btn.text()}, выбрана: {btn.isChecked()}&quot;)</code></pre>
+        </figure><hr><h2 id="sec-ide">Быстрый запуск из PyCharm и VS Code</h2><h3>Настройка External Tools в PyCharm (<code>Settings → Tools → External Tools</code>)</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Инструмент</th><th>Program</th><th>Arguments</th><th>Working Directory</th></tr></thead><tbody><tr><td><strong>Qt Designer</strong></td><td>Путь к <code>designer.exe</code> / <code>designer</code></td><td><code>$FileName$</code></td><td><code>$FileDir$</code></td></tr><tr><td><strong>Pyuic6</strong></td><td>Путь к <code>.venv/Scripts/pyuic6.exe</code></td><td><code>$FileName$ -o ui_$FileNameWithoutAllExtensions$.py</code></td><td><code>$ProjectFileDir$</code></td></tr></tbody></table></div><h3>Настройка Tasks и горячих клавиш в VS Code</h3><p>Создайте <code>.vscode/tasks.json</code> (<code>Ctrl+Shift+P</code> → <em>Tasks: Configure Task</em>):</p><figure class="example">
+          <figcaption class="label">json</figcaption>
+          <pre tabindex="0"><code>{
+  &quot;version&quot;: &quot;2.0.0&quot;,
+  &quot;tasks&quot;: [
+    {
+      &quot;label&quot;: &quot;Open Qt Designer&quot;,
+      &quot;type&quot;: &quot;shell&quot;,
+      &quot;command&quot;: &quot;\&quot;%LOCALAPPDATA%\\Programs\\Python\\Python312\\Lib\\site-packages\\PySide6\\designer.exe\&quot;&quot;,
+      &quot;problemMatcher&quot;: [],
+      &quot;presentation&quot;: { &quot;reveal&quot;: &quot;never&quot; }
+    },
+    {
+      &quot;label&quot;: &quot;pyuic6: convert current .ui to .py&quot;,
+      &quot;type&quot;: &quot;shell&quot;,
+      &quot;command&quot;: &quot;\&quot;%LOCALAPPDATA%\\Programs\\Python\\Python312\\Scripts\\pyuic6.exe\&quot; \&quot;${file}\&quot; -o \&quot;${fileDirname}/ui_${fileBasenameNoExtension}.py\&quot;&quot;,
+      &quot;problemMatcher&quot;: [],
+      &quot;group&quot;: &quot;build&quot;,
+      &quot;presentation&quot;: { &quot;reveal&quot;: &quot;always&quot;, &quot;panel&quot;: &quot;shared&quot; }
+    }
+  ]
+}</code></pre>
+        </figure><p>И привяжите в <code>keybindings.json</code> (<code>Ctrl+K Ctrl+S</code> → значок <code>{}</code>):</p><ul><li><code>ctrl+alt+d</code> → запуск <code>&quot;Open Qt Designer&quot;</code></li><li><code>ctrl+alt+u</code> (при <code>&quot;when&quot;: &quot;editorTextFocus &amp;&amp; resourceExtname == &#39;.ui&#39;&quot;</code>) → конвертация текущего <code>.ui</code> в <code>.py</code>.</li></ul><hr><h2 id="sec-singlefile">Как сдавать задачи в одном <code>.py</code> файле</h2><p>Если система проверки требует загрузить <strong>один</strong> <code>.py</code> файл, а интерфейс создан в QtDesigner, XML можно встроить прямо в строку и загрузить через <code>io.StringIO</code>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import io
+import sys
+from PyQt6 import uic
+from PyQt6.QtWidgets import QApplication, QMainWindow
+
+template = &quot;&quot;&quot;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;ui version=&quot;4.0&quot;&gt;
+  &lt;class&gt;MainWindow&lt;/class&gt;
+  &lt;widget class=&quot;QMainWindow&quot; name=&quot;MainWindow&quot;&gt;
+    ...
+  &lt;/widget&gt;
+&lt;/ui&gt;&quot;&quot;&quot;
+
+
+class MyWidget(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        f = io.StringIO(template)
+        uic.loadUi(f, self)
+        self.pushButton.clicked.connect(self.run)
+
+    def run(self):
+        self.label.setText(&quot;OK&quot;)</code></pre>
+        </figure></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="pyqt6-intro.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="pyqt6-dialogs-images-painter.html">К следующему уроку →</a></nav>
+    </main>
+  </div>
+</body>
+</html>

@@ -62,7 +62,7 @@
 [data-lab-layout="layout-6"] { font-family:monospace;font-size:12px;color:#818cf8; }
 [data-lab-layout="layout-7"] { color:#a1a1aa;font-size:12.5px; }
 [data-lab-layout="layout-8"] { color:#34d399;font-size:12.5px; }
-[data-lab-layout="layout-9"] { color:#71717a;text-align:center; }
+[data-lab-layout="layout-9"] { color:var(--text-muted);text-align:center; }
 [data-lab-layout="layout-10"] { padding:16px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px; }
 [data-lab-layout="layout-11"] { padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between; }
 [data-lab-layout="layout-12"] { display:flex;justify-content:space-between;align-items:center; }
@@ -71,3 +71,7 @@
 [data-lab-layout="layout-15"] { padding:12px;display:flex;flex-direction:column;gap:10px; }
 [data-lab-layout="layout-16"] { display:flex;gap:8px;align-items:center; }
 [data-lab-layout="layout-17"] { flex:1;background:#12141c;border:1px solid #35394a;color:#ececf1;padding:6px 10px;border-radius:6px;font-size:12px; }
+
+.table-scroll { overflow-x: auto; }
+.qt-tab-bar { flex-wrap: wrap; }
+[data-lab-layout="layout-17"] { min-width: 0; }

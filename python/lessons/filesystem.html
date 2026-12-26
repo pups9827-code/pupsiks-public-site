@@ -10,8 +10,9 @@
   <title>Обход файловой системы — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files" aria-current="page">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files" aria-current="page">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../files.html?v=docs4#filesystem">Файлы и библиотеки</a>
+        <a class="lesson-back label" href="../files.html#filesystem">Файлы и библиотеки</a>
         <h1>Обход файловой системы</h1>
         <p>Древесный альпинизм</p>
       </header>
@@ -109,7 +110,9 @@ print(os.path.basename(path4), os.path.dirname(path4))</code></pre>
       <p>вытаскивать имя файла (basename()) и путь (dirname()).</p>
       <p>Например, оставить только имена файлов в текущей директории можно вот так:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>files_only = [f for f in os.listdir() if os.path.isfile(f)]</code></pre>
+        <pre tabindex="0"><code>import os
+
+files_only = [f for f in os.listdir() if os.path.isfile(f)]</code></pre>
       </figure>
       <p>Не стоит соединять пути руками.</p>
       <p>Вот так — не очень:</p>
@@ -118,7 +121,9 @@ print(os.path.basename(path4), os.path.dirname(path4))</code></pre>
       </figure>
       <p>Вот так — очень даже:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>path = os.path.join(&quot;/home/p4python&quot;, &quot;projects&quot;)</code></pre>
+        <pre tabindex="0"><code>import os
+
+path = os.path.join(&quot;/home/p4python&quot;, &quot;projects&quot;)</code></pre>
       </figure>
       <p>Почему? Это поможет избежать ошибок экранирования спецсимволов, а также подстроит путь под правила той операционной системы, на которой запущена программа.</p>
       <h2 id="topic-3">🏗️ Строительные работы</h2>
@@ -135,16 +140,18 @@ os.mkdir(&quot;etc/why_is_this_here/just_in_case/&quot;)</code></pre>
         <pre tabindex="0"><code>import os
 
 os.makedirs(&quot;etc/why_is_this_here/just_in_case/&quot;)
-makedirs() создаёт все нужные промежуточные папки. А если они уже есть — можно не паниковать, просто:
+# makedirs() создаёт все нужные промежуточные папки. А если они уже есть — можно не паниковать, просто:
 os.makedirs(&quot;etc/why_is_this_here/just_in_case/&quot;, exist_ok=True)</code></pre>
       </figure>
       <h2 id="part-86">🫣 Я что-то нажал, и оно исчезло</h2>
       <p>Вопреки фразе «ломать не строить», программно удалять файлы и каталоги не легче, чем их создавать. Надо помнить аж три функции:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>os.remove() для удаления файла:
+        <pre tabindex="0"><code>import os
+
+# os.remove() для удаления файла:
 # Нам только попробовать.
 os.remove(&quot;do_NOT_delete.txt&quot;)
-os.rmdir() для удаления пустой папки:
+# os.rmdir() для удаления пустой папки:
 # Нет выходных — нет фотографий.
 os.rmdir(&quot;my_holliday_photo&quot;)</code></pre>
       </figure>
@@ -158,7 +165,9 @@ shutil.rmtree(&quot;backups&quot;)</code></pre>
       <h2 id="part-100">👀 Только что было вот тут</h2>
       <p>Для переименовывания файлов используется функция os.rename(old_name, new_name), которая внезапно работает и как перемещение:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>os.rename(&quot;старая_версия.txt&quot;, &quot;финальная_версия_на_этот_раз.txt&quot;)
+        <pre tabindex="0"><code>import os
+
+os.rename(&quot;старая_версия.txt&quot;, &quot;финальная_версия_на_этот_раз.txt&quot;)
 # Переименовали.
 
 os.rename(&quot;кот.txt&quot;, &quot;архив/кот.txt&quot;)
@@ -187,7 +196,9 @@ shutil.copytree(&quot;неповторимый_оригинал&quot;, &quot;ж�
       <h2 id="topic-4">🗿 Заглянуть под каждый камень</h2>
       <p>Теперь мощнейшее: как пройтись по всем папкам и подпапкам, как поисковик Яндекса, но только на локальном компьютере? os.walk() спасёт ваше время и нервы при необходимости совершить какие-либо действия над всеми файлами, попадающими под определённые условия.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Цикл аж по трём переменным.
+        <pre tabindex="0"><code>import os
+
+# Цикл аж по трём переменным.
 for root, dirs, files in os.walk(&quot;рабочее&quot;):  
     print(&quot;Текущая папка:&quot;, root)
     print(&quot;Папки:&quot;, dirs)
@@ -198,7 +209,9 @@ for root, dirs, files in os.walk(&quot;рабочее&quot;):
       <p>Такой обход называется рекурсивным. Про рекурсии мы с вами ещё поговорим и свои поделаем.</p>
       <p>Например, давайте найдём все файлы, в имени которых есть упоминание котиков:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>cat_files = []
+        <pre tabindex="0"><code>import os
+
+cat_files = []
 for root, _, files in os.walk(&quot;фото&quot;):
     for file in files:
         if &quot;кот&quot; in file.lower() or &quot;кошка&quot; in file.lower():
@@ -207,7 +220,9 @@ for root, _, files in os.walk(&quot;фото&quot;):
       <h2 id="topic-5">🎁 Статистический бонус</h2>
       <p>Узнать размеры в байтах можно не только с помощью os.path.getsize(). В os есть функция stat().</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>file_info = os.stat(&quot;фото_на_кошачий_паспорт.jpg&quot;)
+        <pre tabindex="0"><code>import os
+
+file_info = os.stat(&quot;фото_на_кошачий_паспорт.jpg&quot;)
 
 print(f&quot;Размер: {file_info.st_size} байт&quot;)  # Вес котика в байтах.
 print(f&quot;Создан: {file_info.st_ctime}&quot;)      # Timestamp создания.
@@ -217,7 +232,7 @@ print(f&quot;Изменён: {file_info.st_mtime}&quot;)     # Timestamp изм�
       <p>Почему 1970? Когда UNIX появился, «Битлз» ещё не распались, а человечество (в лице инженеров-создателей UNIX) решило, что считать время с 1970-го звучит как хорошая идея. С тех пор всё, что произошло, — это просто плюсик к этой дате.</p>
       <p>По крайней мере, числа удобно хранить и сравнивать между собой.</p>
       <p>Чтобы преобразовать timestamp во что-то человекочитаемое, необходимо воспользоваться модулем datetime (не зря же его проходили).</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>import datetime as dt
 
 mtime = file_info.st_mtime
@@ -242,8 +257,8 @@ print(&quot;Свободно:&quot;, free // (1024 ** 3), &quot;ГБ&quot;)</cod
       <p>P. S. Если вы случайно удалили системную папку — не паникуйте! Возможно, это шанс начать жизнь с чистого листа.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="random-datetime.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="pillow-drawing.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="random-datetime.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="pillow-drawing.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

@@ -10,8 +10,9 @@
   <title>Сложные коллекции и генераторы — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections" aria-current="page">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections" aria-current="page">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../collections.html?v=docs4#generators">Коллекции</a>
+        <a class="lesson-back label" href="../collections.html#generators">Коллекции</a>
         <h1>Сложные коллекции и генераторы</h1>
         <p>Следующий уровень коллекционирования</p>
       </header>
@@ -74,7 +75,7 @@ unique_words = {w.lower() for w in monday_plans}</code></pre>
 cleaned = {el.strip().upper() for el in brain_mode if len(el) % 2 == 0}</code></pre>
       </figure>
       <p>Со словарями чуть сложнее, но прямо самую капельку. Помимо ключа, надо откуда-то получить ещё значение для этого ключа. Синтаксис выглядит так (условия тоже можно):</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Псевдокод</figcaption>
         <pre tabindex="0"><code>{ключ: значение for ... in ...}</code></pre>
       </figure>
       <p>Например, мы можем захотеть из списка слов получить словарь, где каждому слову соответствует его длина:</p>
@@ -147,7 +148,7 @@ print(defaults)
         <pre tabindex="0"><code>menu = dict.fromkeys([&#x27;Петя&#x27;, &#x27;Аня&#x27;], [])</code></pre>
       </figure>
       <p>menu[&#x27;Петя&#x27;].append(&#x27;бургер&#x27;)</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(menu)
 # {&#x27;Петя&#x27;: [&#x27;бургер&#x27;], &#x27;Аня&#x27;: [&#x27;бургер&#x27;]} ← ой</code></pre>
       </figure>
@@ -389,8 +390,8 @@ print(p.x, p.y)  # 3 4 — уже не квадратные скобки, а о�
       <p>P. S. Лучший способ справиться с огромным списком проблем — не держать их все в памяти и переживать, а решать по одной.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="dictionaries.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="text-files.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="dictionaries.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="text-files.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

@@ -10,8 +10,9 @@
   <title>Практика по функциям. Аннотация типов. Документирование — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#typing-and-docstrings">Функции</a>
+        <a class="lesson-back label" href="../functions.html#typing-and-docstrings">Функции</a>
         <h1>Практика по функциям. Аннотация типов. Документирование</h1>
         <p>Известный тип</p>
       </header>
@@ -111,9 +112,11 @@
       <p>Представьте, что вы делаете заказ в ресторане. Без аннотаций типов — это как сказать «принесите еды». С аннотациями — «принесите пиццу Пепперони, размер XXXL, с тройным сыром».</p>
       <p>В Python аннотации — это просто подсказки. Интерпретатор не проверяет их в рантайме (если вы сами не попросите). Синтаксис максимально простой:</p>
       <p>age: int = 16  # Возраст как целое число</p>
-      <p>name: str = &quot;Петя&quot;  # Имя — строка</p>
-      <p>price: float = 19.99</p>
-      <p>is_active: bool = True</p>
+      <figure class="example"><figcaption class="label">Python</figcaption>
+        <pre tabindex="0"><code>name: str = &quot;Петя&quot;  # Имя — строка
+price: float = 19.99
+is_active: bool = True</code></pre>
+      </figure>
       <p>Аннотации принято указывать и для параметров функций, и для возвращаемых значений.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
         <pre tabindex="0"><code>def greet(name: str) -&gt; str:  # Приняли строку — вернули строку
@@ -124,20 +127,18 @@
         <pre tabindex="0"><code>def bank_robbery_simulation(
     stolen_money: float, 
     accomplices: int, 
-    success_probability: float</code></pre>
-      </figure>
-      <p>) -&gt; tuple[bool, float]:</p>
-      <p>&quot;&quot;&quot;</p>
-      <p>Симуляция ограбления банка (чисто в образовательных целях!)</p>
-      <p>Args:</p>
-      <p>stolen_money: Сумма украденного (в рублях)</p>
-      <p>accomplices: Количество сообщников</p>
-      <p>success_probability: Вероятность успеха (от 0.0 до 1.0)</p>
-      <p>Returns:</p>
-      <p>Кортеж (успех ограбления, доля каждого сообщника)</p>
-      <p>&quot;&quot;&quot;</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>    from random import random
+    success_probability: float
+) -&gt; tuple[bool, float]:
+    &quot;&quot;&quot;
+    Симуляция ограбления банка (чисто в образовательных целях!)
+    Args:
+        stolen_money: Сумма украденного (в рублях)
+        accomplices: Количество сообщников
+        success_probability: Вероятность успеха (от 0.0 до 1.0)
+    Returns:
+        Кортеж (успех ограбления, доля каждого сообщника)
+    &quot;&quot;&quot;
+    from random import random
 
     is_successful = random() &lt; success_probability
 
@@ -157,25 +158,21 @@ else:
       <p>Более сложные аннотации можно писать с помощью модуля typing. До Python 3.9, если вам хотелось указать, что тип значения — список, множество, кортеж или словарь, приходилось импортировать оттуда List, Set, Tuple, Dict соответственно. Сейчас можно писать более привычно:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
         <pre tabindex="0"><code># Новая школа (рекомендуется)
-# Список строк</code></pre>
+# Список строк
+users: list[str] = [&quot;Петя&quot;, &quot;Маша&quot;, &quot;Гриша&quot;]
+
+# Словарь, где ключ — строка, а значение — целое число
+index: dict[str, int] = {&quot;Петя&quot;: 0, &quot;Маша&quot;: 1}
+
+# Множество целых чисел
+unique: set[int] = {1, 2, 3}
+
+# Кортеж из двух вещественных чисел
+coords: tuple[float, float] = (55.7522, 37.6156) # Широта, долгота
+
+# Бесконечная кортежная магистраль целых чисел
+tail: tuple[int, ...] = (1, 2, 3, 4, 5)</code></pre>
       </figure>
-      <p>users: list[str] = [&quot;Петя&quot;, &quot;Маша&quot;, &quot;Гриша&quot;]</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Словарь, где ключ — строка, а значение — целое число</code></pre>
-      </figure>
-      <p>index: dict[str, int] = {&quot;Петя&quot;: 0, &quot;Маша&quot;: 1}</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Множество целых чисел</code></pre>
-      </figure>
-      <p>unique: set[int] = {1, 2, 3}</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Кортеж из двух вещественных чисел</code></pre>
-      </figure>
-      <p>coords: tuple[float, float] = (55.7522, 37.6156) # Широта, долгота</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code># Бесконечная кортежная магистраль целых чисел</code></pre>
-      </figure>
-      <p>tail: tuple[int, ...] = (1, 2, 3, 4, 5)</p>
       <p>Если функции всё равно, список ли у вас, кортеж (или ещё что-то подобное) — типизируйте абстракциями:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
         <pre tabindex="0"><code>from collections.abc import Iterable, Iterator, Sequence, Mapping
@@ -245,9 +242,10 @@ def greet(name: Literal[&quot;Петя&quot;, &quot;Маша&quot;, &quot;Гри
       </figure>
       <p>А константы можно дополнительно выделить аннотацией Final:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from typing import Final</code></pre>
+        <pre tabindex="0"><code>from typing import Final
+
+PI: Final = 3.14159</code></pre>
       </figure>
-      <p>PI: Final = 3.14159</p>
       <p>А ещё есть аннотация Annotated, которая позволяет добавить дополнительную информацию к типу:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
         <pre tabindex="0"><code>from typing import Annotated
@@ -268,8 +266,8 @@ def set_retries(n: NonNegativeInt) -&gt; None:
       <p>P. S. Аннотации — это как наклейки на банки на кухне. Непосредственно в приготовлении блюда не участвуют, но находить ингредиенты становится вдвое легче.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="streams.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="decorators.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="streams.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="decorators.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

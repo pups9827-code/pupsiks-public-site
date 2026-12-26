@@ -10,8 +10,9 @@
   <title>Переопределение функций, декораторы — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#decorators">Функции</a>
+        <a class="lesson-back label" href="../functions.html#decorators">Функции</a>
         <h1>Переопределение функций, декораторы</h1>
         <p>Прогулки по украшенной территории</p>
       </header>
@@ -96,7 +97,7 @@ print(sum(map(lambda i: a[i] * b[i], range(N))))  # =&gt; 8</code></pre>
       <p>2	2	(2, 2)</p>
       <p>1	0	(1, 0)</p>
       <p>Посчитаем с её помощью скалярное произведение:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(sum(map(lambda coords: coords[0] * coords[1], zip(a, b))))
 # =&gt; 8</code></pre>
       </figure>
@@ -124,7 +125,9 @@ print(list(itertools.zip_longest(a, b, fillvalue=0)))
       <p>Этот итератор будет перебирать элементы, пока не кончится одна группа, после чего вы получите новый итератор на следующую группу. Так работает groupby(): он создаёт итератор, состоящий из итераторов.</p>
       <p>Если быть точнее, groupby() выдаёт поток кортежей, каждый кортеж состоит из значения, которое характеризует группу (соответствует всем элементам в группе) и итератора, проходящего по самим элементам группы.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>values = [1, 1, 1, 10, 10, 12, 10, 10, 10]
+        <pre tabindex="0"><code>import itertools
+
+values = [1, 1, 1, 10, 10, 12, 10, 10, 10]
 
 # Список кортежей (значение элементов группы, итератор группы)
 print(list(itertools.groupby(values) ))
@@ -139,8 +142,10 @@ print([list(group[1]) for group in itertools.groupby(values)])
       </figure>
       <p>Поскольку мы передали несортированный список, у нас получились две отдельные группы десяток. Группой является множество одинаковых и притом смежных элементов.</p>
       <p>Если бы мы хотели получить группы, в которые включены все соответствующие элементы, нам бы пришлось сначала отсортировать список:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print([list(group[1]) for group in itertools.groupby(sorted(values))])
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>import itertools
+
+print([list(group[1]) for group in itertools.groupby(sorted(values))])
 # =&gt; [[1, 1, 1], [10, 10, 10, 10, 10], [12]]</code></pre>
       </figure>
       <p>Разумеется, нам редко требуется группировать абсолютно одинаковые элементы, обычно группировка происходит по какому-либо признаку. Функция, которая вычисляет по элементу значение группирующего признака, передается в качестве необязательного аргумента в функцию groupby().</p>
@@ -181,7 +186,9 @@ print(functools.reduce(lambda x, y: x * y, numbers))
       </figure>
       <p>Если начальное значение не указать, то в качестве него будет использован первый элемент итератора. Но можно это сделать явно:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>sum_with_start = functools.reduce(lambda a, b: a + b, [1, 2, 3], 100)
+        <pre tabindex="0"><code>import functools
+
+sum_with_start = functools.reduce(lambda a, b: a + b, [1, 2, 3], 100)
 print(sum_with_start)  # 106</code></pre>
       </figure>
       <p>Когда reduce уместен?</p>
@@ -243,9 +250,17 @@ say_hello()
       </figure>
       <p>В коде выше произошло следующее: мы определили функцию my_decorator(), которая принимает одну функцию как аргумент и возвращает новую функцию, сделанную на основе старой. Функция, которая занимается этими превращениями, называется декоратором. Имя wrapper, которое мы определили внутри декоратора, локальное. Как только мы выполним return wrapper, это будет просто функция без имени, которой после возвращения из декоратора мы присвоили имя старой «неукрашенной» функции.</p>
       <p>К счастью, в Python есть специальный синтаксис для того, чтобы не делать это вручную:</p>
-      <p>@my_decorator</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>def say_hello():
+        <pre tabindex="0"><code>def my_decorator(func):
+    def wrapper():
+        print(&quot;Что-то происходит перед вызовом функции&quot;)
+        func()
+        print(&quot;Что-то происходит после вызова функции&quot;)
+
+    return wrapper
+
+@my_decorator
+def say_hello():
     print(&quot;Привет!&quot;)
 
 
@@ -271,11 +286,11 @@ def timer(func):
         print(f&quot;Функция {func.__name__} выполнялась {end_time - start_time:.4f} секунд&quot;)
         return result
 
-    return wrapper</code></pre>
-      </figure>
-      <p>@timer</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>def slow_function():
+    return wrapper
+
+
+@timer
+def slow_function():
     &quot;&quot;&quot;Функция, которая делает вид, что много работает&quot;&quot;&quot;
     time.sleep(2)
     return &quot;Готово!&quot;
@@ -300,11 +315,11 @@ print(slow_function())
 
         return wrapper
 
-    return decorator</code></pre>
-      </figure>
-      <p>@repeat(times=3)</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>def say_cheers():
+    return decorator
+
+
+@repeat(times=3)
+def say_cheers():
     print(&quot;Ура!&quot;)
 
 
@@ -336,9 +351,22 @@ print(f())  # 2
 print(f())  # 3</code></pre>
       </figure>
       <p>Есть одна небольшая проблема с декораторами — они «прячут» оригинальную функцию:</p>
-      <p>@timer</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>def some_function():
+        <pre tabindex="0"><code>import time
+
+
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start_time = time.time()
+        result = func(*args, **kwargs)  # Вызываем оригинальную функцию
+        end_time = time.time()
+        print(f&quot;Функция {func.__name__} выполнялась {end_time - start_time:.4f} секунд&quot;)
+        return result
+
+    return wrapper
+
+@timer
+def some_function():
     &quot;&quot;&quot;Очень важная функция&quot;&quot;&quot;
     pass
 
@@ -361,11 +389,11 @@ def better_timer(func):
         print(f&quot;Функция {func.__name__} выполнялась {end_time - start_time:.4f} секунд&quot;)
         return result
 
-    return wrapper</code></pre>
-      </figure>
-      <p>@better_timer</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>def some_function():
+    return wrapper
+
+
+@better_timer
+def some_function():
     &quot;&quot;&quot;Очень важная функция&quot;&quot;&quot;
     pass
 
@@ -374,15 +402,14 @@ print(some_function.__name__)  # &quot;some_function&quot; — правильн�
 print(some_function.__doc__)  # &quot;Очень важная функция&quot; — ура!</code></pre>
       </figure>
       <p>У одной функции может быть несколько декораторов. В этом случае декораторы выполняются снизу вверх:</p>
-      <p>@decorator1</p>
-      <p>@decorator2</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>def some_function():
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>@decorator1
+@decorator2
+def some_function():
     pass
 
-
-# То же самое, что и:
-some_function = decorator1(decorator2(some_function))</code></pre>
+# Эквивалент без @ после определения обычной функции:
+# some_function = decorator1(decorator2(some_function))</code></pre>
       </figure>
       <h2 id="part-315">🌟 Итог: ленивая красота</h2>
       <p>Сегодня мы:</p>
@@ -396,8 +423,8 @@ some_function = decorator1(decorator2(some_function))</code></pre>
       <p>P. S. Некоторые моменты в жизни как итераторы: проживаются один раз. К счастью, материалы урока всегда можно перечитать.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="typing-and-docstrings.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="recursion.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="typing-and-docstrings.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="recursion.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

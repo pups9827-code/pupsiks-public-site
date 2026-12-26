@@ -10,8 +10,9 @@
   <title>ООП 1. Введение — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop" aria-current="page">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop" aria-current="page">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../oop.html?v=docs4#oop-intro">ООП</a>
+        <a class="lesson-back label" href="../oop.html#oop-intro">ООП</a>
         <h1>ООП 1. Введение</h1>
         <p>Будем объективны</p>
       </header>
@@ -87,14 +88,14 @@ print(type([1, 2, 3]))  # =&gt; &#x27;&lt;class &#x27;list&#x27;&gt;&#x27;</code
     pass</code></pre>
       </figure>
       <p>Только что произошло вот что:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>class — ключевое слово, которое говорит Python: «Сейчас я буду описывать класс».</code></pre>
       </figure>
       <p>Fruit — имя класса.</p>
       <p>pass — это заглушка, которая говорит: «У меня ничего нет, но это ничего — легально». Без неё Python будет ругаться, что в классе ничего не определено.</p>
       <p>По PEP8 имена классов должны начинаться с большой буквы. Если имя класса состоит из нескольких слов, то каждое слово должно начинаться с большой буквы, а между ними не должно быть никаких разделителей. Например: Chicken, ChickenFood, ChickenSoup.</p>
       <p>Теперь создадим несколько экземпляров этого класса:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>apple = Fruit()
 banana = Fruit()
 orange = Fruit()
@@ -131,8 +132,11 @@ print(f&quot;{banana.name} весит {banana.weight} г и имеет цвет 
       </figure>
       <p>Крутая штука, правда? Мы просто добавили атрибуты, как если бы они всегда были. Python позволяет это делать на лету.</p>
       <p>Важный момент: каждый объект может иметь разные атрибуты! Например:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>apple = Fruit()
+      <figure class="example"><figcaption class="label">Ошибка · AttributeError</figcaption>
+        <pre tabindex="0"><code>class Fruit:
+    pass
+
+apple = Fruit()
 banana = Fruit()
 
 apple.name = &#x27;Яблоко&#x27;
@@ -410,8 +414,8 @@ print(box._secret)  # Методы — это суперспособности �
       <p>P. S. Про людей тоже можно говорить в терминах ООП. У каждого есть характер (атрибуты), умения (методы) и прошлое (инициализация).</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="recursion.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="polymorphism.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="recursion.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="polymorphism.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

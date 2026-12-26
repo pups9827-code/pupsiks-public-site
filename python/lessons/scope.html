@@ -10,8 +10,9 @@
   <title>Функции. Области видимости — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#scope">Функции</a>
+        <a class="lesson-back label" href="../functions.html#scope">Функции</a>
         <h1>Функции. Области видимости</h1>
         <p>Ты с какой области?</p>
       </header>
@@ -109,7 +110,7 @@ def bad_increment():
 bad_increment()
 bad_increment()
 print(counter)  # 2
-Без global строка counter += 1 вызовет UnboundLocalError: Python решит, что counter — локальная, ведь вы хотите её переприсвоить. А локальная ещё не создана, вот и ругается.</code></pre>
+# Без global строка counter += 1 вызовет UnboundLocalError: Python решит, что counter — локальная, ведь вы хотите её переприсвоить. А локальная ещё не создана, вот и ругается.</code></pre>
       </figure>
       <p>Использование global иногда бывает оправданным, но надо относиться к этому с большой осторожностью, потому что изменение глобальных переменных может привести к проблемам:</p>
       <p>Появление скрытых зависимостей. Функция начинает читать и менять состояние «из воздуха». Тестировать тяжело, понимать ещё тяжелее. К тому же функция приобретает побочные эффекты, без которых почти всегда можно было бы обойтись.</p>
@@ -148,7 +149,7 @@ demo(999)
 print(&quot;Снаружи x =&quot;, x)</code></pre>
       </figure>
       <p>Вы получите:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Вывод</figcaption>
         <pre tabindex="0"><code>Внутри demo x = 999
 Снаружи x = 10</code></pre>
       </figure>
@@ -253,7 +254,7 @@ x = better(x)  # Аккуратно и тестируемо</code></pre>
       </figure>
       <p>Затенение работает и со встроенными в Python именами:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>Переопределять list = 5, sum = &quot;ой&quot; можно, но потом может больно ударить.
+        <pre tabindex="0"><code># Переопределять list = 5, sum = &quot;ой&quot; можно, но потом может больно ударить.
 sum = 10
 # print(sum([1,2,3]))  # TypeError: &#x27;int&#x27; object is not callable</code></pre>
       </figure>
@@ -270,8 +271,8 @@ sum = 10
       <p>P. S. CAPS_NAME в имени переменной ГРОМКО намекает, что это константа и менять её не следует. Но вы можете. Но. Не. Следует.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="return-values.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="parameters.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="return-values.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="parameters.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

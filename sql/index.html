@@ -10,10 +10,10 @@
   <meta name="description" content="Тренажёр SQL с учебными базами, редактором запросов и проверкой заданий.">
   <title>SQL-практика — pupsiks</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=backdrop-perf2">
-  <link rel="stylesheet" href="practice.css?v=screen1">
-  <script src="catalog.js?v=2" defer></script>
-  <script src="practice.js?v=worker1" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=motion3">
+  <link rel="stylesheet" href="practice.css?v=screen2">
+  <script src="catalog.js?v=3" defer></script>
+  <script src="practice.js?v=worker3" defer></script>
 </head>
 <body>
   <header class="sql-page-header">
@@ -31,6 +31,8 @@
       <p>Пиши запросы к учебной базе и сразу смотри, какие строки они возвращают.</p>
     </div>
 
+    <noscript><p>Для выполнения запросов нужен JavaScript. Включи его и обнови страницу.</p></noscript>
+    <p id="sql-fallback" class="sql-hint" hidden>Браузер работает без Web Worker. После запуска вычислений тяжёлый запрос может заблокировать вкладку. Остановить его можно только во время загрузки SQLite.</p>
     <div id="sql-level-empty" class="sql-level-empty" role="status" hidden>
       <h3>Заданий пока нет</h3>
       <p>Здесь появятся задачи сложного уровня.</p>
@@ -77,6 +79,7 @@
           <button id="sql-reset" class="sql-reset" type="button">Сбросить</button>
           <kbd id="sql-shortcut" aria-hidden="true">Ctrl ↵</kbd>
           <button id="sql-run" class="sql-run" type="button" aria-keyshortcuts="Control+Enter Meta+Enter"><span aria-hidden="true">▶</span> Выполнить</button>
+          <button id="sql-stop" class="sql-run" type="button" hidden><span aria-hidden="true">■</span> Остановить</button>
         </div>
       </section>
 

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ветки, разрешение конфликтов, Merge vs Rebase и командные Flow — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git" aria-current="true">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#git">Документация / Git</a>
+        <h1 id="chapterTitle">Ветки, разрешение конфликтов, Merge vs Rebase и командные Flow</h1>
+        <p id="chapterSummary">Создание веток, слияние, 3-панельный разбор конфликтов, GitFlow, GitHubFlow и культура коммитов</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><hr><h2 id="sec-branches">Ветки (<code>Branches</code>): создание, переключение, сравнение</h2><p>Коммитить напрямую в главную ветку <code>master</code> в реальных проектах — плохая практика: одно неверное изменение сломает рабочую программу для всей команды. Для разработки новых задач создают отдельные <strong>ветки (<code>branch</code>)</strong> — независимые параллельные версии кода.</p><h3>Основные действия с ветками в PyCharm (<code>Git → Log</code>, <code>Alt + 9</code>)</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Действие</th><th>Как выполнить в PyCharm</th><th>Что происходит</th></tr></thead><tbody><tr><td><strong>Создать ветку</strong></td><td>ПКМ по ветке <code>master</code> → <em>New branch from &#39;master&#39;</em></td><td>Создаётся новая зелёная бирка ветки; галка <em>Checkout branch</em> сразу переключит на неё <code>HEAD</code></td></tr><tr><td><strong>Переключиться</strong></td><td>ПКМ по нужной ветке → <em>Checkout</em></td><td>Переставляет <code>HEAD</code> и обновляет файлы в папке до состояния выбранной ветки</td></tr><tr><td><strong>Удалить ветку</strong></td><td>Переключиться на <code>master</code>, затем ПКМ по старой ветке → <em>Delete</em></td><td>Удаляет ненужную ветку после того, как её изменения уже влиты</td></tr><tr><td><strong>Сравнить ветки</strong></td><td>Выделить 2 ветки с <code>Ctrl</code> → <em>Compare Branches</em> / <em>Show Files Diff</em></td><td>Показывает только отличающиеся файлы и построчный diff между ветками</td></tr><tr><td><strong>Фильтр в <code>Log</code></strong></td><td>Двойной клик по названию ветки слева в <code>Log</code></td><td>Показывает историю коммитов только этой ветки</td></tr></tbody></table></div><hr><h2 id="sec-merge-conflicts">Слияние веток и разрешение конфликтов</h2><p>Чтобы объединить изменения из ветки <code>addAuthorBranch</code> в ветку <code>printOne</code>:</p><ol><li>Переключитесь (<strong>Checkout</strong>) в <strong>целевую</strong> ветку (<code>printOne</code>), куда хотите влить код.</li><li>Нажмите ПКМ на вливаемой ветке (<code>addAuthorBranch</code>) → <strong><code>Merge &#39;addAuthorBranch&#39; into &#39;printOne&#39;</code></strong>.</li><li>Отправьте результат на сервер (<code>Git → Push</code>).</li></ol><h3>Что такое конфликт слияния и как его решать?</h3><p>Если две ветки изменили <strong>одну и ту же строку</strong> одного файла по-разному (например, <code>lowercase</code> заменила <code>print(&quot;Hello Git!&quot;)</code> на строчные буквы, а <code>uppercase</code> — на заглавные), Git остановит слияние и предложит выбрать вариант:</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Кнопка в PyCharm</th><th>Что делает</th><th>Когда выбирать</th></tr></thead><tbody><tr><td><strong><code>Accept Yours</code></strong></td><td>Берёт целиком версию текущей ветки (в которую вливаем)</td><td>Если чужие правки в этом файле точно не нужны</td></tr><tr><td><strong><code>Accept Theirs</code></strong></td><td>Берёт целиком версию вливаемой ветки</td><td>Если нужно полностью перезаписать файл пришедшей версией</td></tr><tr><td><strong><code>Merge...</code></strong></td><td>Открывает 3-панельный редактор слияния</td><td><strong>Самый безопасный способ</strong>: видно обе версии и итоговый файл</td></tr></tbody></table></div><p>В окне <strong>3-панельного <code>Merge</code></strong>:</p><ul><li><strong>Слева</strong> — ваша текущая ветка (<code>Yours</code>),</li><li><strong>Справа</strong> — вливаемая ветка (<code>Theirs</code>),</li><li><strong>По центру</strong> — итоговый файл, который можно собирать стрелками <code>&gt;&gt;</code> / <code>&lt;&lt;</code> и править вручную перед нажатием <strong><code>Apply</code></strong> (или отменить всё кнопкой <strong><code>Abort</code></strong>).</li></ul><details class="chapter-lab" data-lab="git-branches-merge-lab">
+          <summary>Интерактивная лаборатория: граф веток Merge vs Rebase и 3-панельный симулятор конфликта</summary>
+          <p>Попереключайте Merge и Rebase на графе коммитов, а затем соберите конфликтный файл conflict_test.py как в 3-панельном окне PyCharm.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-team-flow">Командная работа: <code>GitFlow</code> vs <code>GitHubFlow</code></h2><p>Чтобы команда не путалась, в проекте договариваются о единых правилах именования веток и выпуска релизов — <strong>flow</strong>.</p><h3>Словарь ролей и веток</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Термин</th><th>Назначение</th></tr></thead><tbody><tr><td><strong>Stable (<code>master</code>)</strong></td><td>Стабильная ветка: код всегда работает и готов к релизу (production)</td></tr><tr><td><strong>Dev (<code>develop</code>)</strong></td><td>Ветка текущей интеграции (отделяется в GitFlow; сюда сливаются готовые фичи)</td></tr><tr><td><strong>Feature-ветка</strong></td><td><code>feature/&lt;имя_или_тикет&gt;</code> — разработка одной конкретной задачи</td></tr><tr><td><strong>Release-ветка</strong></td><td><code>release/x.y.z</code> — подготовка релиза (только исправление найденных багов)</td></tr><tr><td><strong>Hotfix-ветка</strong></td><td><code>hotfix/&lt;баг&gt;</code> — экстренное исправление критической ошибки на проде</td></tr><tr><td><strong>Pull Request (PR) / Merge Request (MR)</strong></td><td>Запрос на слияние ветки в интерфейсе SourceCraft / GitHub с проверкой кода (<strong>Code Review</strong>)</td></tr></tbody></table></div><div class="callout info">
+          <div class="callout-title">Семантическое версионирование (SemVer): x.y.z</div>
+          <div><ul><li><strong><code>x</code> (Major)</strong> — крупные изменения, возможна несовместимость со старыми версиями (<code>2.0.0</code>).</li><li><strong><code>y</code> (Minor)</strong> — новая функциональность без поломки обратной совместимости (<code>1.2.0</code>).</li><li><strong><code>z</code> (Patch)</strong> — исправление багов и хотфиксы (<code>1.1.1</code>).</li></ul></div>
+        </div><h3>Сравнение <code>GitFlow</code> и <code>GitHubFlow</code></h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Критерий</th><th><strong>GitFlow</strong></th><th><strong>GitHubFlow</strong></th></tr></thead><tbody><tr><td>Главные постоянные ветки</td><td>Две: <code>master</code> (релизы) + <code>develop</code> (разработка)</td><td>Одна: <code>master</code></td></tr><tr><td>Релизные ветки и теги</td><td>Есть отдельные <code>release/x.y.z</code> + теги на <code>master</code></td><td>Отдельных <code>release</code>-веток нет (<strong>1 фича = 1 релиз</strong>)</td></tr><tr><td>Как код попадает в <code>master</code></td><td>Из <code>release/*</code> или <code>hotfix/*</code></td><td>Через <strong>Pull Request (PR)</strong> + Code Review</td></tr><tr><td>Кому лучше подходит</td><td>Крупные продукты со строгими графиками релизов</td><td>Веб-сервисы, стартапы, непрерывная поставка (CI/CD)</td></tr></tbody></table></div><hr><h2 id="sec-merge-vs-rebase"><code>Merge</code> vs <code>Rebase</code>: две стратегии объединения</h2><p>Пусть <code>master</code> ушёл вперёд (<code>A4</code>, <code>A5</code>), пока вы работали в ветке (<code>B1</code>, <code>B2</code>, <code>B3</code>):</p><div class="diagram-box">
+    <div class="diagram-head">Схема / Диаграмма (flowchart LR)</div>
+    <div class="flow-pills"><div class="flow-step">A1((A1))  →  A2((A2))  →  A3((A3))  →  A4((A4))  →  A5((A5))</div><div class="flow-step">A3  →  B1((B1))  →  B2((B2))  →  B3((B3))</div></div>
+  </div><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Критерий</th><th><strong><code>Merge</code></strong></th><th><strong><code>Rebase</code></strong></th></tr></thead><tbody><tr><td>Что делает с историей</td><td>Сохраняет развилку и создаёт отдельный <strong>merge-коммит <code>M</code></strong></td><td>Переносит коммиты <code>B1, B2, B3</code> поверх <code>A5</code> в виде новых коммитов <strong><code>B1&#39;, B2&#39;, B3&#39;</code></strong></td></tr><tr><td>Вид графа коммитов</td><td>Ветвистая паутина с узлами слияния</td><td><strong>Ровная линейная история</strong> без лишних узлов</td></tr><tr><td>Когда решаются конфликты</td><td>Один раз в коммите <code>M</code></td><td>Пошагово при пересадке каждого коммита</td></tr><tr><td>Плюсы</td><td>Безопасен, не переписывает хэши истории</td><td>Проще читать историю и искать баги; нельзя случайно спрятать код внутри merge-коммита</td></tr></tbody></table></div><hr><h2 id="sec-commit-hygiene">Как писать хорошие коммиты и что читать дальше</h2><p>Хорошее сообщение коммита помогает ревьюеру, команде (в том числе через <code>git blame</code>, который показывает автора каждой строчки) и вам самим через полгода.</p><h3>Антипаттерны (как делать НЕ нужно)</h3><ul><li>❌ Серия коммитов <code>&quot;fix&quot;</code>, <code>&quot;fix 2&quot;</code>, <code>&quot;теперь точно&quot;</code> — мелкие правки стоит объединять (<strong>squash</strong>).</li><li>❌ Смешивать в одном коммите несвязанные вещи (рефакторинг 100 файлов + правка мелкого бага + новая фича).</li><li>❌ Делать коммиты, после которых не проходят тесты или падает линтер — это мешает поиску источника бага.</li><li>❌ Сливать всю разработку за месяц в один гигантский коммит — невозможно нормально сделать review или откатить часть изменений.</li></ul><h3>Куда развиваться дальше в Git</h3><ul><li><strong>Командная строка (<code>git help &lt;команда&gt;</code>)</strong> — быстрее и гибче любого GUI.</li><li><strong><code>Fork</code> и Pull Request</strong> — основа участия в open-source проектах на SourceCraft / GitHub.</li><li><strong><code>git cherry-pick</code></strong> — точечный перенос одного нужного коммита в другую ветку.</li><li><strong><code>git reset</code></strong> — откат указателя ветки на нужный коммит.</li></ul></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="git-intro-pycharm-remotes.html">← К предыдущему уроку</a></nav>
+    </main>
+  </div>
+</body>
+</html>

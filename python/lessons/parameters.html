@@ -10,8 +10,9 @@
   <title>Функции. Передача параметров — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#parameters">Функции</a>
+        <a class="lesson-back label" href="../functions.html#parameters">Функции</a>
         <h1>Функции. Передача параметров</h1>
         <p>Параметр передайте, пожалуйста</p>
       </header>
@@ -147,10 +148,10 @@ print(id(my_fridge) == id(my_friends_fridge))</code></pre>
 my_parents_fridge = my_fridge
 print(my_fridge == my_parents_fridge) 
 print(id(my_fridge) == id(my_parents_fridge))
-Строка my_parents_fridge = my_fridge сделала холодильник ваших родителей не просто таким же как ваш, а ровно тем же. Их id равны.</code></pre>
+# Строка my_parents_fridge = my_fridge сделала холодильник ваших родителей не просто таким же как ваш, а ровно тем же. Их id равны.</code></pre>
       </figure>
       <p>Теперь, если ваши родители положат что-то в свой холодильник, ваш холодильник тоже изменится, так как это тот же самый холодильник.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>my_parents_fridge += [&#x27;мясо&#x27;]
 print(my_fridge)</code></pre>
       </figure>
@@ -217,17 +218,15 @@ print(&quot;ID кортежа:&quot;, id(immutable_tuple))
 # Мы не можем сделать так:
 # immutable_tuple[0] = [5, 6]  # TypeError!
 
-# Но можем сделать так:</code></pre>
-      </figure>
-      <p>immutable_tuple[0].append(999)</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print(&quot;После изменения элемента:&quot;, immutable_tuple)
+# Но можем сделать так:
+immutable_tuple[0].append(999)
+print(&quot;После изменения элемента:&quot;, immutable_tuple)
 print(&quot;ID кортежа остался тем же:&quot;, id(immutable_tuple))</code></pre>
       </figure>
       <p>А ещё copy.deepcopy() работает не только со списками, но и со словарями, и с любыми другими изменяемыми объектами, даже теми, которые мы создаём сами (об этом мы поговорим позже).</p>
       <h2 id="part-166">🌟 Итог: не наклеивайте куда попало</h2>
       <p>Сегодня мы узнали:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>переменные = наклейки, а не коробки;</code></pre>
       </figure>
       <p>в функции передаются ссылки на объекты, а не переменные;</p>
@@ -237,8 +236,8 @@ print(&quot;ID кортежа остался тем же:&quot;, id(immutable_tu
       <p>P. S. += — это как «добавить друга в общий чат», но для списка это реально добавление в тот же чат, а для строки — это «создали новый чат с тем же названием, но с ещё одним человеком».</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="scope.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="variable-arguments.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="scope.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="variable-arguments.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

@@ -484,3 +484,7 @@ body:has(.sql-schema-dialog[open]) { overflow: hidden; }
   #sql-query { color: CanvasText; caret-color: CanvasText; }
   #sql-query::selection { color: HighlightText; background: Highlight; }
 }
+
+@media (scripting: none) {
+  .sql-workspace, .sql-levels { display: none; }
+}

@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -22,6 +24,7 @@ export const markup = `
     <button class="pill-btn ghost" id="resetBtn">↺ Сброс</button>
   </div>
 
+  <div class="code-box"><pre id="assembledCode" tabindex="0" hidden></pre></div>
   <div class="lab-grid-3">
     <div class="panel-box">
       <div class="panel-label"><span>1. Части решения</span><span>клик добавляет</span></div>
@@ -42,7 +45,7 @@ export const markup = `
         <div class="preview-stage" id="previewStage"></div>
       </div>
 
-      <div class="status-strip neutral" id="progressStrip">Собрано блоков: 0 из 5.</div>
+      <div class="status-strip neutral" id="progressStrip" role="status">Собрано блоков: 0 из 5.</div>
 
       <div class="callout-card" id="feedbackCard">
         <div class="callout-card-title" id="feedbackTitle">ПОДСКАЗКА</div>
@@ -166,20 +169,29 @@ export function initialize(shadow) {
     const feedbackTitle = shadow.getElementById('feedbackTitle');
     const feedbackText = shadow.getElementById('feedbackText');
 
+    const assembled = shadow.getElementById('assembledCode');
+    assembled.hidden = true;
+    assembled.textContent = placed.map(block => block.code).join('\n\n');
+    shadow.getElementById('copyBtn').disabled = !placed.length;
+
     // Pool
     poolList.innerHTML = '';
     if (pool.length === 0) {
       poolList.innerHTML = '<div class="assembly-placeholder">Все блоки перенесены в сборку! Нажмите «✓ Проверить сборку».</div>';
     } else {
-      pool.forEach(b => {
-        const card = document.createElement('div');
+      pool.forEach((b, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-label', 'Добавить блок ' + b.title);
         card.className = 'block-card';
-        card.innerHTML = `<div class="block-card-head"><span>${b.title}</span><span>+</span></div><pre>${escapeHtml(b.code)}</pre>`;
+        card.innerHTML = `<span class="block-card-head"><span>${b.title}</span><span>+</span></span><code>${escapeHtml(b.code)}</code>`;
         card.addEventListener('click', () => {
           pool = pool.filter(x => x.id !== b.id);
           placed.push(b);
           checked = false;
           render();
+          const next = poolList.querySelectorAll('.block-card')[Math.min(index, pool.length - 1)];
+          (next || shadow.getElementById('checkBtn')).focus();
         });
         poolList.appendChild(card);
       });
@@ -198,9 +210,9 @@ export function initialize(shadow) {
           <div class="placed-head">
             <span class="placed-title">${idx + 1}. ${b.title}</span>
             <div class="placed-controls">
-              <button class="mini-ctrl" data-act="up" title="Вверх">↑</button>
-              <button class="mini-ctrl" data-act="down" title="Вниз">↓</button>
-              <button class="mini-ctrl" data-act="del" title="Убрать">×</button>
+              <button class="mini-ctrl" data-act="up" title="Вверх" aria-label="Вверх · ${b.title}">↑</button>
+              <button class="mini-ctrl" data-act="down" title="Вниз" aria-label="Вниз · ${b.title}">↓</button>
+              <button class="mini-ctrl" data-act="del" title="Убрать" aria-label="Убрать · ${b.title}">×</button>
             </div>
           </div>
           <pre>${escapeHtml(b.code)}</pre>`;
@@ -209,6 +221,7 @@ export function initialize(shadow) {
             [placed[idx - 1], placed[idx]] = [placed[idx], placed[idx - 1]];
             checked = false;
             render();
+            assemblyArea.querySelectorAll('[data-act="up"]')[idx - 1].focus();
           }
         });
         item.querySelector('[data-act="down"]').addEventListener('click', () => {
@@ -216,6 +229,7 @@ export function initialize(shadow) {
             [placed[idx + 1], placed[idx]] = [placed[idx], placed[idx + 1]];
             checked = false;
             render();
+            assemblyArea.querySelectorAll('[data-act="down"]')[idx + 1].focus();
           }
         });
         item.querySelector('[data-act="del"]').addEventListener('click', () => {
@@ -223,6 +237,7 @@ export function initialize(shadow) {
           pool.push(b);
           checked = false;
           render();
+          poolList.lastElementChild.focus();
         });
         assemblyArea.appendChild(item);
       });
@@ -338,10 +353,7 @@ export function initialize(shadow) {
   });
 
   shadow.getElementById('copyBtn').addEventListener('click', (e) => {
-    const code = placed.map(b => b.code).join('\n\n');
-    navigator.clipboard?.writeText(code);
-    e.target.textContent = 'Скопировано!';
-    setTimeout(() => e.target.textContent = 'Копировать код', 1200);
+    globalThis.copyCode(e.currentTarget, shadow.getElementById('assembledCode'));
   });
 
   initTask('window');

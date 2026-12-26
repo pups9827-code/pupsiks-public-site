@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -29,22 +31,23 @@ export function initialize(shadow) {
   const grid = shadow.getElementById('mainGrid');
 
   function render() {
+    const active = shadow.activeElement;
     if (mode === 'keyboard') {
       grid.innerHTML = `
         <div data-lab-layout="layout-1">
-          <div class="panel-box" tabindex="0" id="keyZone" data-lab-layout="layout-2">
-            <div class="panel-label"><span>Кликните сюда и нажмите любую клавишу</span><span>focus active</span></div>
-            <div id="keyReadout" data-lab-layout="layout-3">
-              Клавиша: <span data-lab-layout="layout-4">—</span><br>
+          <div class="panel-box" tabindex="0" id="keyZone" data-lab-layout="layout-2" role="group" aria-labelledby="keyHint">
+            <div class="panel-label" id="keyHint">Нажмите клавишу. Для выхода используйте Tab или Shift+Tab.</div>
+            <div id="keyReadout" data-lab-layout="layout-3" role="status">
+              Клавиша: <span data-lab-layout="layout-4">—</span><span></span><br>
               Qt.Key: <span data-lab-layout="layout-5">—</span><br>
               Модификаторы: <span data-lab-layout="layout-6">None</span>
             </div>
             <div data-lab-layout="layout-7" id="virtKeys">
-              <span class="key-cap" data-vk="Key_F" data-txt="f" data-code="70">F (70)</span>
-              <span class="key-cap" data-vk="Key_Space" data-txt=" " data-code="32">Space (32)</span>
-              <span class="key-cap" data-vk="Key_Escape" data-txt="" data-code="16777216">Esc</span>
-              <span class="key-cap" data-vk="Key_S" data-txt="s" data-code="83" data-mod="ControlModifier">Ctrl + S</span>
-              <span class="key-cap" data-vk="Key_Q" data-txt="q" data-code="81" data-mod="AltModifier | ShiftModifier">Alt + Shift + Q</span>
+              <button type="button" class="key-cap" data-vk="Key_F" data-txt="f" data-code="70">F (70)</button>
+              <button type="button" class="key-cap" data-vk="Key_Space" data-txt=" " data-code="32">Space (32)</button>
+              <button type="button" class="key-cap" data-vk="Key_Escape" data-txt="" data-code="16777216">Esc</button>
+              <button type="button" class="key-cap" data-vk="Key_S" data-txt="s" data-code="83" data-mod="ControlModifier">Ctrl + S</button>
+              <button type="button" class="key-cap" data-vk="Key_Q" data-txt="q" data-code="81" data-mod="AltModifier | ShiftModifier">Alt + Shift + Q</button>
             </div>
           </div>
           <div class="callout-card warn">
@@ -54,25 +57,28 @@ export function initialize(shadow) {
         </div>
         <div class="code-box">
           <div class="code-box-head"><span>Python · keyPressEvent(self, event)</span><button class="copy-mini" id="copyBtn">Копировать</button></div>
-          <pre id="codeOut">def keyPressEvent(self, event):
-      if (event.modifiers() == (Qt.KeyboardModifier.AltModifier
-                                | Qt.KeyboardModifier.ShiftModifier)
-              and event.key() == Qt.Key.Key_Q):
-          self.close()
-      elif event.key() == Qt.Key.Key_Escape:
-          self.close()</pre>
+          <pre tabindex="0" id="codeOut">def keyPressEvent(self, event):
+    if (event.modifiers() == (Qt.KeyboardModifier.AltModifier
+                              | Qt.KeyboardModifier.ShiftModifier)
+            and event.key() == Qt.Key.Key_Q):
+        self.close()
+    elif event.key() == Qt.Key.Key_Escape:
+        self.close()</pre>
         </div>`;
 
       const keyZone = shadow.getElementById('keyZone');
-      const readout = shadow.getElementById('keyReadout');
+      const [keyLabel, keyCode, keyName, keyMods] = shadow.querySelectorAll('#keyReadout span');
       const showKey = (txt, qtKey, code, mods) => {
-        readout.innerHTML = `
-          Клавиша: <span data-lab-layout="layout-4">${txt || 'спецклавиша'}</span> (код: ${code})<br>
-          Qt.Key: <span data-lab-layout="layout-5">Qt.Key.${qtKey}</span><br>
-          Модификаторы: <span data-lab-layout="layout-6">${mods || 'NoModifier'}</span>`;
+        keyLabel.textContent = txt || 'спецклавиша';
+        keyCode.textContent = ` (код: ${code})`;
+        keyName.textContent = `Qt.Key.${qtKey}`;
+        keyMods.textContent = mods || 'NoModifier';
       };
       keyZone.addEventListener('keydown', (e) => {
-        e.preventDefault();
+        if (e.target !== keyZone || e.isComposing || e.key === 'Tab' || e.key === 'Escape') return;
+        // Observe shortcuts without taking them away from the browser.
+        if (!(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) &&
+            (e.code === 'Space' || e.key.startsWith('Arrow'))) e.preventDefault();
         const mods = [];
         if (e.ctrlKey || e.metaKey) mods.push('ControlModifier');
         if (e.shiftKey) mods.push('ShiftModifier');
@@ -93,7 +99,7 @@ export function initialize(shadow) {
       shadow.querySelectorAll('#virtKeys .key-cap').forEach(el => {
         el.onclick = () => showKey(el.dataset.txt, el.dataset.vk, el.dataset.code, el.dataset.mod || '');
       });
-      keyZone.focus();
+
     }
     else if (mode === 'mouse') {
       grid.innerHTML = `
@@ -114,18 +120,18 @@ export function initialize(shadow) {
         <div data-lab-layout="layout-1">
           <div class="code-box">
             <div class="code-box-head"><span>Python · События мыши</span><button class="copy-mini" id="copyBtn">Копировать</button></div>
-            <pre id="codeOut">def initUI(self):
-      self.setMouseTracking(${tracking ? 'True' : 'False'})
+            <pre tabindex="0" id="codeOut">def initUI(self):
+    self.setMouseTracking(${tracking ? 'True' : 'False'})
 
-  def mouseMoveEvent(self, event):
-      x, y = event.pos().x(), event.pos().y()
-      self.coords.setText(f"Координаты: {x}, {y}")
+def mouseMoveEvent(self, event):
+    x, y = event.pos().x(), event.pos().y()
+    self.coords.setText(f"Координаты: {x}, {y}")
 
-  def mousePressEvent(self, event):
-      if event.button() == Qt.MouseButton.LeftButton:
-          self.btn.setText("Левая")
-      elif event.button() == Qt.MouseButton.RightButton:
-          self.btn.setText("Правая")</pre>
+def mousePressEvent(self, event):
+    if event.button() == Qt.MouseButton.LeftButton:
+        self.btn.setText("Левая")
+    elif event.button() == Qt.MouseButton.RightButton:
+        self.btn.setText("Правая")</pre>
           </div>
           <div class="callout-card">
             <div class="callout-card-title">ЗАЧЕМ SETMOUSETRACKING(TRUE)?</div>
@@ -183,7 +189,7 @@ export function initialize(shadow) {
         </div>
         <div class="code-box">
           <div class="code-box-head"><span>Терминал · Готовая команда</span><button class="copy-mini" id="copyBtn">Копировать</button></div>
-          <pre id="codeOut">${cmdParts.join(' \\\n  ')}</pre>
+          <pre tabindex="0" id="codeOut">${cmdParts.join(' \\\n  ')}</pre>
         </div>`;
 
       shadow.getElementById('osWin').onclick = () => { pyFlags.os = 'win'; render(); };
@@ -193,10 +199,9 @@ export function initialize(shadow) {
       });
     }
 
+    if (active?.id && !active.isConnected) shadow.getElementById(active.id)?.focus();
     shadow.getElementById('copyBtn').onclick = (e) => {
-      navigator.clipboard?.writeText(shadow.getElementById('codeOut').textContent);
-      e.target.textContent = 'Скопировано!';
-      setTimeout(() => e.target.textContent = 'Копировать', 1200);
+      globalThis.copyCode(e.currentTarget, shadow.getElementById('codeOut'));
     };
   }
 

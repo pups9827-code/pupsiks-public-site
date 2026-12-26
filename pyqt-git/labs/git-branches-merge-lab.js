@@ -61,7 +61,7 @@ export function initialize(shadow) {
         <div class="lab-grid-2">
           <div class="code-box">
             <div class="code-box-head"><span>Команда Git</span><span>CLI</span></div>
-            <pre id="gCode"></pre>
+            <pre tabindex="0" id="gCode"></pre>
           </div>
           <div class="callout-card" id="gCard">
             <div class="callout-card-title" id="gTitle"></div>

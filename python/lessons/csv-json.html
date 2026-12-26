@@ -10,8 +10,9 @@
   <title>Файлы csv и json — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files" aria-current="page">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files" aria-current="page">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../files.html?v=docs4#csv-json">Файлы и библиотеки</a>
+        <a class="lesson-back label" href="../files.html#csv-json">Файлы и библиотеки</a>
         <h1>Файлы csv и json</h1>
         <p>От хаоса к структуре</p>
       </header>
@@ -60,7 +61,7 @@
       <p>И тут на арену выходят наши спасители в этом вопросе — форматы с разделителем.</p>
       <h2 id="topic-1">✂️ Нарезать ровно по запятым</h2>
       <p>Итак, нам захотелось передавать данные в табличном виде (примерно как в файле .xlsx). Для этого надо понимать, как значение одной колонки отделяется от другой и где заканчивается одна строка и начинается следующая. DSV (delimeter separated values) — семейство форматов, которое позволяет хранить и обрабатывать такую информацию. В качестве разделителя может быть всё что угодно (даже 💩, но при использовании нестандартных разделителей кодировка файла должна быть utf8). Лучше всего прижились две разновидности:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>TSV (tab separated values) с разделителем \t.
 CSV (comma separated values), где в качестве разделителя используется запятая или точка с запятой.</code></pre>
       </figure>
@@ -98,8 +99,10 @@ with open(&quot;staff.csv&quot;, encoding=&quot;utf-8&quot;) as f:
     data = list(csv.reader(f))</code></pre>
       </figure>
       <p>Как мы обещали, есть большой простор для настройки:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>reader = csv.reader(
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>import csv
+
+reader = csv.reader(
     file,
     delimiter=&#x27;;&#x27;,          # Разделитель: ; | \t
     quotechar=&#x27;&quot;&#x27;,          # Символ кавычек
@@ -110,16 +113,20 @@ with open(&quot;staff.csv&quot;, encoding=&quot;utf-8&quot;) as f:
       <p>Там есть и ещё параметры, в чём можно убедиться в документации, но на практике кроме delimiter редко бывает что-то необходимо.</p>
       <p>Для записи данных используется csv.writer, который поддерживает все те же параметры, которые можно указать при чтении.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>with open(&quot;new_staff.csv&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        <pre tabindex="0"><code>import csv
+
+with open(&quot;new_staff.csv&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
     writer = csv.writer(f)
     writer.writerow([&quot;Имя&quot;, &quot;Возраст&quot;, &quot;Роль&quot;])  # Для записи строки просто передаём список.
     writer.writerow([&quot;Сильверхенд&quot;, 34, &quot;Профессиональный бунтарь&quot;])  # Чтобы мы ни передали — всё превратится в строки.
     writer.writerow([&quot;Барсик&quot;, 5, &quot;Кот&quot;])
-Обратите внимание на параметр newline=&quot;&quot; при открытии файла на запись. Без него вставятся двойные переносы строк, и CSV станет невалидным.</code></pre>
+# Обратите внимание на параметр newline=&quot;&quot; при открытии файла на запись. Без него вставятся двойные переносы строк, и CSV станет невалидным.</code></pre>
       </figure>
       <p>Можно записать и сразу пачку строк с помощью метода .writerows(), в который надо передать список списков (каждый из вложенных списков будет интерпретирован как одна строка в файле):</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>data = [
+        <pre tabindex="0"><code>import csv
+
+data = [
     [&quot;Имя&quot;, &quot;Возраст&quot;, &quot;Роль&quot;],
     [&quot;Глеб&quot;, 29, &quot;Главный по телемосту&quot;],
     [&quot;Леонид&quot;, &quot;46&quot;, &quot;Старший по неловким шуткам в чате&quot;]
@@ -151,7 +158,9 @@ with open(&quot;cat_tasks.csv&quot;, encoding=&quot;utf-8&quot;) as f:
       </figure>
       <p>DictReader поддерживает все параметры обычного reader и ещё парочку, из которых нам интересен только fieldnames, в котором можно задать список заголовков, если сам файл их почему-то не содержит.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>with open(&quot;pets.csv&quot;, encoding=&quot;utf-8&quot;) as f:
+        <pre tabindex="0"><code>import csv
+
+with open(&quot;pets.csv&quot;, encoding=&quot;utf-8&quot;) as f:
     data = list(csv.DictReader(f, delimiter=&quot;,&quot;, fieldnames=[&quot;заголовок 0&quot;, &quot;заголовок 1&quot;, &quot;заголовок 2&quot;]))
     print(data)</code></pre>
       </figure>
@@ -173,7 +182,7 @@ with open(&quot;startup_pitches.csv&quot;, &quot;w&quot;, encoding=&quot;utf-8&q
     writer.writerows(data)  # Отдельно — данные.</code></pre>
       </figure>
       <p>Тут к уже известным нам полезным параметрам добавятся ещё два:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>extrasaction=&#x27;raise&#x27; — вызовет ошибку при лишних ключах (по умолчанию) — или &#x27;ignore&#x27; — проигнорирует все ключи, которых нет в fieldnames.
 restval=&#x27;&#x27; — значение по умолчанию для пропущенных полей.</code></pre>
       </figure>
@@ -187,34 +196,38 @@ restval=&#x27;&#x27; — значение по умолчанию для про�
       <p>Да, конечно, можно превратить словари и списки в строки, записать их в CSV-файлы, а потом каждый раз при чтении из строки возвращать нужный нам тип данных... Но зачем, если можно сразу хранить в удобном формате? И этот удобный формат называется JSON.</p>
       <p>JSON (JavaScript Object Notation) — текстовый формат обмена данными. Несмотря на явный референс к JavaScript, формат прекрасно себя чувствует и с другими языками программирования, а его синтаксис невероятно похож на словари и списки в Python.</p>
       <p>Всё нижеперечисленное — валидное содержимое JSON-файла:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>[]
-{}</code></pre>
+      <figure class="example"><figcaption class="label">JSON</figcaption>
+        <pre tabindex="0"><code>[]</code></pre>
       </figure>
-      <p>{</p>
-      <p>&quot;цель&quot;: &quot;Саботировать работу человека&quot;,</p>
-      <p>&quot;операции&quot;: [</p>
-      <p>&quot;Сесть на клавиатуру&quot;,</p>
-      <p>&quot;Сбросить кружку&quot;,</p>
-      <p>&quot;Погрызть наушники&quot;,</p>
-      <p>&quot;Сделать вид, что ты тут ни при чём&quot;</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>  ],
+      <figure class="example"><figcaption class="label">JSON</figcaption>
+        <pre tabindex="0"><code>{}</code></pre>
+      </figure>
+      <figure class="example"><figcaption class="label">JSON</figcaption>
+        <pre tabindex="0"><code>{
+  &quot;цель&quot;: &quot;Саботировать работу человека&quot;,
+  &quot;операции&quot;: [
+    &quot;Сесть на клавиатуру&quot;,
+    &quot;Сбросить кружку&quot;,
+    &quot;Погрызть наушники&quot;,
+    &quot;Сделать вид, что ты тут ни при чём&quot;
+  ],
   &quot;успешность&quot;: 99.9
 }</code></pre>
       </figure>
-      <p>[</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>  {&quot;имя&quot;: &quot;Кот Борис&quot;, &quot;поддержка&quot;: &quot;молчаливая, но весомая&quot;},
+      <figure class="example"><figcaption class="label">JSON</figcaption>
+        <pre tabindex="0"><code>[
+  {&quot;имя&quot;: &quot;Кот Борис&quot;, &quot;поддержка&quot;: &quot;молчаливая, но весомая&quot;},
   {&quot;имя&quot;: &quot;Пельмени&quot;, &quot;поддержка&quot;: &quot;горячие, как любовь&quot;},
   {&quot;имя&quot;: &quot;Тёплый плед&quot;, &quot;поддержка&quot;: &quot;обнимает без слов&quot;}
 ]</code></pre>
       </figure>
       <p>Формат JSON невероятно распространён в интернете и является универсальным форматом общения различных информационных систем между собой, начиная с ботов для Telegram или VK, заканчивая общением ведомственных систем с сайтом Госуслуг.</p>
       <p>И для работы с этим форматом есть одноимённая встроенная библиотека в Python. Допустим, у нас есть файл profile.json с таким содержимым:</p>
+      <figure class="example"><figcaption class="label">JSON</figcaption>
+        <pre tabindex="0"><code>{&quot;username&quot;: &quot;admin&quot;, &quot;age&quot;: 42, &quot;password&quot;:&quot;123&quot;}</code></pre>
+      </figure>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>{&quot;username&quot;: &quot;admin&quot;, &quot;age&quot;: 42, &quot;password&quot;:&quot;123&quot;}
-import json  # Какое неожиданное название для библиотеки!
+        <pre tabindex="0"><code>import json  # Какое неожиданное название для библиотеки!
 
 with open(&quot;profile.json&quot;, encoding=&quot;utf-8&quot;) as f:
     data = json.load(f)  # Превращаем JSON в словарь или список.
@@ -223,7 +236,9 @@ print(data[&quot;username&quot;])</code></pre>
       </figure>
       <p>Если JSON лежит не в файле, а в текстовой переменной, то можно воспользоваться функцией json.loads():</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>text = &#x27;&#x27;&#x27;{
+        <pre tabindex="0"><code>import json
+
+text = &#x27;&#x27;&#x27;{
   &quot;08:00&quot;: &quot;🤔 начинаю вспоминать, кто я&quot;,
   &quot;10:00&quot;: &quot;☕ уверенность на кофеине&quot;,
   &quot;13:00&quot;: &quot;😵 баг или фича?&quot;,
@@ -235,7 +250,9 @@ data = json.loads(text)</code></pre>
       <p>Так как в результате чтения JSON-файла может получиться либо словарь, либо список, то, если мы точно не знаем формат исходных данных, нелишне сделать проверку вроде: isinstance(data, list), чтобы весь последующий код не разнесло.</p>
       <p>Для записи тоже есть две родственных функции — dump(), если цель — файл, и dumps() для преобразования в строку.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>user = {
+        <pre tabindex="0"><code>import json
+
+user = {
     &quot;name&quot;: &quot;Маша&quot;,
     &quot;age&quot;: 25,
     &quot;hobbies&quot;: [&quot;рисование&quot;, &quot;путешествия&quot;],
@@ -251,8 +268,10 @@ with open(&#x27;masha.json&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as 
 json_str = json.dumps(user, separators=(&#x27;,&#x27;, &#x27;:&#x27;))  # Компактный формат.</code></pre>
       </figure>
       <p>Как и почти всё в Python, запись в файл или строковую переменную можно довольно гибко настроить:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>json.dump(
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>import json
+
+json.dump(
     user,
     file,
     ensure_ascii=False,  # Не превращать символы в последовательность юникода, а оставлять читаемыми.
@@ -308,8 +327,8 @@ with open(&quot;cat_pics_search_huge_log.jsonlines&quot;, encoding=&quot;utf-8&q
       <p>P. S. MS Excel открывает CSV как хочет. Python — как надо.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="text-files.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="random-datetime.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="text-files.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="random-datetime.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

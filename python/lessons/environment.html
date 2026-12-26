@@ -10,8 +10,9 @@
   <title>Знакомство со средой — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms" aria-current="page">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms" aria-current="page">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../algorithms.html?v=docs4#environment">Линейные алгоритмы и циклы</a>
+        <a class="lesson-back label" href="../algorithms.html#environment">Линейные алгоритмы и циклы</a>
         <h1>Знакомство со средой</h1>
         <p>Первый контакт: Python как стиль жизни</p>
       </header>
@@ -143,7 +144,7 @@
       </figure>
       <p>Написать или запустить неверную программу — не страшно. Что-то не понять — тоже не страшно. Даже опытные программисты иногда ошибаются и что-то не понимают. Поэтому в случае затруднений всегда смело задавайте вопросы и просите преподавателя вам помочь. Мы тут для этого и собрались.</p>
       <p>Давайте попробуем намеренно сломать нашу программу и посмотрим, как на это отреагирует Python. Для начала допустим опечатку в имени команды print.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · NameError</figcaption>
         <pre tabindex="0"><code>pront(&#x27;Привет!&#x27;)</code></pre>
       </figure>
       <p>Во-первых, мы увидим, что VSCode не узнал команду и не выделил её цветом. Если же мы запустим программу с этой ошибкой, то получим:</p>
@@ -152,7 +153,7 @@
       <p>Это как если бы вы заказали «экспрессо», а бариста сказал: «У нас нет экспрессо. Может, эспрессо?»</p>
       <p>Конечно, если ошибка больше, чем в один символ, например если мы вместо print напишем napechatay, то интерпретатор будет бессилен и просто скажет, что не знает такой команды.</p>
       <p>Теперь давайте забудем закрыть кавычку у строки:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · SyntaxError</figcaption>
         <pre tabindex="0"><code>print(&#x27;Привет!)</code></pre>
       </figure>
       <p>SyntaxError: unterminated string literal</p>
@@ -322,7 +323,8 @@ x = 5  # Волшебная константа.  </code></pre>
       <p>Временно отключить код (закомментировать).</p>
       <p>Напомнить себе, что тут происходит (через месяц всё забудется).</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>Не пишите очевидные комментарии вроде x = 5 # Присвоить x значение 5. Лучше объясните, зачем это нужно:
+        <pre tabindex="0"><code>a, b, c = 1, -5, 6
+# Не пишите очевидные комментарии вроде x = 5 # Присвоить x значение 5. Лучше объясните, зачем это нужно:
 # Рассчитать дискриминант квадратного уравнения  
 D = b ** 2 - 4 * a * c  </code></pre>
       </figure>
@@ -350,7 +352,7 @@ print(a + b)  # Выведет 15. Да, переменные живут сво�
       <p>Усвоили, что код должен быть красивым, как котик в смокинге (спасибо PEP8).</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="next" href="builtins.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="next" href="builtins.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

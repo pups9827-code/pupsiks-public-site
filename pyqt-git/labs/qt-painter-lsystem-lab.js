@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -26,7 +28,7 @@ export const markup = `
 
       <div class="panel-box" id="lstrPanel" data-lab-layout="layout-2">
         <div class="panel-label"><span>Сгенерированная L-строка</span><span id="lstrLen">длина: —</span></div>
-        <div class="lstr-box" id="lstrBox"></div>
+        <div class="lstr-box" id="lstrBox" tabindex="0" role="region" aria-label="Сгенерированная L-строка"></div>
       </div>
 
       <div class="code-box">
@@ -34,7 +36,7 @@ export const markup = `
           <span id="codeHead">Python · paintEvent</span>
           <button class="copy-mini" id="copyBtn">Копировать</button>
         </div>
-        <pre id="codeOut"></pre>
+        <pre tabindex="0" id="codeOut"></pre>
       </div>
 
       <div class="callout-card" id="explainCard">
@@ -76,7 +78,7 @@ export function initialize(shadow) {
     return `(${parseInt(m.slice(0,2),16)}, ${parseInt(m.slice(2,4),16)}, ${parseInt(m.slice(4,6),16)})`;
   }
 
-  function renderPainter() {
+  function drawShape() {
     lstrPanel.style.display = 'none';
     codeHead.textContent = 'Python · paintEvent(self, event)';
     svg.innerHTML = '';
@@ -88,7 +90,7 @@ export function initialize(shadow) {
     for (let y = 0; y <= 320; y += 40) {
       svg.appendChild(el('line', { x1: 0, y1: y, x2: 420, y2: y, stroke: '#151822', 'stroke-width': 1 }));
     }
-    svg.appendChild(el('text', { x: 8, y: 16, fill: '#71717a', 'font-size': 10, 'font-family': 'monospace' }, '(0, 0)'));
+    svg.appendChild(el('text', { x: 8, y: 16, fill: 'var(--text-muted)', 'font-size': 10, 'font-family': 'monospace' }, '(0, 0)'));
 
     const { x, y, w, h, penW, penColor, brushColor } = shapeParams;
     if (shape === 'rect') {
@@ -97,24 +99,24 @@ export function initialize(shadow) {
       svg.appendChild(el('text', { x: x + 6, y: y - 6, fill: '#fbbf24', 'font-size': 10, 'font-family': 'monospace' }, `(${x}, ${y})`));
       codeOut.textContent =
   `def paintEvent(self, event):
-      qp = QPainter()
-      qp.begin(self)
-      qp.setPen(QPen(QColor${hexToRgbTuple(penColor)}, ${penW}))
-      qp.setBrush(QColor${hexToRgbTuple(brushColor)})
-      qp.drawRect(${x}, ${y}, ${w}, ${h})
-      qp.end()`;
+    qp = QPainter()
+    qp.begin(self)
+    qp.setPen(QPen(QColor${hexToRgbTuple(penColor)}, ${penW}))
+    qp.setBrush(QColor${hexToRgbTuple(brushColor)})
+    qp.drawRect(${x}, ${y}, ${w}, ${h})
+    qp.end()`;
     } else if (shape === 'ellipse') {
       svg.appendChild(el('rect', { x, y, width: w, height: h, fill: 'none', stroke: '#334155', 'stroke-dasharray': '4 3', 'stroke-width': 1 }));
       svg.appendChild(el('ellipse', { cx: x + w/2, cy: y + h/2, rx: w/2, ry: h/2, fill: brushColor, stroke: penColor, 'stroke-width': penW }));
       svg.appendChild(el('circle', { cx: x, cy: y, r: 4, fill: '#fbbf24' }));
       codeOut.textContent =
   `def paintEvent(self, event):
-      qp = QPainter()
-      qp.begin(self)
-      qp.setPen(QPen(QColor${hexToRgbTuple(penColor)}, ${penW}))
-      qp.setBrush(QColor${hexToRgbTuple(brushColor)})
-      qp.drawEllipse(${x}, ${y}, ${w}, ${h})
-      qp.end()`;
+    qp = QPainter()
+    qp.begin(self)
+    qp.setPen(QPen(QColor${hexToRgbTuple(penColor)}, ${penW}))
+    qp.setBrush(QColor${hexToRgbTuple(brushColor)})
+    qp.drawEllipse(${x}, ${y}, ${w}, ${h})
+    qp.end()`;
     } else {
       const x2 = x + w, y2 = y + h;
       svg.appendChild(el('line', { x1: x, y1: y, x2, y2, stroke: penColor, 'stroke-width': penW, 'stroke-linecap': 'round' }));
@@ -124,13 +126,18 @@ export function initialize(shadow) {
       svg.appendChild(el('text', { x: x2 + 6, y: y2 + 4, fill: '#818cf8', 'font-size': 10, 'font-family': 'monospace' }, `(${x2}, ${y2})`));
       codeOut.textContent =
   `def paintEvent(self, event):
-      qp = QPainter()
-      qp.begin(self)
-      qp.setPen(QPen(QColor${hexToRgbTuple(penColor)}, ${penW}))
-      qp.drawLine(${x}, ${y}, ${x2}, ${y2})
-      qp.end()`;
+    qp = QPainter()
+    qp.begin(self)
+    qp.setPen(QPen(QColor${hexToRgbTuple(penColor)}, ${penW}))
+    qp.drawLine(${x}, ${y}, ${x2}, ${y2})
+    qp.end()`;
     }
 
+  }
+
+  function renderPainter() {
+    drawShape();
+    const { x, y, w, h, penW } = shapeParams;
     controlsBox.innerHTML = `
       <div class="panel-label"><span>Фигура и кисти</span></div>
       <div class="lab-tabs" data-lab-layout="layout-3">
@@ -138,11 +145,11 @@ export function initialize(shadow) {
         <button class="pill-btn ${shape==='ellipse'?'active':''}" data-sh="ellipse">drawEllipse</button>
         <button class="pill-btn ${shape==='line'?'active':''}" data-sh="line">drawLine</button>
       </div>
-      <div class="slider-row"><span class="slider-name">x</span><input type="range" id="sx" min="20" max="200" value="${x}"><span class="slider-val">${x}</span></div>
-      <div class="slider-row"><span class="slider-name">y</span><input type="range" id="sy" min="20" max="160" value="${y}"><span class="slider-val">${y}</span></div>
-      <div class="slider-row"><span class="slider-name">w / dx</span><input type="range" id="sw" min="40" max="220" value="${w}"><span class="slider-val">${w}</span></div>
-      <div class="slider-row"><span class="slider-name">h / dy</span><input type="range" id="sh" min="40" max="160" value="${h}"><span class="slider-val">${h}</span></div>
-      <div class="slider-row"><span class="slider-name">QPen px</span><input type="range" id="spw" min="1" max="10" value="${penW}"><span class="slider-val">${penW}</span></div>
+      <div class="slider-row"><label class="slider-name" for="sx">x</label><input type="range" id="sx" min="20" max="200" value="${x}"><span class="slider-val">${x}</span></div>
+      <div class="slider-row"><label class="slider-name" for="sy">y</label><input type="range" id="sy" min="20" max="160" value="${y}"><span class="slider-val">${y}</span></div>
+      <div class="slider-row"><label class="slider-name" for="sw">w / dx</label><input type="range" id="sw" min="40" max="220" value="${w}"><span class="slider-val">${w}</span></div>
+      <div class="slider-row"><label class="slider-name" for="sh">h / dy</label><input type="range" id="sh" min="40" max="160" value="${h}"><span class="slider-val">${h}</span></div>
+      <div class="slider-row"><label class="slider-name" for="spw">QPen px</label><input type="range" id="spw" min="1" max="10" value="${penW}"><span class="slider-val">${penW}</span></div>
       <div data-lab-layout="layout-4">
         <div>
           <div data-lab-layout="layout-5">QPen (обводка)</div>
@@ -154,29 +161,54 @@ export function initialize(shadow) {
         </div>
       </div>`;
 
-    controlsBox.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => { shape = b.dataset.sh; render(); });
+    const shapes = controlsBox.querySelectorAll('[data-sh]');
+    shapes.forEach(button => {
+      button.setAttribute('aria-pressed', String(shape === button.dataset.sh));
+      button.onclick = () => {
+        shape = button.dataset.sh;
+        highlight(shapes, button);
+        drawShape();
+      };
+    });
     [['sx','x'], ['sy','y'], ['sw','w'], ['sh','h'], ['spw','penW']].forEach(([id, k]) => {
       const inp = shadow.getElementById(id);
-      inp.oninput = () => { shapeParams[k] = Number(inp.value); render(); };
+      inp.oninput = () => {
+        shapeParams[k] = Number(inp.value);
+        inp.nextElementSibling.textContent = inp.value;
+        drawShape();
+      };
     });
 
-    ['#34d399', '#818cf8', '#fb7185', '#fbbf24', '#ffffff'].forEach(c => {
-      const d = document.createElement('div');
-      d.className = 'swatch' + (shapeParams.penColor === c ? ' active' : '');
-      d.style.background = c;
-      d.onclick = () => { shapeParams.penColor = c; render(); };
-      shadow.getElementById('penSwatches').appendChild(d);
-    });
-    ['#1e293b', '#064e3b', '#312e81', '#7f1d1d', '#0b0d14'].forEach(c => {
-      const d = document.createElement('div');
-      d.className = 'swatch' + (shapeParams.brushColor === c ? ' active' : '');
-      d.style.background = c;
-      d.onclick = () => { shapeParams.brushColor = c; render(); };
-      shadow.getElementById('brushSwatches').appendChild(d);
-    });
+    addSwatches('penSwatches', 'penColor', 'Обводка', ['#34d399', '#818cf8', '#fb7185', '#fbbf24', '#ffffff']);
+    addSwatches('brushSwatches', 'brushColor', 'Заливка', ['#1e293b', '#064e3b', '#312e81', '#7f1d1d', '#0b0d14']);
 
     explainTitle.textContent = 'QPEN (КОНТУР) И QBRUSH (ЗАЛИВКА)';
     explainText.innerHTML = 'Рисовать можно только внутри <code>paintEvent</code> между <code>qp.begin(self)</code> и <code>qp.end()</code>. Обратите внимание: у <code>drawEllipse(x, y, w, h)</code> координаты — это вписывающий прямоугольник, а не центр!';
+  }
+
+  function highlight(buttons, current) {
+    for (const item of buttons) {
+      item.classList.toggle('active', item === current);
+      item.setAttribute('aria-pressed', String(item === current));
+    }
+  }
+
+  function addSwatches(id, key, label, colors) {
+    const row = shadow.getElementById(id);
+    for (const color of colors) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'swatch';
+      button.style.background = color;
+      button.setAttribute('aria-label', label + ' ' + color);
+      button.onclick = () => {
+        shapeParams[key] = color;
+        highlight(row.children, button);
+        drawShape();
+      };
+      row.appendChild(button);
+    }
+    highlight(row.children, row.children[colors.indexOf(shapeParams[key])]);
   }
 
   const LSYS = {
@@ -219,7 +251,7 @@ export function initialize(shadow) {
     return s;
   }
 
-  function renderLSystem() {
+  function drawFractal() {
     lstrPanel.style.display = 'block';
     codeHead.textContent = 'Python · Шаг черепашки L-системы';
     const preset = LSYS[lsysPreset];
@@ -280,31 +312,55 @@ export function initialize(shadow) {
       }));
     }
 
+    codeOut.textContent =
+  `# Аксиома: '${preset.axiom}', угол: ${preset.angle}°
+import math
+
+rad = math.radians(alpha)
+x1 = x0 + step * math.cos(rad)
+y1 = y0 + step * math.sin(rad)
+qp.drawLine(int(x0), int(y0), int(x1), int(y1))`;
+
+    explainTitle.textContent = preset.name.toUpperCase();
+    explainText.textContent = preset.desc;
+  }
+
+  function renderLSystem() {
+    drawFractal();
+    const preset = LSYS[lsysPreset];
     controlsBox.innerHTML = `
-      <div class="panel-label"><span>Выбор фрактала и глубина</span><span>угол ${preset.angle}°</span></div>
+      <div class="panel-label"><span>Выбор фрактала и глубина</span><span id="angle">угол ${preset.angle}°</span></div>
       <div class="lab-tabs" data-lab-layout="layout-3">
         <button class="pill-btn ${lsysPreset==='koch'?'active':''}" data-ls="koch">Кривая Коха</button>
         <button class="pill-btn ${lsysPreset==='hilbert'?'active':''}" data-ls="hilbert">Кривая Гильберта</button>
         <button class="pill-btn ${lsysPreset==='tree'?'active':''}" data-ls="tree">Дерево ([ ])</button>
       </div>
       <div class="slider-row">
-        <span class="slider-name">глубина</span>
+        <label class="slider-name" for="lsDepth">глубина</label>
         <input type="range" id="lsDepth" min="0" max="${preset.maxDepth}" value="${lsysDepth}">
         <span class="slider-val">${lsysDepth}</span>
       </div>`;
 
-    controlsBox.querySelectorAll('[data-ls]').forEach(b => b.onclick = () => { lsysPreset = b.dataset.ls; render(); });
-    shadow.getElementById('lsDepth').oninput = (e) => { lsysDepth = Number(e.target.value); render(); };
-
-    codeOut.textContent =
-  `# Аксиома: '${preset.axiom}', угол: ${preset.angle}°
-  rad = math.radians(alpha)
-  x1 = x0 + step * math.cos(rad)
-  y1 = y0 + step * math.sin(rad)
-  qp.drawLine(int(x0), int(y0), int(x1), int(y1))`;
-
-    explainTitle.textContent = preset.name.toUpperCase();
-    explainText.textContent = preset.desc;
+    const depth = shadow.getElementById('lsDepth');
+    const choices = controlsBox.querySelectorAll('[data-ls]');
+    choices.forEach(button => {
+      button.setAttribute('aria-pressed', String(lsysPreset === button.dataset.ls));
+      button.onclick = () => {
+        lsysPreset = button.dataset.ls;
+        highlight(choices, button);
+        drawFractal();
+        const next = LSYS[lsysPreset];
+        controlsBox.querySelector('#angle').textContent = 'угол ' + next.angle + '°';
+        depth.max = next.maxDepth;
+        depth.value = lsysDepth;
+        depth.nextElementSibling.textContent = depth.value;
+      };
+    });
+    depth.oninput = () => {
+      lsysDepth = Number(depth.value);
+      depth.nextElementSibling.textContent = depth.value;
+      drawFractal();
+    };
   }
 
   function render() {
@@ -330,9 +386,7 @@ export function initialize(shadow) {
   });
 
   shadow.getElementById('copyBtn').addEventListener('click', (e) => {
-    navigator.clipboard?.writeText(codeOut.textContent);
-    e.target.textContent = 'Скопировано!';
-    setTimeout(() => e.target.textContent = 'Копировать', 1200);
+    globalThis.copyCode(e.currentTarget, codeOut);
   });
 
   render();

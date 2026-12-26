@@ -10,8 +10,9 @@
   <title>Списки — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections" aria-current="page">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections" aria-current="page">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../collections.html?v=docs4#lists">Коллекции</a>
+        <a class="lesson-back label" href="../collections.html#lists">Коллекции</a>
         <h1>Списки</h1>
         <p>Безразмерные карманы</p>
       </header>
@@ -103,10 +104,10 @@ print(pizza_list.count(&quot;пепперони&quot;))  # 3 (количеств
 print(pizza_list.index(&quot;4 сыра&quot;))  # 3 (индекс &quot;4 сыра&quot;)</code></pre>
       </figure>
       <p>В списке, как и в кортеже, можно найти максимальный (max()) или минимальный (min()) элемент, но все элементы должны быть сравнимы между собой. Впрочем, про все ограничения вы уже знаете.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · TypeError</figcaption>
         <pre tabindex="0"><code>print(max([10, 30, 20.5]))  # -&gt; 30
 print(min([&quot;python&quot;, &quot;java&quot;, &quot;c++&quot;]))  # -&gt; с++ — раньше других по алфавиту.
-print(max([10, 20, &quot;python&quot;]))  # -&gt; ValueError — нельзя сравнить число со строкой. </code></pre>
+print(max([10, 20, &quot;python&quot;]))  # -&gt; TypeError — нельзя сравнить число со строкой. </code></pre>
       </figure>
       <p>Также можно посчитать сумму элементов списка (если все они — числа):</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
@@ -177,7 +178,7 @@ secret_animals.insert(1, &quot;Тюлибара&quot;)  # [&#x27;Усатый б
       </figure>
       <p>Отрицательные индексы тоже поддерживаются.</p>
       <p>Если указать слишком большой положительный индекc вставки (индекс, которого не существовало до этого в списке), то элемент добавится в конец, как при использовании метода .append(element), а если слишком большой (по модулю) отрицательный индекс, то элемент станет нулевым.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>secret_animals.insert(1_000, &quot;Лосехвост&quot;)  # Добавит в конец, если в списке меньше 1001 элемента.
 secret_animals.insert(-9_999, &quot;Жирафант&quot;)  # Добавит в начало, если в списке меньше 10_000 элементов.</code></pre>
       </figure>
@@ -202,11 +203,11 @@ print(months)</code></pre>
         <pre tabindex="0"><code>days_of_week = [&quot;Понедельник&quot;, &quot;Вторник&quot;, &quot;Среда&quot;, &quot;Четверг&quot;, &quot;Пятница&quot;, &quot;Суббота&quot;, &quot;Воскресенье&quot;]</code></pre>
       </figure>
       <p>del days_of_week[0]  # Прощай, понедельник.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(days_of_week)</code></pre>
       </figure>
       <p>del days_of_week[:4]  # Впрочем, давайте оставим только выходные.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(days_of_week)</code></pre>
       </figure>
       <p>Элемент по индексу, но перед удалением нужно записать удаляемый элемент в переменную. Для этого используется метод .pop(idx), который изменяет сам список. Если не указать индекс удаляемого элемента, удалится последний.</p>
@@ -266,7 +267,7 @@ print(a)  # [1, 2, 3, 4] (новая квартира).
 print(b)  # [1, 2] 😎 Сосед остался в старой.</code></pre>
       </figure>
       <p>+ безопасен, когда нужно сохранить исходный список. Но за это приходится платить: создание нового списка требует памяти и времени (если список огромный).</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>Когда вы делаете a += [элементы], вы не переезжаете, а расширяете текущую квартиру. Подрядчик (Python) пристраивает новую комнату к вашей старой квартире.</code></pre>
       </figure>
       <p>Все, кто знал ваш адрес (ссылки на список), увидят изменения — ведь это та же квартира, но с пристройкой.</p>
@@ -311,7 +312,7 @@ print(original, bad_clone)  # Всё ещё хорошо.
 # [1, 2, 3, [4, 5, 6]] [1, 2, 3, [4, 5, 6], 7]</code></pre>
       </figure>
       <p>original[-1].append(7)  # В последний элемент, который является списком, добавляем новый элемент.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(original, bad_clone)  # А-a-a-a-a!
 # [1, 2, 3, [4, 5, 6, 7]] [1, 2, 3, [4, 5, 6, 7], 7]</code></pre>
       </figure>
@@ -335,7 +336,7 @@ li_tuple.sort()
 print(li_nums)
 print(li_str)
 print(li_tuple)
-Если мы хотим отсортировать списки по убыванию, то при вызове метода надо указать ключ reverse=True:
+# Если мы хотим отсортировать списки по убыванию, то при вызове метода надо указать ключ reverse=True:
 li_nums = [1, 2, 3]
 li_str = [&#x27;каждый&#x27;, &#x27;охотник&#x27;, &#x27;желает&#x27;, &#x27;знать&#x27;, &#x27;где&#x27;, &#x27;сидит&#x27;, &#x27;фазан&#x27;]
 li_tuple = [(3, &quot;Барсик&quot;), (2, &quot;Булочка&quot;), (1, &quot;Бусинка&quot;)]
@@ -418,27 +419,22 @@ letter1, letter2 = &#x27;АБ&#x27;</code></pre>
       <p>Важно, чтобы количество элементов в коллекции, которую мы пытаемся распаковать, совпадало с количеством переменных слева. Но что делать, если мы не знаем, сколько значений нам надо распаковать?</p>
       <p>На помощь снова придёт звёздочка *. Слева от знака присваивания мы можем сделать одну переменную, в которую сложим списком всё, что не поместилось в другие.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>nums = [1, 2, 3, 4, 5]</code></pre>
-      </figure>
-      <p>one, two, *other = nums</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print(one, two, *other)  # 1 2 3 4 5</code></pre>
-      </figure>
-      <p>*other, four, five = nums</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print(other, four, five)  # [1, 2, 3] 4 5</code></pre>
-      </figure>
-      <p>one, *other, five = nums</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print(one, other, five)  # 1 [2, 3, 4] 5</code></pre>
+        <pre tabindex="0"><code>nums = [1, 2, 3, 4, 5]
+
+one, two, *other = nums
+print(one, two, *other)  # 1 2 3 4 5
+
+*other, four, five = nums
+print(other, four, five)  # [1, 2, 3] 4 5
+
+one, *other, five = nums
+print(one, other, five)  # 1 [2, 3, 4] 5</code></pre>
       </figure>
       <p>При этом всё будет хорошо работать, даже если не останется ни одного значения для переменной со звёздочкой, там просто будет пустой список.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>nums = [1, 2]</code></pre>
-      </figure>
-      <p>first, *other, last = nums</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print(first, *other, last)  # 1 2</code></pre>
+        <pre tabindex="0"><code>nums = [1, 2]
+first, *other, last = nums
+print(first, *other, last)  # 1 2</code></pre>
       </figure>
       <h2 id="part-324">🌟 Итог: что-то меняется, как мода</h2>
       <p>Мы познакомились с одной из самых универсальных коллекций. Списки — это круто:</p>
@@ -452,8 +448,8 @@ letter1, letter2 = &#x27;АБ&#x27;</code></pre>
       <p>P. S. Пока вы живёте вместе с родителями, список продуктов в вашем холодильнике совпадает со списком продуктов в холодильнике родителей, поэтому съесть все пирожные самому — не очень хорошая идея.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="strings-tuples.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="sets.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="strings-tuples.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="sets.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

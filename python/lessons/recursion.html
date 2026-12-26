@@ -10,8 +10,9 @@
   <title>Рекурсивные функции — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#recursion">Функции</a>
+        <a class="lesson-back label" href="../functions.html#recursion">Функции</a>
         <h1>Рекурсивные функции</h1>
         <p>Ты не поймёшь рекурсию, пока не поймёшь рекурсию</p>
       </header>
@@ -61,7 +62,7 @@
       <p>Сам термин «рекурсия» происходит от латинского recurrere — «бежать назад». А в математике это понятие популяризировали ещё в 1930-х годах ребята вроде Алонзо Чёрча и Алана Тьюринга, когда пытались понять, что вообще компьютеры могут вычислить, а что нет. Спойлер: рекурсией можно вычислить всё, что вообще поддаётся вычислению.</p>
       <h2 id="topic-1">✌️ Хорошая рекурсия — это база и рекурсия</h2>
       <p>У любой нормальной рекурсивной функции есть шаблон:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Псевдокод</figcaption>
         <pre tabindex="0"><code>def recursive_function(аргументы):
     if БАЗОВЫЙ_СЛУЧАЙ:          # 1. Остановка
         вернуть простой ответ
@@ -128,7 +129,7 @@ print(factorial_recursive(5))  # 120</code></pre>
       </figure>
       <h2 id="topic-2">⌚ Чего так долго?</h2>
       <p>Внутри функции может быть больше одного рекурсивного вызова, чтобы в этом убедиться, рассмотрим вычисление чисел Фибоначчи. Последовательность Фибоначчи начинается с 0 и 1, а каждое следующее число — это сумма двух предыдущих:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>F(0) = 0, F(1) = 1 — наши базовые случаи.</code></pre>
       </figure>
       <p>F(n) = F(n — 1) + F(n — 2) — рекурсивный случай.</p>
@@ -150,7 +151,7 @@ print(fibonacci(6))  # 8</code></pre>
       <p>Важно понимать, что экземпляры функции выполняются не параллельно, а в детерминированной (то есть определённой) последовательности: сначала левое поддерево, а потом всё правое поддерево из любой вершины. Интересно и то, что дерево очень быстро разрастается при росте номера числа Фибоначчи, что влечёт замедление программы и трату памяти.</p>
       <p>Кстати, следующее число Фибоначчи вычисляется ровно в золотое сечение раз медленнее, чем предыдущее. Таким образом, fibonacci(500) будет получено уже после того, как исчезнет Солнечная система.</p>
       <p>Запустите его и убедитесь:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>from time import time
 
 
@@ -177,11 +178,11 @@ for i in range(30, 35):
       <p>Второй вариант работает существенно быстрее. А всё потому, что в рекурсивном случае мы много раз вычисляем одно и то же число Фибоначчи. Никакого кеширования (запоминания предыдущих вычислений) не происходит. Тут нам на помощь приходит мемоизация lru_cache, которая в Python живет уже в знакомом нам модуле functools.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
         <pre tabindex="0"><code>from time import time
-from functools import lru_cache  # Импортируем декоратор для мемоизации</code></pre>
-      </figure>
-      <p>@lru_cache(maxsize=1000)  # Декорируем функцию для кеширования результатов</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>def fibonacci(n: int) -&gt; int:
+from functools import lru_cache  # Импортируем декоратор для мемоизации
+
+
+@lru_cache(maxsize=1000)  # Декорируем функцию для кеширования результатов
+def fibonacci(n: int) -&gt; int:
     # Базовые случаи
     if n == 0:
         return 0
@@ -416,8 +417,8 @@ infinity()</code></pre>
       <p>P. S. Если ваш базовый случай «вот посмотрю ещё одно видео, и тогда буду делать дела» — это не рекурсия, а прокрастинация.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="decorators.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="oop-intro.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="decorators.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="oop-intro.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

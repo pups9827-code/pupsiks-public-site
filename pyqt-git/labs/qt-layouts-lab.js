@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -35,12 +37,12 @@ export const markup = `
       <div class="panel-box">
         <div class="panel-label"><span>Потяните размер окна</span><span>тест ресайза</span></div>
         <div class="slider-row">
-          <span class="slider-name">ширина</span>
+          <label class="slider-name" for="wSlider">ширина</label>
           <input type="range" id="wSlider" min="170" max="440" value="320">
           <span class="slider-val" id="wVal">320</span>
         </div>
         <div class="slider-row">
-          <span class="slider-name">высота</span>
+          <label class="slider-name" for="hSlider">высота</label>
           <input type="range" id="hSlider" min="140" max="260" value="230">
           <span class="slider-val" id="hVal">230</span>
         </div>
@@ -53,7 +55,7 @@ export const markup = `
           <span>Python · Код компоновки</span>
           <button class="copy-mini" id="copyBtn">Копировать</button>
         </div>
-        <pre id="codeOut"></pre>
+        <pre tabindex="0" id="codeOut"></pre>
       </div>
 
       <div class="callout-card" id="explainCard">
@@ -84,48 +86,48 @@ export function initialize(shadow) {
   const CODES = {
     fixed:
   `# Жёсткие координаты НЕ реагируют на размер окна!
-  btn1 = QPushButton("Кнопка 1", self)
-  btn1.move(20, 20); btn1.resize(130, 36)
+btn1 = QPushButton("Кнопка 1", self)
+btn1.move(20, 20); btn1.resize(130, 36)
 
-  btn2 = QPushButton("Дальняя кнопка", self)
-  btn2.move(230, 120); btn2.resize(140, 36)  # обрежется при сужении!`,
+btn2 = QPushButton("Дальняя кнопка", self)
+btn2.move(230, 120); btn2.resize(140, 36)  # обрежется при сужении!`,
     vbox:
   `layout = QVBoxLayout()
-  layout.addWidget(QPushButton("Кнопка раз"))
-  layout.addWidget(QPushButton("Кнопка два"))
-  layout.addWidget(QPushButton("Кнопка три"))
+layout.addWidget(QPushButton("Кнопка раз"))
+layout.addWidget(QPushButton("Кнопка два"))
+layout.addWidget(QPushButton("Кнопка три"))
 
-  central_widget.setLayout(layout)`,
+central_widget.setLayout(layout)`,
     hbox:
   `layout = QHBoxLayout()
-  layout.addWidget(QPushButton("Влево"))
-  layout.addWidget(QPushButton("Прямо"))
-  layout.addWidget(QPushButton("Вправо"))
+layout.addWidget(QPushButton("Влево"))
+layout.addWidget(QPushButton("Прямо"))
+layout.addWidget(QPushButton("Вправо"))
 
-  central_widget.setLayout(layout)`,
+central_widget.setLayout(layout)`,
     grid:
   `layout = QGridLayout()
-  layout.addWidget(QPushButton("(0, 0)"), 0, 0)
-  layout.addWidget(QPushButton("(0, 1)"), 0, 1)
-  layout.addWidget(QPushButton("(1, 0)"), 1, 0)
-  layout.addWidget(QPushButton("(1, 1)"), 1, 1)
-  # Растянем на 1 строку и 2 столбца:
-  layout.addWidget(QPushButton("Я БОЛЬШАЯ"), 2, 0, 1, 2)`,
+layout.addWidget(QPushButton("(0, 0)"), 0, 0)
+layout.addWidget(QPushButton("(0, 1)"), 0, 1)
+layout.addWidget(QPushButton("(1, 0)"), 1, 0)
+layout.addWidget(QPushButton("(1, 1)"), 1, 1)
+# Растянем на 1 строку и 2 столбца:
+layout.addWidget(QPushButton("Я БОЛЬШАЯ"), 2, 0, 1, 2)`,
     form:
   `layout = QFormLayout()
-  layout.addRow("Имя кота:", QLineEdit())
-  layout.addRow("Возраст:", QSpinBox())
-  layout.addRow("Характер:", QComboBox())`,
+layout.addRow("Имя кота:", QLineEdit())
+layout.addRow("Возраст:", QSpinBox())
+layout.addRow("Характер:", QComboBox())`,
     nested:
   `main_layout = QVBoxLayout()
-  main_layout.addWidget(QLabel("Мой супер-чат"))
-  main_layout.addWidget(QTextEdit())
+main_layout.addWidget(QLabel("Мой супер-чат"))
+main_layout.addWidget(QTextEdit())
 
-  btn_layout = QHBoxLayout()
-  btn_layout.addWidget(QPushButton("Отправить"))
-  btn_layout.addWidget(QPushButton("Удалить всё"))
+btn_layout = QHBoxLayout()
+btn_layout.addWidget(QPushButton("Отправить"))
+btn_layout.addWidget(QPushButton("Удалить всё"))
 
-  main_layout.addLayout(btn_layout)  # addLayout, не addWidget!`
+main_layout.addLayout(btn_layout)  # addLayout, не addWidget!`
   };
 
   const EXPLAINS = {
@@ -257,9 +259,7 @@ export function initialize(shadow) {
   });
 
   shadow.getElementById('copyBtn').addEventListener('click', (e) => {
-    navigator.clipboard?.writeText(codeOut.textContent);
-    e.target.textContent = 'Скопировано!';
-    setTimeout(() => e.target.textContent = 'Копировать', 1200);
+    globalThis.copyCode(e.currentTarget, codeOut);
   });
 
   render();

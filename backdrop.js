@@ -7,6 +7,8 @@
   const animation = atmosphere.querySelector('img');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
+  const toggle = document.querySelector('.motion-toggle');
+  let paused = false;
   let animationRequested = false;
   let avifFailed = false;
   let drift = 0;
@@ -16,13 +18,15 @@
 
   function render() {
     frame = 0;
-    const nextDrift = reducedMotion.matches ? 0 : clamp(window.scrollY / window.innerHeight);
+    const staticMode = reducedMotion.matches || Boolean(connection?.saveData);
+    toggle.hidden = staticMode;
+    const nextDrift = staticMode || paused ? 0 : clamp(window.scrollY / window.innerHeight);
     if (nextDrift !== drift) {
       drift = nextDrift;
       imageFrame.style.setProperty('--atmosphere-drift', drift);
     }
 
-    const shouldAnimate = !document.hidden && !reducedMotion.matches && !connection?.saveData;
+    const shouldAnimate = !document.hidden && !staticMode && !paused;
     if (shouldAnimate === animationRequested) return;
     animationRequested = shouldAnimate;
     if (shouldAnimate) {
@@ -41,6 +45,14 @@
     if (!frame) frame = requestAnimationFrame(render);
   }
 
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    const label = paused ? 'Продолжить анимацию фона' : 'Приостановить фон';
+    toggle.classList.toggle('is-paused', paused);
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    scheduleRender();
+  });
   animation.addEventListener('load', () => {
     if (animationRequested) atmosphere.classList.add('has-animation');
   });

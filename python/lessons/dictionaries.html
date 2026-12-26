@@ -10,8 +10,9 @@
   <title>Словари — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections" aria-current="page">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections" aria-current="page">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../collections.html?v=docs4#dictionaries">Коллекции</a>
+        <a class="lesson-back label" href="../collections.html#dictionaries">Коллекции</a>
         <h1>Словари</h1>
         <p>Поиск по смыслу</p>
       </header>
@@ -55,7 +56,7 @@
 ]</code></pre>
       </figure>
       <p>Очевидно, что такое хранение неудобно, потому что для поиска нужного контакта нам придётся перебирать все записи по очереди, пока не найдём нужную.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>hero_to_find = input()
 for hero, email in superheroes:  # Магия распаковки.
     if hero == hero_to_find:
@@ -127,11 +128,12 @@ strange_dict = dict((&#x27;ab&#x27;, &#x27;cd&#x27;, &#x27;ef&#x27;))  # {&#x27;
 print(phones[&#x27;Петя&#x27;])  # &#x27;456&#x27; — это не настоящий Петин телефон, а пример.</code></pre>
       </figure>
       <p>А если ключа нет?</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>print(phones[&#x27;Катя&#x27;])  # KeyError: &#x27;Катя&#x27;. Критический провал!</code></pre>
+      <figure class="example"><figcaption class="label">Ошибка · KeyError</figcaption>
+        <pre tabindex="0"><code>phones = {&#x27;Вася&#x27;: &#x27;123&#x27;, &#x27;Петя&#x27;: &#x27;456&#x27;}
+print(phones[&#x27;Катя&#x27;])  # KeyError: &#x27;Катя&#x27;. Критический провал!</code></pre>
       </figure>
       <p>Никто не запретит нам перед получением значения сначала проверить, есть ли ключ в словаре, с помощью оператора in:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>name = input()
 if name in phones:
     print(phones[name])
@@ -139,7 +141,7 @@ else:
     print(&#x27;Имя не найдено&#x27;)</code></pre>
       </figure>
       <p>Эта конструкция жизнеспособная, но немного громоздкая, к тому же существует способ получения значения со страховкой от ошибок — метод .get():</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># Если ключ не будет найден, то вернётся None, а ошибки не возникнет.
 phone = phones.get(&quot;Чудо-женщина&quot;)
 # Есть второй необязательный параметр, который возвращается вместо None, если не найден ключ.
@@ -182,12 +184,12 @@ print(val, stats)  # 0 {&#x27;попытки&#x27;: 0}</code></pre>
         <pre tabindex="0"><code>user = {&#x27;age&#x27;: 17, &#x27;name&#x27;: &#x27;Иван&#x27;}</code></pre>
       </figure>
       <p>del user[&#x27;age&#x27;]</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(user)
 # Если ключа нет — KeyError.</code></pre>
       </figure>
       <p>Метод .pop() — вернёт значение по ключу и удалит пару.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>name = user.pop(&#x27;name&#x27;)
 print(name)  # &#x27;Иван&#x27;
 print(user)  # {}
@@ -229,22 +231,22 @@ print(balls_colors)  # {&#x27;оранжевый&#x27;: 2, &#x27;фиолето�
       </figure>
       <p>Обойти словарь циклом for можно несколькими способами:</p>
       <p>Непосредственно по словарю, тогда перебираться будут ключи:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>for day in mood_dict:
     print(day, mood_dict[day])</code></pre>
       </figure>
       <p>По ключам с помощью метода .keys(). Тут тоже будут перебираться ключи, но иногда в коде хочется более явно это подчеркнуть:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>for day in mood_dict.keys():
     print(day, mood_dict[day])</code></pre>
       </figure>
       <p>По значениям с помощью метода .values(). Но в этом случае лёгкого и гарантированного способа восстановить ключ нет.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>for mood in mood_dict.values():
     print(&quot;Неизвестный ключ&quot;, mood)</code></pre>
       </figure>
       <p>По кортежам из ключей и значений с помощью метода .items():</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>for day, mood in mood_dict.items():
     print(day, mood)</code></pre>
       </figure>
@@ -277,8 +279,8 @@ d_vals = list(d_vals)  # Список.</code></pre>
       <p>P. S. Списки говорят: «Порядок важен». Множества говорят: «Уникальность важна». Словари говорят: «Контекст важен». И все они по-своему правы.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="comprehensions.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="generators.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="comprehensions.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="generators.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

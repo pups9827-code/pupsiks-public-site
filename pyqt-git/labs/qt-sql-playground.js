@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -46,7 +48,7 @@ export const markup = `
           <span>SQL · Запрос</span>
           <button class="copy-mini" id="copyBtn">Копировать</button>
         </div>
-        <pre id="sqlOut"></pre>
+        <pre tabindex="0" id="sqlOut"></pre>
       </div>
 
       <div class="callout-card" id="explainCard">
@@ -57,7 +59,7 @@ export const markup = `
 
     <div class="panel-box">
       <div class="panel-label"><span>Результат выполнения (таблица)</span><span id="rowCountLbl">—</span></div>
-      <div data-lab-layout="layout-3" id="resWrap"></div>
+      <div data-lab-layout="layout-3" id="resWrap" tabindex="0" role="region" aria-label="Результат запроса"></div>
     </div>
   </div>
 </div>
@@ -221,9 +223,7 @@ export function initialize(shadow) {
   });
 
   shadow.getElementById('copyBtn').onclick = (e) => {
-    navigator.clipboard?.writeText(sqlOut.textContent);
-    e.target.textContent = 'Скопировано!';
-    setTimeout(() => e.target.textContent = 'Копировать', 1200);
+    globalThis.copyCode(e.currentTarget, sqlOut);
   };
 
   render();

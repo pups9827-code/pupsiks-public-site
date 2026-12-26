@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -37,17 +39,17 @@ export const markup = `
       <div class="panel-box">
         <div class="panel-label"><span>Параметры QPushButton</span><span>крутите ползунки</span></div>
         <div class="slider-row">
-          <span class="slider-name">radius</span>
+          <label class="slider-name" for="rSlider">radius</label>
           <input type="range" id="rSlider" min="0" max="20" value="8">
           <span class="slider-val" id="rVal">8px</span>
         </div>
         <div class="slider-row">
-          <span class="slider-name">border</span>
+          <label class="slider-name" for="bSlider">border</label>
           <input type="range" id="bSlider" min="1" max="5" value="2">
           <span class="slider-val" id="bVal">2px</span>
         </div>
         <div class="slider-row">
-          <span class="slider-name">font-size</span>
+          <label class="slider-name" for="fSlider">font-size</label>
           <input type="range" id="fSlider" min="11" max="18" value="13">
           <span class="slider-val" id="fVal">13px</span>
         </div>
@@ -60,7 +62,7 @@ export const markup = `
           <span>Python · self.setStyleSheet(...)</span>
           <button class="copy-mini" id="copyBtn">Копировать</button>
         </div>
-        <pre id="codeOut"></pre>
+        <pre tabindex="0" id="codeOut"></pre>
       </div>
 
       <div class="callout-card">
@@ -201,9 +203,7 @@ export function initialize(shadow) {
     render();
   };
   shadow.getElementById('copyBtn').onclick = (e) => {
-    navigator.clipboard?.writeText(codeOut.textContent);
-    e.target.textContent = 'Скопировано!';
-    setTimeout(() => e.target.textContent = 'Копировать', 1200);
+    globalThis.copyCode(e.currentTarget, codeOut);
   };
 
   render();

@@ -10,8 +10,9 @@
   <title>Библиотеки random, datetime — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files" aria-current="page">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files" aria-current="page">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../files.html?v=docs4#random-datetime">Файлы и библиотеки</a>
+        <a class="lesson-back label" href="../files.html#random-datetime">Файлы и библиотеки</a>
         <h1>Библиотеки random, datetime</h1>
         <p>В ближайшее время, при удобном случае</p>
       </header>
@@ -60,8 +61,8 @@
       <p>интернет-сервисы вроде random.org, которые читают шум планеты.</p>
       <p>Встроенная библиотека random как раз и предоставляет нам функции для работы с разными псевдослучайными величинами. Давайте посмотрим какие:</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>random.seed(a) — можно зафиксировать случайность с помощью какого-нибудь целого числа, чтобы воспроизводить одну и ту же последовательность, например при тестировании. Не используйте seed() в продакшене, иначе ваша «случайность» станет предсказуемой, как сюжет второсортного сериала!
-random.random() — случайное вещественное число от нуля до одного (не включительно).
+        <pre tabindex="0"><code># random.seed(a) — можно зафиксировать случайность с помощью какого-нибудь целого числа, чтобы воспроизводить одну и ту же последовательность, например при тестировании. Не используйте seed() в продакшене, иначе ваша «случайность» станет предсказуемой, как сюжет второсортного сериала!
+# random.random() — случайное вещественное число от нуля до одного (не включительно).
 import random
 
 # Фиксируем «случайность» для воспроизводимости.
@@ -69,7 +70,7 @@ random.seed(42)
 
 print(random.random()) 
 # Всегда 0.6394267984578837 при seed(42).
-random.randint(a, b) — возвращает целое число от a до b включительно.
+# random.randint(a, b) — возвращает целое число от a до b включительно.
 import random
 
 x = random.randint(1, 6)
@@ -78,20 +79,24 @@ print(x)
       </figure>
       <p>b включается. То есть randint(1, 6) может вернуть 1, 6 и всё между ними. В отличие от range(), где верхняя граница не включена.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>random.uniform(a, b) — возвращает вещественное число между a и b, включая оба конца.
+        <pre tabindex="0"><code>import random
+
+# random.uniform(a, b) — возвращает вещественное число между a и b, включая оба конца.
 random.uniform(0, 1)
 # 0.283723198... (что-то между 0 и 1 включительно).
-random.choice(seq) — возвращает один случайный элемент из переданной коллекции/последовательности.
+# random.choice(seq) — возвращает один случайный элемент из переданной коллекции/последовательности.
 pets = [&#x27;кот&#x27;, &#x27;пёс&#x27;, &#x27;ёжик&#x27;]
 print(random.choice(pets))  # Ну, допустим, &#x27;ёжик&#x27;.</code></pre>
       </figure>
       <p>Если последовательность пустая — будет IndexError. Потому что даже хаосу нужно хоть что-то, из чего выбирать.</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>random.choices(seq, k=...) — выбирает k элементов с повторами. В коллекции должен быть хотя бы один элемент.
+        <pre tabindex="0"><code>import random
+
+# random.choices(seq, k=...) — выбирает k элементов с повторами. В коллекции должен быть хотя бы один элемент.
 lotto = [1, 2, 3, 4, 5]
 print(random.choices(lotto, k=3))
 # При определённом везении может быть [2, 2, 2].
-random.sample(seq, k=...) — выбирает k элементов без повторений. Но если k &gt; len(seq), будет ValueError.
+# random.sample(seq, k=...) — выбирает k элементов без повторений. Но если k &gt; len(seq), будет ValueError.
 solutions = [
     &quot;Esc&quot;, 
     &quot;Ctrl+Z&quot;, 
@@ -104,7 +109,9 @@ print(random.sample(solutions, k=2))
       </figure>
       <p>Функции choice(), choices() и sample() работают не со всеми коллекциями, а только с последовательностями (если упростить, то с теми типами, для которых можно получить элемент по целочисленному индексу). То есть с множествами фокус не прокатит. В общем случае ошибка будет и со словарём, но попробуйте придумать случай, когда всё пройдёт гладко (в реальной жизни на такой случай полагаться не стоит).</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>random.shuffle(list) — перемешивает элементы списка на месте. Меняет сам список и ничего не возвращает (возвращает None).
+        <pre tabindex="0"><code>import random
+
+# random.shuffle(list) — перемешивает элементы списка на месте. Меняет сам список и ничего не возвращает (возвращает None).
 support_replies = [
     &quot;у нас всё работает&quot;,
     &quot;попробуйте перезагрузить&quot;,
@@ -137,7 +144,7 @@ good_old_day = dt.date(2007, 7, 1)  # Вернули 2007-й.
 print(today, good_old_day)</code></pre>
       </figure>
       <p>Можно доставать отдельные части даты с помощью .year, .month, .day — для вытаскивания чисел.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>print(today.year, today.month, today.day)</code></pre>
       </figure>
       <p>Обратите внимание, что тут не надо круглых скобок. Потому что это не методы, а атрибуты (такие переменные внутри другой переменной).</p>
@@ -183,8 +190,8 @@ print(dt.datetime.now().date())  # Тип date.</code></pre>
       <p>days;</p>
       <p>seconds;</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>minutes (как seconds=60*минут);
-weeks (пусть это и странно).
+        <pre tabindex="0"><code># minutes (как seconds=60*минут);
+# weeks (пусть это и странно).
 import datetime as dt
 
 delta = dt.timedelta(days=5, hours=3)
@@ -197,7 +204,9 @@ print(past)</code></pre>
       <p>Месяцы и годы задавать нельзя по очевидной причине: внутри любое из значений приводится к числу микросекунд, а для месяца и года эта величина не может быть определена (разное количество дней).</p>
       <p>Кроме того, значение типа datetime.timedelta получается, если посчитать разность между двумя датами (в отличие от даты и времени интервал может принимать и отрицательные значения):</p>
       <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>deadline = dt.datetime(2026, 1, 10, 23, 59)
+        <pre tabindex="0"><code>import datetime as dt
+
+deadline = dt.datetime(2026, 1, 10, 23, 59)
 remaining = deadline - dt.datetime.now()
 print(remaining)</code></pre>
       </figure>
@@ -327,8 +336,8 @@ new_year = dt.datetime.strptime(date_str, &quot;%Y-%m-%d %H:%M&quot;)</code></pr
       <p>P. S. Никогда не откладывай на dt.date.today() + dt.timedelta(days=1) то, что можно сделать dt.date.today()</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="csv-json.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="filesystem.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="csv-json.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="filesystem.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

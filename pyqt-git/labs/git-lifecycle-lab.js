@@ -55,8 +55,8 @@ export function initialize(shadow) {
       <div data-lab-layout="layout-1">
         <div class="lab-tabs">
           <button class="pill-btn ${fileState==='untracked'?'primary':''}" id="actAdd" ${fileState!=='untracked'&&fileState!=='modified'?'disabled':''}>1. Git → Add (Ctrl+Alt+A)</button>
-          <button class="pill-btn primary" id="actCommit" ${fileState!=='staged'&&fileState!=='modified'?'disabled':''}>2. Git → Commit (Ctrl+K)</button>
-          <button class="pill-btn" id="actEdit" ${fileState==='untracked'?'disabled':''}>3. Изменить program.py</button>
+          <button class="pill-btn primary" id="actCommit" ${fileState!=='staged'?'disabled':''}>2. Git → Commit (Ctrl+K)</button>
+          <button class="pill-btn" id="actEdit" ${fileState!=='committed'?'disabled':''}>3. Изменить program.py</button>
           <button class="pill-btn" id="actRollback" ${fileState!=='modified'?'disabled':''}>↩ Rollback (откат)</button>
         </div>
 
@@ -71,7 +71,7 @@ export function initialize(shadow) {
             <div class="zone-head">2. Индекс (Staging Area)</div>
             ${fileState === 'staged'
               ? '<div class="file-chip c-staged"><span>program.py</span><span>готов к Commit</span></div>'
-              : '<div data-lab-layout="layout-3">Пусто (нажмите Git → Add, чтобы подготовить файл к коммиту)</div>'}
+              : '<div data-lab-layout="layout-3">Нет подготовленных изменений. После правки нажмите Git → Add.</div>'}
           </div>
           <div class="zone-box">
             <div class="zone-head">3. Репозиторий (.git / Log)</div>
@@ -84,7 +84,7 @@ export function initialize(shadow) {
         <div class="lab-grid-2">
           <div class="code-box">
             <div class="code-box-head"><span>Эквивалент в терминале</span><span>CLI</span></div>
-            <pre>${lastCmd}</pre>
+            <pre tabindex="0">${lastCmd}</pre>
           </div>
           <div class="callout-card">
             <div class="callout-card-title">ПОДСКАЗКА ПО ЦВЕТАМ PYCHARM</div>
@@ -97,22 +97,27 @@ export function initialize(shadow) {
       fileState = 'staged';
       lastCmd = 'git add program.py  # PyCharm: Ctrl + Alt + A';
       render();
+      shadow.getElementById('actCommit').focus();
     };
     shadow.getElementById('actCommit').onclick = () => {
+      if (fileState !== 'staged') return;
       commitCount += 1;
       fileState = 'committed';
       lastCmd = `git commit -m "Commit #${commitCount}"  # PyCharm: Ctrl + K`;
       render();
+      shadow.getElementById('actEdit').focus();
     };
     shadow.getElementById('actEdit').onclick = () => {
       fileState = 'modified';
       lastCmd = '# Внесли новую строку print(...) в program.py';
       render();
+      shadow.getElementById('actAdd').focus();
     };
     shadow.getElementById('actRollback').onclick = () => {
       fileState = 'committed';
       lastCmd = 'git restore program.py  # PyCharm: Local Changes → Rollback';
       render();
+      shadow.getElementById('actEdit').focus();
     };
   }
 

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QTextBrowser, главное меню и стилизация QSS — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6" aria-current="true">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#pyqt6">Документация / PyQt6</a>
+        <h1 id="chapterTitle">QTextBrowser, главное меню и стилизация QSS</h1>
+        <p id="chapterSummary">Форматированный HTML-текст, иерархия QMenuBar → QMenu → QAction и CSS-стили в PyQt6</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><hr><h2 id="sec-textbrowser"><code>QTextBrowser</code>: HTML и работа с файлами</h2><p>Обычный <code>QLabel</code> подходит для коротких подписей, но не умеет красиво прокручивать большие документы и открывать ссылки. Для этого используют <strong><code>QTextBrowser</code></strong> — встроенный просмотрщик текста с поддержкой HTML-разметки и автопрокруткой.</p><h3>Главные методы <code>QTextBrowser</code></h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Метод</th><th>Назначение</th></tr></thead><tbody><tr><td><code>.setHtml(html_str)</code></td><td>Вставить отформатированный HTML-текст (заголовки, цвета, ссылки)</td></tr><tr><td><code>.setPlainText(text)</code></td><td>Вставить обычный текст без разметки</td></tr><tr><td><code>.toPlainText()</code></td><td>Получить чистый текст из виджета (для сохранения в <code>.txt</code>)</td></tr><tr><td><code>.setOpenExternalLinks(True)</code></td><td>Разрешить открывать кликнутые ссылки во внешнем браузере системы</td></tr><tr><td><code>.setReadOnly(True)</code></td><td>Запретить редактирование текста пользователем (в QtDesigner свойство <code>readOnly</code>)</td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import sys
+from PyQt6.QtWidgets import (
+    QApplication, QMainWindow, QTextBrowser, QVBoxLayout, QWidget, QPushButton, QFileDialog
+)
+
+
+class MyWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle(&quot;QTextBrowser в действии!&quot;)
+        self.setGeometry(100, 100, 600, 400)
+
+        central_widget = QWidget()
+        self.setCentralWidget(central_widget)
+        layout = QVBoxLayout(central_widget)
+
+        self.text_browser = QTextBrowser()
+        self.text_browser.setOpenExternalLinks(True)
+        self.text_browser.setHtml(&quot;&quot;&quot;
+            &lt;h1&gt;Привет!&lt;/h1&gt;
+            &lt;p&gt;Кликни на &lt;a href=&quot;https://doc.qt.io/qt-6/qtextbrowser.html&quot;&gt;ссылку&lt;/a&gt;,
+            чтобы открыть документацию Qt.&lt;/p&gt;
+        &quot;&quot;&quot;)
+        layout.addWidget(self.text_browser)
+
+        open_btn = QPushButton(&quot;Открыть файл&quot;)
+        save_btn = QPushButton(&quot;Сохранить файл&quot;)
+        open_btn.clicked.connect(self.open_file)
+        save_btn.clicked.connect(self.save_file)
+        layout.addWidget(open_btn)
+        layout.addWidget(save_btn)
+
+    def open_file(self):
+        file_name, _ = QFileDialog.getOpenFileName(
+            self, &quot;Открыть текст&quot;, &quot;&quot;, &quot;Text Files (*.txt);;All Files (*)&quot;
+        )
+        if file_name:
+            with open(file_name, &#39;r&#39;, encoding=&#39;utf-8&#39;) as f:
+                self.text_browser.setPlainText(f.read())
+
+    def save_file(self):
+        file_name, _ = QFileDialog.getSaveFileName(
+            self, &quot;Сохранить текст&quot;, &quot;&quot;, &quot;Text Files (*.txt);;All Files (*)&quot;
+        )
+        if file_name:
+            with open(file_name, &#39;w&#39;, encoding=&#39;utf-8&#39;) as f:
+                f.write(self.text_browser.toPlainText())</code></pre>
+        </figure><h3>Генерация цветного HTML в цикле</h3><p>Вы можете динамически собирать HTML в Python и передавать его в <code>setHtml()</code> (например, окрасить каждую букву в случайный HEX-цвет <code>#{random.randrange(0, 0xFFFFFF):06x}</code>):</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>import random
+
+
+def color_text(self):
+    data = self.inputText.toPlainText()
+    html_parts = []
+    for ch in data:
+        color = f&quot;#{random.randrange(0, 0xFFFFFF):06x}&quot;
+        size = random.randrange(1, 8)
+        html_parts.append(f&quot;&lt;font color=&#39;{color}&#39; size=&#39;{size}&#39;&gt;{ch}&lt;/font&gt;&quot;)
+    self.outputText.setHtml(&quot;&quot;.join(html_parts))</code></pre>
+        </figure><div class="callout tip">
+          <div class="callout-title">О теге &lt;font&gt; и современном подходе</div>
+          <div><p>Внутренний HTML-движок <code>QTextBrowser</code> поддерживает как классические теги вроде <code>&lt;font color=&quot;...&quot; size=&quot;...&quot;&gt;</code>, так и более современный вариант со стилями <code>&lt;span style=&quot;color: #...; font-size: 16px;&quot;&gt;...&lt;/span&gt;</code>.</p></div>
+        </div><hr><h2 id="sec-menu">Главное меню: <code>QMenuBar</code>, <code>QMenu</code>, <code>QAction</code></h2><p>Верхнее меню в <code>QMainWindow</code> строится из трёх уровней объектов:</p><div class="diagram-box">
+    <div class="diagram-head">Схема / Диаграмма (flowchart LR)</div>
+    <div class="flow-pills"><div class="flow-step">MBQMenuBar (Полоска сверху: self.menuBar())  →  M1QMenu («Файл»)</div><div class="flow-step">MB  →  M2QMenu («Правка»)</div><div class="flow-step">M1  →  A1QAction («Открыть») → .triggered</div><div class="flow-step">M1  →  A2QAction («Сохранить») → .triggered</div><div class="flow-step">M2  →  SMQMenu («Подменю»)</div><div class="flow-step">SM  →  A3QAction («Действие») → .triggered</div></div>
+  </div><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Класс</th><th>Роль</th><th>Как создать в коде</th><th>Главный сигнал</th></tr></thead><tbody><tr><td><strong><code>QMenuBar</code></strong></td><td>Верхняя панель меню окна</td><td><code>menu_bar = self.menuBar()</code></td><td>—</td></tr><tr><td><strong><code>QMenu</code></strong></td><td>Выпадающий список (или вложенное подменю)</td><td><code>file_menu = menu_bar.addMenu(&quot;Файл&quot;)</code></td><td>—</td></tr><tr><td><strong><code>QAction</code></strong></td><td>Кликабельный пункт меню</td><td><code>act = file_menu.addAction(&quot;Открыть&quot;)</code></td><td><code>act.triggered.connect(...)</code></td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>menu_bar = self.menuBar()
+
+file_menu = menu_bar.addMenu(&quot;Файл&quot;)
+open_action = file_menu.addAction(&quot;Открыть файл&quot;)
+save_action = file_menu.addAction(&quot;Сохранить результат&quot;)
+exit_action = file_menu.addAction(&quot;Выход&quot;)
+
+open_action.triggered.connect(self.open_file)
+save_action.triggered.connect(self.save_file)
+exit_action.triggered.connect(self.close)
+
+# Вложенное подменю
+edit_menu = menu_bar.addMenu(&quot;Правка&quot;)
+sub_menu = edit_menu.addMenu(&quot;Дополнительно&quot;)
+sub_menu.addAction(&quot;Сбросить всё&quot;)</code></pre>
+        </figure><div class="callout info">
+          <div class="callout-title">Нюанс QtDesigner и разных ОС</div>
+          <div><p>В macOS Qt автоматически выносит <code>QMenuBar</code> в глобальную верхнюю строку экрана, а в Windows и Linux — оставляет внутри окна. В QtDesigner каждый новый пункт меню создаётся как <code>QAction</code>, но при добавлении внутрь него дочернего элемента он автоматически превращается в <code>QMenu</code>.</p></div>
+        </div><hr><h2 id="sec-qss">Стилизация интерфейса (QSS / <code>setStyleSheet</code>)</h2><p><strong>QSS</strong> (<em>Qt Style Sheets</em>) — это CSS-подобный язык оформления виджетов. Вы можете задать стиль:</p><ul><li><strong>всему приложению/окну:</strong> <code>self.setStyleSheet(...)</code> (правило наследуется всеми дочерними виджетами);</li><li><strong>конкретному виджету:</strong> <code>self.btn.setStyleSheet(&quot;background-color: pink;&quot;)</code>.</li></ul><p>В крупных проектах стили выносят в отдельные файлы <code>.qss</code>, чтобы легко переключать светлую и тёмную темы.</p><h3>Шпаргалка по селекторам, субконтролам и псевдосостояниям</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Конструкция QSS</th><th>Что означает</th><th>Пример</th></tr></thead><tbody><tr><td><code>QPushButton { ... }</code></td><td>Селектор по типу виджета</td><td>Красит все кнопки в окне</td></tr><tr><td><code>QMenuBar::item</code></td><td><strong>Субконтрол</strong> (<code>::</code>) — внутренняя часть виджета</td><td>Отдельный пункт полосы меню</td></tr><tr><td><code>QPushButton:hover</code></td><td><strong>Псевдосостояние</strong> (<code>:</code>) — наведение курсора</td><td>Подсветка рамки кнопки при наведении</td></tr><tr><td><code>QPushButton:pressed</code></td><td>Момент удержания клика мыши</td><td>Вдавливание / смена цвета при клике</td></tr><tr><td><code>QMenu::item:selected</code></td><td>Комбинация субконтрола и состояния</td><td>Выделенный пункт выпадающего меню</td></tr></tbody></table></div><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>stylesheet = &quot;&quot;&quot;
+QMainWindow {
+    background-color: #121215;
+}
+QTextBrowser {
+    background-color: #0e0e11;
+    color: #ececf1;
+    border: 2px solid #25252b;
+    font-size: 14px;
+    font-family: &quot;JetBrains Mono&quot;, monospace;
+}
+QPushButton {
+    background-color: #18181c;
+    color: #ececf1;
+    border: 1px solid #36363f;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+QPushButton:hover {
+    border: 2px solid #34d399;
+}
+QPushButton:pressed {
+    border: 2px solid #059669;
+}
+&quot;&quot;&quot;
+self.setStyleSheet(stylesheet)</code></pre>
+        </figure><details class="chapter-lab" data-lab="qt-qss-lab">
+          <summary>Интерактивная песочница QSS: покрутите стили кнопки и темы окна</summary>
+          <p>Меняйте тему, радиус скругления, толщину рамки, наведите курсор на кнопку и нажмите её, чтобы проверить :hover и :pressed.</p>
+          <div class="lab-mount" role="status"></div>
+        </details></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="pyqt6-dialogs-images-painter.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="pyqt6-tables-tabs-stack.html">К следующему уроку →</a></nav>
+    </main>
+  </div>
+</body>
+</html>

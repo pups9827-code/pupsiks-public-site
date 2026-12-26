@@ -35,7 +35,7 @@
   .c-staged { color: #34d399; border-color: rgba(52, 211, 153, 0.45); }
   .c-committed { color: #e4e4e7; border-color: var(--border-strong); }
   .c-modified { color: #60a5fa; border-color: rgba(96, 165, 250, 0.45); }
-  .c-ignored { color: #71717a; border-style: dashed; opacity: 0.75; }
+  .c-ignored { color: var(--text-muted); border-style: dashed; }
   .commit-node {
     display: flex;
     align-items: center;

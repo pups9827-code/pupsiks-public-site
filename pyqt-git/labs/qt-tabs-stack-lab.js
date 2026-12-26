@@ -1,3 +1,5 @@
+import './copy.js';
+
 export const markup = `
 <div class="lab-shell">
   <div class="lab-header">
@@ -32,7 +34,7 @@ export const markup = `
           <span>Python · Активный фрагмент</span>
           <button class="copy-mini" id="copyBtn">Копировать</button>
         </div>
-        <pre id="codeOut"></pre>
+        <pre tabindex="0" id="codeOut"></pre>
       </div>
 
       <div class="callout-card" id="explainCard">
@@ -72,10 +74,12 @@ export function initialize(shadow) {
       bar.className = 'qt-tab-bar';
       const names = ['📊 Данные', '📈 Графики', '⚙️ Настройки'];
       names.forEach((n, i) => {
-        const t = document.createElement('div');
+        const t = document.createElement('button');
+        t.type = 'button';
+        t.setAttribute('aria-pressed', String(tabIdx === i));
         t.className = 'qt-tab' + (tabIdx === i ? ' active' : '');
         t.textContent = n;
-        t.onclick = () => { tabIdx = i; render(); };
+        t.onclick = () => { tabIdx = i; render(); winBody.querySelector('.qt-tab.active').focus(); };
         bar.appendChild(t);
       });
       const content = document.createElement('div');
@@ -91,11 +95,11 @@ export function initialize(shadow) {
 
       codeOut.textContent =
   `self.tabs = QTabWidget()
-  self.tabs.addTab(self.tab_table, "📊 Данные")
-  self.tabs.addTab(self.tab_chart, "📈 Графики")
-  self.tabs.addTab(self.tab_settings, "⚙️ Настройки")
-  # Пользователь сам кликает по ярлыкам сверху
-  # Текущая вкладка: index = ${tabIdx}`;
+self.tabs.addTab(self.tab_table, "📊 Данные")
+self.tabs.addTab(self.tab_chart, "📈 Графики")
+self.tabs.addTab(self.tab_settings, "⚙️ Настройки")
+# Пользователь сам кликает по ярлыкам сверху
+# Текущая вкладка: index = ${tabIdx}`;
 
       explainTitle.textContent = 'QTABWIDGET — ПАПКИ С ЯРЛЫЧКАМИ';
       explainText.textContent = 'Пользователь сам видит все вкладки сверху и свободно переключается между ними. Идеально для разделения таблицы, графиков и настроек в одном окне.';
@@ -140,12 +144,12 @@ export function initialize(shadow) {
 
       codeOut.textContent =
   `self.stack = QStackedWidget()
-  self.stack.addWidget(self.page1)
-  self.stack.addWidget(self.page2)
-  self.stack.addWidget(self.page3)
+self.stack.addWidget(self.page1)
+self.stack.addWidget(self.page2)
+self.stack.addWidget(self.page3)
 
-  # Переключение только программно по кнопке:
-  self.stack.setCurrentIndex(${stackIdx})`;
+# Переключение только программно по кнопке:
+self.stack.setCurrentIndex(${stackIdx})`;
 
       explainTitle.textContent = 'QSTACKEDWIDGET — СТОПКА ЛИСТОВ';
       explainText.textContent = 'В отличие от QTabWidget, здесь нет панели вкладок сверху. Видна только одна страница, пока программа сама не вызовет setCurrentIndex(i).';
@@ -158,6 +162,7 @@ export function initialize(shadow) {
       bar.dataset.labLayout = 'layout-16';
       const inp = document.createElement('input');
       inp.value = filterStr;
+      inp.setAttribute('aria-label', 'Фильтр фильмов');
       inp.placeholder = 'Фильтр (например, 1999 или Матр)...';
       inp.dataset.labLayout = 'layout-17';
       inp.oninput = () => { filterStr = inp.value; renderTableOnly(tblWrap); updateProxyCode(); };
@@ -171,6 +176,8 @@ export function initialize(shadow) {
       bar.appendChild(sortBtn);
 
       const tblWrap = document.createElement('div');
+      tblWrap.tabIndex = 0;
+      tblWrap.className = 'table-scroll';
       wrap.appendChild(bar);
       wrap.appendChild(tblWrap);
       winBody.appendChild(wrap);
@@ -200,12 +207,12 @@ export function initialize(shadow) {
   function updateProxyCode() {
     codeOut.textContent =
   `self.proxy = QSortFilterProxyModel(self)
-  self.proxy.setSourceModel(self.model)
-  self.proxy.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
-  self.proxy.setFilterKeyColumn(-1)  # по всем колонкам
-  self.proxy.setFilterFixedString("${filterStr.replace(/"/g, '\\"')}")
-  self.table.setModel(self.proxy)
-  self.table.setSortingEnabled(True)`;
+self.proxy.setSourceModel(self.model)
+self.proxy.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+self.proxy.setFilterKeyColumn(-1)  # по всем колонкам
+self.proxy.setFilterFixedString(${JSON.stringify(filterStr)})
+self.table.setModel(self.proxy)
+self.table.setSortingEnabled(True)`;
   }
 
   shadow.querySelectorAll('#modeTabs .pill-btn').forEach(b => {
@@ -223,9 +230,7 @@ export function initialize(shadow) {
   };
 
   shadow.getElementById('copyBtn').onclick = (e) => {
-    navigator.clipboard?.writeText(codeOut.textContent);
-    e.target.textContent = 'Скопировано!';
-    setTimeout(() => e.target.textContent = 'Копировать', 1200);
+    globalThis.copyCode(e.currentTarget, codeOut);
   };
 
   render();

@@ -10,8 +10,9 @@
   <title>Функции. Переменное число аргументов — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions" aria-current="page">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions" aria-current="page">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../functions.html?v=docs4#variable-arguments">Функции</a>
+        <a class="lesson-back label" href="../functions.html#variable-arguments">Функции</a>
         <h1>Функции. Переменное число аргументов</h1>
         <p>Бесконечность не предел</p>
       </header>
@@ -100,7 +101,7 @@ super_greet(&quot;Вася&quot;, &quot;Петя&quot;, &quot;Маша&quot;, &q
       <p>За кулисами происходит вот что: когда мы вызвали super_greet(&quot;Вася&quot;, &quot;Петя&quot;, ...), Python:</p>
       <p>увидел, что у функции нет других параметров, кроме *names.</p>
       <p>cобрал все переданные аргументы в кортеж.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Пояснение</figcaption>
         <pre tabindex="0"><code>Получилось names = (&quot;Вася&quot;, &quot;Петя&quot;, &quot;Маша&quot;, &quot;Ваня&quot;, &quot;Котик Васенька&quot;).</code></pre>
       </figure>
       <p>Параметр со звёздочкой можно комбинировать с обычными. Главное, ставить его после них.</p>
@@ -186,7 +187,7 @@ make_burger(&quot;свинина&quot;, with_onion=True)</code></pre>
       <p>Вообще, любую функцию в Python можно вызывать с использованием именованных аргументов. Например, вызов make_burger(&quot;говядина&quot;, with_onion=True) абсолютно эквивалентен вызову make_burger(with_onion=True, type_of_meat=&quot;говядина&quot;). Но часто комбинация позиционных и именованных аргументов делает код более понятным.</p>
       <p>Это делает код невероятно читаемым. Сразу понятно, что Маша заказала бургер с луком.</p>
       <p>Параметры со значениями по умолчанию всегда должны идти после параметров без значений по умолчанию. Иначе Python не сможет понять, что к чему относится.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># Так можно
 make_burger(&quot;говядина&quot;, with_onion=True)
 
@@ -282,7 +283,7 @@ ultimate_function(
       <h2 id="topic-5">🎒 Если что-то можно запаковать, можно и распаковать</h2>
       <p>Если мы можем упаковать аргументы в функции, то логично, что мы можем их и распаковать при вызове. Это как с посылкой: можно сложить в коробку много вещей (упаковка), а потом достать их обратно (распаковка).</p>
       <p>Допустим, у нас есть список имён и мы хотим передать его в нашу функцию super_greet().</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>my_friends = [&quot;Алиса&quot;, &quot;Боб&quot;, &quot;Карл&quot;, &quot;Диана&quot;]
 
 # Если передать просто список, он станет одним элементом кортежа names
@@ -296,7 +297,7 @@ super_greet(*my_friends)
       <p>Звёздочка * перед коллекцией (списком, кортежем, строкой, множеством, словарём) при вызове функции распаковывает её в позиционные аргументы. Вызов super_greet(*my_friends) абсолютно аналогичен вызову super_greet(&quot;Алиса&quot;, &quot;Боб&quot;, &quot;Карл&quot;, &quot;Диана&quot;). В словаре распакуются только ключи.</p>
       <p>При вызове функции можно распаковывать сколько угодно списков и кортежей подряд: func(*list1, *list2, *tuple1). Python аккуратно соберёт все элементы в один поток позиционных аргументов.</p>
       <p>То же самое для словарей и именованных аргументов можно проделать с помощью двух звёздочек **. Вспомним нашу бургерную.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>my_burger_preferences = {
     &quot;type_of_meat&quot;: &quot;растительная котлета&quot;,
     &quot;with_onion&quot;: True,
@@ -308,14 +309,14 @@ super_greet(*my_friends)
 make_burger(**my_burger_preferences)</code></pre>
       </figure>
       <p>Этот вызов полностью эквивалентен:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>make_burger(type_of_meat=&quot;растительная котлета&quot;, with_onion=True, with_tomato=False, with_pickle=True)</code></pre>
       </figure>
       <p>Это мощнейший инструмент! Он позволяет вам динамически формировать набор аргументов для функции прямо во время выполнения программы (мы так тесты для ваших программ пишем).</p>
       <p>При вызове функции можно распаковывать сколько угодно словарей подряд: func(**dict1, **dict2). Если в нескольких словарях есть одинаковые ключи, то значение из последнего словаря перезапишет предыдущие. Но есть и ограничения:</p>
       <p>Все ключи в словарях должны быть строками, иначе Python выдаст ошибку.</p>
       <p>Если, помимо распаковки словаря, вы ещё явно передадите такой же именованный параметр, то будет ошибка «multiple values for keyword argument ...».</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Ошибка · TypeError</figcaption>
         <pre tabindex="0"><code>def f(a, b):
     print(a, b)
 
@@ -401,8 +402,8 @@ print(inspect.signature(f))
       <p>P. S. Хотите прокинуть чужие опции «как есть»? Принимайте **kwargs, но документируйте хотя бы основные. Иначе получится салат, только несъедобный.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="parameters.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="higher-order-functions.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="parameters.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="higher-order-functions.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

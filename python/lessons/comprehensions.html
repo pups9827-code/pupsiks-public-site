@@ -10,8 +10,9 @@
   <title>Списочные выражения — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections" aria-current="page">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections" aria-current="page">Коллекции</a></li>
+          <li><a href="../index.html#files">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../collections.html?v=docs4#comprehensions">Коллекции</a>
+        <a class="lesson-back label" href="../collections.html#comprehensions">Коллекции</a>
         <h1>Списочные выражения</h1>
         <p>Краткость — сестра Python</p>
       </header>
@@ -184,7 +185,7 @@ print(*board, sep=&#x27;\n&#x27;)</code></pre>
 grid = [row] * 3</code></pre>
       </figure>
       <p>На первый взгляд всё хорошо, но проблема покажет себя сразу после первого же присваивания элемента:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>grid[0][0] = 1
 print(grid)</code></pre>
       </figure>
@@ -214,7 +215,7 @@ for x in range(10):
       </figure>
       <p>Если выражение в 3 вложенных уровня — пора остановиться и подышать.</p>
       <p>Другой пример неправильного использования:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code># Плохо
 [print(f&quot;Значение: {x}&quot;) for x in data]
 
@@ -246,8 +247,8 @@ strings = [item for item in mixed if isinstance(item, str)]</code></pre>
       <p>P. S. Мы знаем, что когда в руках молоток, всё выглядит как гвозди. Но сдерживайте себя, используйте списочные выражения только тогда, когда это сделает мир лучше.</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="conversions.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="dictionaries.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="conversions.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="dictionaries.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

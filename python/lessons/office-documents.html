@@ -10,8 +10,9 @@
   <title>Библиотеки для работы с документами — pupsiks</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../intro.css">
-  <link rel="stylesheet" href="../docs.css?v=unified4">
-  <script src="../docs.js?v=docs-perf1" defer></script>
+  <link rel="stylesheet" href="../docs.css?v=docs2">
+  <script src="../../pyqt-git/labs/copy.js" defer></script>
+  <script src="../docs.js?v=docs2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,19 +25,19 @@
       <nav aria-label="Темы документации" class="chapters">
         <p class="label">Темы</p>
         <ol>
-          <li><a href="../index.html?v=docs5#algorithms">Линейные алгоритмы и циклы</a></li>
-          <li><a href="../index.html?v=docs5#collections">Коллекции</a></li>
-          <li><a href="../index.html?v=docs5#files" aria-current="page">Файлы и библиотеки</a></li>
-          <li><a href="../index.html?v=docs5#functions">Функции</a></li>
-          <li><a href="../index.html?v=docs5#oop">ООП</a></li>
-          <li><a href="../index.html?v=docs4#pyqt6">PyQt6</a></li>
-          <li><a href="../index.html?v=docs4#git">Git</a></li>
+          <li><a href="../index.html#algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../index.html#collections">Коллекции</a></li>
+          <li><a href="../index.html#files" aria-current="page">Файлы и библиотеки</a></li>
+          <li><a href="../index.html#functions">Функции</a></li>
+          <li><a href="../index.html#oop">ООП</a></li>
+          <li><a href="../index.html#pyqt6">PyQt6</a></li>
+          <li><a href="../index.html#git">Git</a></li>
         </ol>
       </nav>
     </aside>
     <main>
       <header class="overview" id="overview">
-        <a class="lesson-back label" href="../files.html?v=docs4#office-documents">Файлы и библиотеки</a>
+        <a class="lesson-back label" href="../files.html#office-documents">Файлы и библиотеки</a>
         <h1>Библиотеки для работы с документами</h1>
         <p>Офисные будни</p>
       </header>
@@ -135,19 +136,19 @@ for table in document.tables:
       <p>Итоговый балл: {{ score }}.</p>
       <p>Кроме того, шаблоны поддерживают специальный синтаксис для циклов, условий и других конструкций.</p>
       <p>Циклы:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>{% for row in rows %}</code></pre>
+      <figure class="example"><figcaption class="label">Шаблон Jinja</figcaption>
+        <pre tabindex="0"><code>{% for row in rows %}
+- {{ row.item }} — {{ row.qty }} шт.
+{% endfor %}</code></pre>
       </figure>
-      <p>- {{ row.item }} — {{ row.qty }} шт.</p>
-      <p>{% endfor %}</p>
       <p>Условия:</p>
-      <p>{% if score &gt;= 90 %}</p>
-      <p>Отлично!</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>{% else %}</code></pre>
+      <figure class="example"><figcaption class="label">Шаблон Jinja</figcaption>
+        <pre tabindex="0"><code>{% if score &gt;= 90 %}
+Отлично!
+{% else %}
+Рекомендуется повторить урок про печеньки.
+{% endif %}</code></pre>
       </figure>
-      <p>Рекомендуется повторить урок про печеньки.</p>
-      <p>{% endif %}</p>
       <p>Внутри docxtpl лежит мощный и простой в использовании движок шаблонов jinja2. Запомните это название — вы с ним ещё встретитесь на втором году обучения, когда мы будем говорить о веб-программировании.</p>
       <p>А теперь представим, что мы хотим позвать гостей на какое-то мероприятие и для этого нужно разослать им приглашения. У нас есть шаблон приглашения invite_template.docx с плейсхолдерами для нужной информации:</p>
       <p>Использование библиотеки очень простое. Мы создаём объект шаблона, передавая в него имя файла с шаблоном. Потом создаём словарь с данными, которые хотим подставить. И вызываем метод .render(), передавая туда наш словарь. Всё, что останется сделать после этого, — сохранить получившийся документ в новый файл.</p>
@@ -165,23 +166,21 @@ context = {
     &#x27;items&#x27;: [&quot;картину&quot;,
               &#x27;корзину&#x27;,
               &quot;картонку&quot;,
-              &quot;маленькую собачонку&quot;]</code></pre>
-      </figure>
-      <p>}  # Данные для подстановки</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>doc.render(context)  # Подстановка данных в шаблон
+              &quot;маленькую собачонку&quot;]
+}  # Данные для подстановки
+doc.render(context)  # Подстановка данных в шаблон
 doc.save(&quot;res.docx&quot;)  # Profit!</code></pre>
       </figure>
       <p>В шаблон можно вставлять не только текст, но и изображения. Для этого необходимо воспользоваться InlineImage:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>from docxtpl import InlineImage
 from docx.shared import Mm
 
-context[&#x27;photo&#x27;] = InlineImage(tpl, &#x27;passport_photo.png&#x27;, width=Mm(35))</code></pre>
+context[&#x27;photo&#x27;] = InlineImage(doc, &#x27;passport_photo.png&#x27;, width=Mm(35))</code></pre>
       </figure>
       <p>В шаблоне вставляем {{ photo }}. Готово.</p>
       <p>А если нужно вставить сложно отформатированный текст, то можно воспользоваться RichText.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>from docxtpl import RichText
 
 rt = RichText()
@@ -237,7 +236,7 @@ ws2 = wb.create_sheet(&quot;Кофе&quot;)
 wb.save(&#x27;out/snack.xlsx&#x27;)</code></pre>
       </figure>
       <p>Пишем и читаем значения:</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>ws[&#x27;A1&#x27;] = &#x27;Отдел&#x27;
 ws[&#x27;B1&#x27;] = &#x27;Печеньки&#x27;
 rows = [
@@ -253,7 +252,7 @@ ws[&#x27;B5&#x27;] = &#x27;=SUM(B2:B4)&#x27;</code></pre>
       </figure>
       <p>И немного диаграмм:</p>
       <p>Столбчатая (BarChart).</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>from openpyxl.chart import BarChart, Reference
 
 chart = BarChart()
@@ -269,7 +268,7 @@ chart.set_categories(cats)
 ws.add_chart(chart, &quot;D5&quot;)</code></pre>
       </figure>
       <p>Линейная (LineChart) — динамика по дням.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
         <pre tabindex="0"><code>from openpyxl.chart import LineChart, Reference
 
 ws2 = wb.create_sheet(&#x27;Динамика&#x27;)
@@ -290,8 +289,10 @@ chart2.x_axis.title = &#x27;день&#x27;
 ws2.add_chart(chart2, &#x27;F2&#x27;)</code></pre>
       </figure>
       <p>Круговая (PieChart) — доли.</p>
-      <figure class="example"><figcaption class="label">Python</figcaption>
-        <pre tabindex="0"><code>from openpyxl.chart import PieChart
+      <figure class="example"><figcaption class="label">Python · фрагмент</figcaption>
+        <pre tabindex="0"><code>from openpyxl.chart import Reference
+
+from openpyxl.chart import PieChart
 pc = PieChart()
 pc.title = &quot;Доли отделов&quot;
 data = Reference(ws, min_col=2, min_row=1, max_row=4)
@@ -311,8 +312,8 @@ ws.add_chart(pc, &quot;D20&quot;)</code></pre>
       <p>P. S. Помните: каждый автоматизированный документ — это минус одна рутинная задача и плюс одна возможность для творчества. Как говорил Билл Гейтс: «Я выбираю ленивого человека для сложной работы, потому что он найдёт лёгкий способ сделать её». Будьте такими «ленивыми»!</p>
       </article>
       <nav class="lesson-pagination" aria-label="Переключение уроков">
-        <a class="chapter-next" rel="prev" href="pillow-transforms.html?v=docs4">← К предыдущему уроку</a>
-        <a class="chapter-next" rel="next" href="return-values.html?v=docs4">К следующему уроку →</a>
+        <a class="chapter-next" rel="prev" href="pillow-transforms.html">← К предыдущему уроку</a>
+        <a class="chapter-next" rel="next" href="return-values.html">К следующему уроку →</a>
       </nav>
     </main>
   </div>

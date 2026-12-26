@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src https://mc.yandex.ru; img-src 'self' https://mc.yandex.ru; font-src 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Курс по PyQt6, SQLite и Git с примерами кода и интерактивными лабораториями.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Введение в Git: локальный репозиторий, PyCharm и SourceCraft — pupsiks</title>
+<link rel="stylesheet" href="../intro.css">
+<link rel="stylesheet" href="../python/docs.css?v=docs2">
+<link rel="stylesheet" href="course.css?v=static2">
+<script src="../metrika.js" defer></script>
+
+<script src="labs/copy.js" defer></script>
+<script src="course.js?v=static2" defer></script>
+<script src="../python/docs.js?v=static2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html?v=docs4"><img src="../favicon.svg" alt="" width="38" height="38">pupsiks</a>
+    <a class="label" href="../python/index.html?v=docs4">Документация</a>
+    <a class="home-link" href="../index.html?v=docs4">На главную</a>
+  </header>
+
+  <div class="docs module course">
+    <aside class="sidebar">
+      <nav class="chapters" aria-label="Темы документации">
+        <p class="label">Темы</p>
+        <ol id="navList">
+          <li><a href="../python/index.html#algorithms" data-topic="algorithms">Линейные алгоритмы и циклы</a></li>
+          <li><a href="../python/index.html#collections" data-topic="collections">Коллекции</a></li>
+          <li><a href="../python/index.html#files" data-topic="files">Файлы и библиотеки</a></li>
+          <li><a href="../python/index.html#functions" data-topic="functions">Функции</a></li>
+          <li><a href="../python/index.html#oop" data-topic="oop">ООП</a></li>
+          <li><a href="../python/index.html#pyqt6" data-topic="pyqt6">PyQt6</a></li>
+          <li><a href="../python/index.html#git" data-topic="git" aria-current="true">Git</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+
+    <main>
+      
+      <header class="overview" id="overview">
+        <a class="lesson-back label" id="courseBack" href="../python/index.html#git">Документация / Git</a>
+        <h1 id="chapterTitle">Введение в Git: локальный репозиторий, PyCharm и SourceCraft</h1>
+        <p id="chapterSummary">Системы контроля версий, .gitignore, жизненный цикл файлов, HEAD и синхронизация с удалённым сервером</p>
+      </header>
+      <article class="lesson-body" id="articleRoot"><hr><h2 id="sec-vcs-history">Зачем нужен Git и краткая история</h2><p>Когда вы пишете серьёзный проект или работаете в команде, нельзя просто копировать папки <code>project_final</code>, <code>project_final_2</code>, <code>project_final_rabotaet</code>. Для этого придумали <strong>системы контроля версий (VCS)</strong> — <em>Version Control Systems</em>.</p><h3>Что решает VCS</h3><ol><li><strong>Машина времени для кода:</strong> хранит историю всех версий и позволяет мгновенно вернуться к любому состоянию или сравнить изменения построчно.</li><li><strong>Страховка от поломок:</strong> сломали проект экспериментом — откатились к рабочей версии за секунду.</li><li><strong>Командная работа:</strong> несколько человек могут одновременно редактировать один проект с разных устройств и объединять правки.</li></ol><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Система</th><th>Статус</th><th>Особенность</th></tr></thead><tbody><tr><td><strong>Git</strong></td><td>Стандарт индустрии</td><td>Распределённая VCS, создана Линусом Торвальдсом в 2005 году за неделю для ядра Linux</td></tr><tr><td><strong>Mercurial (<code>Hg</code>)</strong></td><td>Используется реже</td><td>Похожа по идее на Git, распределённая</td></tr><tr><td><strong>SVN / CVS</strong></td><td>Устаревшие</td><td>Централизованные VCS (история хранилась только на одном сервере)</td></tr></tbody></table></div><hr><h2 id="sec-install-pycharm">Установка Git и настройка PyCharm</h2><h3>Установка Git по ОС</h3><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>ОС</th><th>Как установить</th></tr></thead><tbody><tr><td><strong>Windows</strong></td><td>Скачать установщик с <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">git-scm.com</a></td></tr><tr><td><strong>macOS</strong></td><td><code>brew install git</code></td></tr><tr><td><strong>Ubuntu / Debian</strong></td><td><code>sudo apt install git</code></td></tr></tbody></table></div><h3>Базовая настройка в PyCharm</h3><ol><li>Откройте <code>File → Settings → Version Control → Git</code> и убедитесь, что путь к <code>git</code> (<code>git.exe</code>) определился автоматически.</li><li>В <code>File → Settings → Advanced Settings → Version Control</code> включите галку <strong><code>Use modal commit interface</code></strong> (классическое удобное окно коммита).</li></ol><hr><h2 id="sec-local-repo">Создание репозитория и <code>.gitignore</code></h2><p>Перед инициализацией Git обязательно создайте файл <strong><code>.gitignore</code></strong> в корне проекта — он запрещает Git сохранять временные файлы, настройки вашей IDE и тяжёлое виртуальное окружение:</p><figure class="example">
+          <figcaption class="label">gitignore</figcaption>
+          <pre tabindex="0"><code>/.idea
+/.venv</code></pre>
+        </figure><p>Затем создайте <code>program.py</code>:</p><figure class="example">
+          <figcaption class="label">python</figcaption>
+          <pre tabindex="0"><code>def main():
+    print(&#39;My first git program&#39;)
+
+
+if __name__ == &#39;__main__&#39;:
+    main()</code></pre>
+        </figure><p>Чтобы превратить папку проекта в <strong>локальный Git-репозиторий</strong>, выберите в меню PyCharm <strong><code>VCS → Create Git Repository...</code></strong> и подтвердите папку проекта. Git создаст скрытую служебную папку <strong><code>.git</code></strong>, а панель управления откроется по горячей клавише <strong><code>Alt + 9</code></strong> (вкладка <code>Git → Log</code>).</p><hr><h2 id="sec-add-commit-head">Цвета файлов, <code>Add</code>, <code>Commit</code> и указатель <code>HEAD</code></h2><p>По умолчанию Git <strong>не отслеживает</strong> новые файлы, пока вы сами не добавите их под версионный контроль. В интерфейсе PyCharm состояние каждого файла сразу видно по цвету:</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Цвет файла в PyCharm</th><th>Статус Git</th><th>Что это означает</th><th>Действие</th></tr></thead><tbody><tr><td><strong>Красный</strong></td><td><code>Untracked</code></td><td>Новый файл, Git за ним ещё не следит</td><td><code>Git → Add</code> (<code>Ctrl + Alt + A</code>)</td></tr><tr><td><strong>Зелёный</strong></td><td><code>Staged</code></td><td>Добавлен в индекс (подготовлен к первому коммиту)</td><td><code>Git → Commit</code> (<code>Ctrl + K</code>)</td></tr><tr><td><strong>Обычный (белый/чёрный)</strong></td><td><code>Committed</code></td><td>Актуальная версия уже сохранена в репозитории</td><td>Можно спокойно работать дальше</td></tr><tr><td><strong>Синий</strong></td><td><code>Modified</code></td><td>Файл уже отслеживается, но в нём есть несохранённые правки</td><td><code>Commit</code> или <code>Rollback</code></td></tr><tr><td><strong>Серый / оливковый</strong></td><td><code>Ignored</code></td><td>Указан в <code>.gitignore</code> и не попадёт в историю</td><td>Ничего делать не нужно</td></tr></tbody></table></div><h3>Что хранит каждый коммит?</h3><p>При первом коммите (<code>Ctrl + K</code>) Git попросит представиться — ввести <strong>Имя</strong> и <strong>Email</strong> (<em>Set and commit</em>). В истории (<code>Log</code>) у каждого коммита видны:</p><ul><li>уникальный <strong>SHA-1 хэш</strong> (например, <code>17b655ee91ed6e3483b8bd7e642f2793f7815b33</code>, копируется через <em>Copy Revision Number</em>),</li><li>автор, дата, сообщение коммита и список изменённых строк (<em>diff</em>),</li><li>бирочки указателей:</li><li><strong><code>master</code></strong> (зелёная бирка) — главная ветка проекта (создаётся автоматически),</li><li><strong><code>HEAD</code></strong> (жёлтая бирка) — указатель того, <strong>на какой именно версии</strong> вы сейчас находитесь.</li></ul><details class="chapter-lab" data-lab="git-lifecycle-lab">
+          <summary>Интерактивная лаборатория Git: цвета PyCharm и синхронизация с SourceCraft</summary>
+          <p>Пройдите цикл Add → Commit → Edit → Rollback и посмотрите, как ведут себя метки HEAD, master и origin/master при Fetch, Pull и Push.</p>
+          <div class="lab-mount" role="status"></div>
+        </details><hr><h2 id="sec-history-diff">Откат (<code>Rollback</code>), <code>Checkout Revision</code> и <code>Diff</code></h2><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Операция в PyCharm</th><th>Где найти</th><th>Зачем нужна</th></tr></thead><tbody><tr><td><strong><code>Rollback</code></strong></td><td>Панель <code>Git → Local Changes</code></td><td>Отменяет незакоммиченные правки, возвращая файл к последнему коммиту</td></tr><tr><td><strong><code>Checkout Revision</code></strong></td><td>ПКМ по старому коммиту в <code>Log</code></td><td>Временно переключает рабочую папку на старую версию кода (<code>HEAD</code> уходит с <code>master</code>)</td></tr><tr><td><strong><code>Branch &#39;master&#39; → Checkout</code></strong></td><td>ПКМ по ветке <code>master</code> в <code>Log</code></td><td>Возвращает <code>HEAD</code> обратно на самый свежий коммит ветки</td></tr><tr><td><strong><code>Compare with Revision...</code></strong></td><td>ПКМ по файлу → <code>Git → Current file</code></td><td>Показывает наглядный построчный diff между текущим кодом и любым старым коммитом</td></tr></tbody></table></div><div class="callout warning">
+          <div class="callout-title">Не оставайтесь в «оторванном» HEAD!</div>
+          <div><p>Если вы переключились на старый коммит через <em>Checkout Revision</em>, жёлтая бирка <code>HEAD</code> больше не привязана к ветке <code>master</code> (состояние <em>detached HEAD</em>). Посмотрев старый код, обязательно вернитесь на актуальную ветку через <em>Checkout</em>.</p></div>
+        </div><hr><h2 id="sec-remote-sourcecraft">Удалённый репозиторий (<code>SourceCraft</code> + <code>PAT</code>)</h2><p>Чтобы делиться кодом и работать с нескольких компьютеров, локальный репозиторий связывают с <strong>удалённым (remote)</strong> сервером — например, платформой <strong>SourceCraft</strong> (<code>https://sourcecraft.dev/</code>), GitHub или GitLab.</p><h3>Пошаговое подключение SourceCraft</h3><ol><li>Войдите в <strong>SourceCraft</strong> через Яндекс ID (<code>Create new → Blank repository</code>).</li><li>Задайте имя (например, <code>git_project1</code>) и выберите <strong><code>Private</code></strong> (личный) или <strong><code>Public</code></strong>.</li><li>Скопируйте HTTPS-ссылку репозитория вида:</li></ol><p><code>https://git@git.sourcecraft.dev/&lt;username&gt;/git-project1.git</code></p><ol><li>Создайте <strong>PAT (Personal Access Token)</strong> в настройках репозитория (<em>Create your first PAT → Generate token</em>) — он используется <strong>вместо пароля</strong> при входе из PyCharm (<code>username: git</code>, <code>password: &lt;ваш PAT&gt;</code>).</li></ol><hr><h2 id="sec-push-fetch-pull"><code>Push</code>, <code>Fetch</code>, <code>Pull</code> и <code>Clone</code></h2><p>Подключить удалённый сервер к проекту можно через <strong><code>Git → Manage remotes</code></strong> (обычно имя по умолчанию — <strong><code>origin</code></strong>). После первого <code>Push</code> в <code>Log</code> появится фиолетовая бирка <strong><code>origin/master</code></strong>, показывающая последний коммит на сервере.</p><div class="chapter-table" tabindex="0"><table class="md-tbl"><thead><tr><th>Команда</th><th>Направление</th><th>Что именно делает</th><th>Горячая клавиша PyCharm</th></tr></thead><tbody><tr><td><strong><code>Git → Push</code></strong></td><td>Локальный → Сервер</td><td>Отправляет все ваши новые локальные коммиты и историю ветки в <code>origin</code></td><td><code>Ctrl + Shift + K</code></td></tr><tr><td><strong><code>Git → Fetch</code></strong></td><td>Сервер → Локальный (только история)</td><td>Скачивает новые коммиты с сервера в <code>Log</code> (<code>origin/master</code>), <strong>не меняя ваши файлы</strong></td><td>—</td></tr><tr><td><strong><code>Git → Pull</code></strong></td><td>Сервер → Локальный (+ слияние)</td><td>Делает <code>Fetch</code> и сразу <strong>вливает</strong> скачанные изменения в вашу текущую ветку</td><td>—</td></tr><tr><td><strong><code>Git → Clone</code></strong></td><td>Сервер → Новый ПК</td><td>Создаёт новый локальный репозиторий с нуля по ссылке и сразу настраивает <code>origin</code></td><td>—</td></tr></tbody></table></div><div class="callout tip">
+          <div class="callout-title">Главное правило командной синхронизации</div>
+          <div><p>Перед началом работы и <strong>перед <code>Push</code></strong> всегда делайте <code>Git → Pull</code>, чтобы забрать свежие коммиты коллег с сервера и не получить отказ при отправке!</p></div>
+        </div></article>
+      <nav class="lesson-pagination" id="pager" aria-label="Переключение уроков"><a rel="prev" class="chapter-next" href="pyqt6-events-pyinstaller.html">← К предыдущему уроку</a><a rel="next" class="chapter-next" href="git-branches-conflicts-flow.html">К следующему уроку →</a></nav>
+    </main>
+  </div>
+</body>
+</html>
